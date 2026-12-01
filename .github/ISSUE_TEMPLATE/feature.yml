@@ -1,0 +1,21 @@
+name: Nova validação
+description: Sugira uma regra, um algoritmo ou o suporte a uma nova norma ou leiaute.
+labels: [ enhancement ]
+body:
+  - type: textarea
+    id: descricao
+    attributes:
+      label: O que deve ser validado
+    validations:
+      required: true
+  - type: input
+    id: norma
+    attributes:
+      label: Norma de origem
+      placeholder: "Ex.: IN RFB 2.229/2024, NT 2025.002, MOC NF-e 7.0"
+    validations:
+      required: true
+  - type: textarea
+    id: exemplos
+    attributes:
+      label: Exemplos de valores válidos e inválidos

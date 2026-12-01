@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>Veritas.Core</AssemblyName>
+    <RootNamespace>VeritasLib</RootNamespace>
+    <PackageId>Veritas.Core</PackageId>
+    <Description>Núcleo da Veritas: Result (Either), erros estruturados, API fluente Contract.For, algoritmos de dígito verificador, texto, vigência, tabelas e XML.</Description>
+  </PropertyGroup>
+
+</Project>

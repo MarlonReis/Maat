@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ResultUninitialized" xml:space="preserve">
+    <value>O Result não foi inicializado. Crie-o com Result.Success ou Result.Failure.</value>
+  </data>
+  <data name="ResultHasNoValue" xml:space="preserve">
+    <value>O Result é uma falha e não possui valor. Verifique IsSuccess antes de ler Value.</value>
+  </data>
+  <data name="ResultHasNoErrors" xml:space="preserve">
+    <value>O Result é um sucesso e não possui erros. Verifique IsFailure antes de ler Errors.</value>
+  </data>
+  <data name="ErrorCollectionEmpty" xml:space="preserve">
+    <value>A coleção de erros precisa ter ao menos um erro.</value>
+  </data>
+  <data name="CollectionNullItem" xml:space="preserve">
+    <value>A coleção não pode conter itens nulos.</value>
+  </data>
+  <data name="ErrorCodeRequired" xml:space="preserve">
+    <value>O código do erro é obrigatório.</value>
+  </data>
+  <data name="InvalidFieldSelector" xml:space="preserve">
+    <value>A expressão deve acessar diretamente uma propriedade ou um campo do objeto, como x =&gt; x.Cpf.</value>
+  </data>
+  <data name="NoRuleToConfigure" xml:space="preserve">
+    <value>{0} deve ser chamado logo após uma regra do campo.</value>
+  </data>
+  <data name="PredicateFailed" xml:space="preserve">
+    <value>O campo {field} é inválido.</value>
+  </data>
+  <data name="AlgorithmEmptyInput" xml:space="preserve">
+    <value>A sequência de dígitos não pode ser vazia.</value>
+  </data>
+  <data name="AlgorithmNonDigit" xml:space="preserve">
+    <value>A sequência contém o caractere '{0}' na posição {1}, mas só aceita dígitos de 0 a 9.</value>
+  </data>
+  <data name="WeightMustBePositive" xml:space="preserve">
+    <value>O peso deve ser maior ou igual a 1.</value>
+  </data>
+  <data name="WeightRangeInvalid" xml:space="preserve">
+    <value>O peso máximo deve ser maior ou igual ao peso mínimo.</value>
+  </data>
+  <data name="WeightsEmpty" xml:space="preserve">
+    <value>Informe ao menos um peso.</value>
+  </data>
+  <data name="MaskMismatch" xml:space="preserve">
+    <value>O valor não corresponde à máscara {0}.</value>
+  </data>
+  <data name="KeepCountNegative" xml:space="preserve">
+    <value>A quantidade de caracteres preservados não pode ser negativa.</value>
+  </data>
+  <data name="ValidityEndBeforeStart" xml:space="preserve">
+    <value>O fim da vigência ({1:yyyy-MM-dd}) não pode ser anterior ao início ({0:yyyy-MM-dd}).</value>
+  </data>
+  <data name="ValidityOverlap" xml:space="preserve">
+    <value>A chave {0} tem vigências sobrepostas: {1} e {2}.</value>
+  </data>
+  <data name="ValidityNotFound" xml:space="preserve">
+    <value>Nenhum valor vigente para a chave {0} em {1:yyyy-MM-dd}.</value>
+  </data>
+  <data name="TableKeyNotFound" xml:space="preserve">
+    <value>A chave {0} não existe na tabela.</value>
+  </data>
+  <data name="CsvResourceNotFound" xml:space="preserve">
+    <value>O recurso embutido {0} não foi encontrado.</value>
+  </data>
+  <data name="CsvMissingHeader" xml:space="preserve">
+    <value>O CSV não possui linha de cabeçalho.</value>
+  </data>
+  <data name="CsvColumnCount" xml:space="preserve">
+    <value>Linha {0}: esperado {1} colunas, encontrado {2}.</value>
+  </data>
+  <data name="CsvUnterminatedQuote" xml:space="preserve">
+    <value>Linha {0}: aspas não fechadas.</value>
+  </data>
+  <data name="XmlSchemaResourceNotFound" xml:space="preserve">
+    <value>O esquema XSD embutido {0} não foi encontrado.</value>
+  </data>
+  <data name="XmlSchemaViolation" xml:space="preserve">
+    <value>Linha {0}, coluna {1}: {2}</value>
+  </data>
+  <data name="XmlMalformed" xml:space="preserve">
+    <value>XML malformado na linha {0}, coluna {1}: {2}</value>
+  </data>
+  <data name="ResourceNamesEmpty" xml:space="preserve">
+    <value>Informe ao menos um recurso.</value>
+  </data>
+  <data name="Required" xml:space="preserve">
+    <value>O campo {field} é obrigatório.</value>
+  </data>
+  <data name="NotNull" xml:space="preserve">
+    <value>O campo {field} não pode ser nulo.</value>
+  </data>
+  <data name="Null" xml:space="preserve">
+    <value>O campo {field} deve ser nulo.</value>
+  </data>
+  <data name="NotEmpty" xml:space="preserve">
+    <value>O campo {field} não pode ser vazio.</value>
+  </data>
+  <data name="Empty" xml:space="preserve">
+    <value>O campo {field} deve ser vazio.</value>
+  </data>
+  <data name="Number" xml:space="preserve">
+    <value>O campo {field} deve ser numérico.</value>
+  </data>
+  <data name="GreaterThan" xml:space="preserve">
+    <value>O campo {field} deve ser maior que {compare}.</value>
+  </data>
+  <data name="GreaterThanOrEqual" xml:space="preserve">
+    <value>O campo {field} deve ser maior ou igual a {compare}.</value>
+  </data>
+  <data name="LessThan" xml:space="preserve">
+    <value>O campo {field} deve ser menor que {compare}.</value>
+  </data>
+  <data name="LessThanOrEqual" xml:space="preserve">
+    <value>O campo {field} deve ser menor ou igual a {compare}.</value>
+  </data>
+  <data name="Equal" xml:space="preserve">
+    <value>O campo {field} deve ser igual a {compare}.</value>
+  </data>
+  <data name="NotEqual" xml:space="preserve">
+    <value>O campo {field} deve ser diferente de {compare}.</value>
+  </data>
+  <data name="Between" xml:space="preserve">
+    <value>O campo {field} deve estar entre {min} e {max}.</value>
+  </data>
+  <data name="Positive" xml:space="preserve">
+    <value>O campo {field} deve ser maior que zero.</value>
+  </data>
+  <data name="PositiveOrZero" xml:space="preserve">
+    <value>O campo {field} não pode ser negativo.</value>
+  </data>
+  <data name="Negative" xml:space="preserve">
+    <value>O campo {field} deve ser menor que zero.</value>
+  </data>
+  <data name="Length" xml:space="preserve">
+    <value>O campo {field} deve ter entre {min} e {max} caracteres.</value>
+  </data>
+  <data name="ExactLength" xml:space="preserve">
+    <value>O campo {field} deve ter exatamente {length} caracteres.</value>
+  </data>
+  <data name="MinLength" xml:space="preserve">
+    <value>O campo {field} deve ter ao menos {min} caracteres.</value>
+  </data>
+  <data name="MaxLength" xml:space="preserve">
+    <value>O campo {field} deve ter no máximo {max} caracteres.</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>O campo {field} deve ser um e-mail válido.</value>
+  </data>
+  <data name="Matches" xml:space="preserve">
+    <value>O campo {field} está em um formato inválido.</value>
+  </data>
+  <data name="Cpf" xml:space="preserve">
+    <value>O CPF {value} não é válido.</value>
+  </data>
+  <data name="Cnpj" xml:space="preserve">
+    <value>O CNPJ {value} não é válido.</value>
+  </data>
+  <data name="MaxBelowMin" xml:space="preserve">
+    <value>O máximo deve ser maior ou igual ao mínimo.</value>
+  </data>
+  <data name="LengthNegative" xml:space="preserve">
+    <value>O tamanho não pode ser negativo.</value>
+  </data>
+</root>

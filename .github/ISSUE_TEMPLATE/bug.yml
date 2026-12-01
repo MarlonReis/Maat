@@ -1,0 +1,31 @@
+name: Erro de validação
+description: Uma regra aceitou um valor inválido, recusou um valor válido ou se comportou de forma inesperada.
+labels: [ bug ]
+body:
+  - type: input
+    id: regra
+    attributes:
+      label: Regra ou tipo envolvido
+      placeholder: "Ex.: Cnpj(), Modulo11.ComputeDigit, EmbeddedCsvReader"
+    validations:
+      required: true
+  - type: textarea
+    id: reproducao
+    attributes:
+      label: Como reproduzir
+      description: Código mínimo, com o valor usado. Não use dados reais de pessoas.
+      render: csharp
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Resultado esperado e resultado obtido
+      description: Inclua o código de erro (como VER.CNPJ.INVALID) e a norma que fundamenta o esperado.
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão da Veritas e do .NET
+      placeholder: "Ex.: Veritas.Core 0.1.0, .NET 8"

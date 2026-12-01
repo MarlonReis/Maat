@@ -1,0 +1,146 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+  NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
+
+jobs:
+  build-test:
+    name: Build e testes (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, windows-latest, macos-latest ]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+          cache: true
+          cache-dependency-path: '**/packages.lock.json'
+
+      - name: Restore (lock files travados)
+        run: dotnet restore Veritas.sln --locked-mode
+
+      - name: Build sem avisos (netstandard2.0 e net8.0)
+        run: dotnet build Veritas.sln --configuration Release --no-restore
+
+      - name: Testes com cobertura mínima de 100%
+        shell: bash
+        run: >
+          dotnet test tests/Veritas.Core.Tests --configuration Release --no-build
+          --logger "trx;LogFileName=test-results.trx"
+          --results-directory TestResults
+          /p:CollectCoverage=true /p:Threshold=100 /p:ThresholdType=line%2cbranch%2cmethod
+          /p:CoverletOutputFormat=cobertura /p:CoverletOutput=$GITHUB_WORKSPACE/TestResults/coverage.cobertura.xml
+
+      - name: Enviar cobertura ao Codecov
+        if: matrix.os == 'ubuntu-latest' && !cancelled()
+        uses: codecov/codecov-action@v5
+        with:
+          files: TestResults/coverage.cobertura.xml
+          flags: unittests
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: false
+
+      - name: Publicar resultados dos testes
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-${{ matrix.os }}
+          path: TestResults/
+          retention-days: 14
+
+  mutation:
+    name: Teste de mutação (Stryker)
+    needs: build-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+          cache: true
+          cache-dependency-path: '**/packages.lock.json'
+
+      - name: Restaurar ferramentas locais
+        run: dotnet tool restore
+
+      - name: Stryker com 100% de mutantes mortos
+        working-directory: tests/Veritas.Core.Tests
+        shell: bash
+        env:
+          STRYKER_DASHBOARD_API_KEY: ${{ secrets.STRYKER_DASHBOARD_API_KEY }}
+        run: |
+          args=(--reporter html --reporter json --reporter progress --reporter markdown)
+          if [ "${{ github.event_name }}" = "push" ] && [ -n "$STRYKER_DASHBOARD_API_KEY" ]; then
+            args+=(--reporter dashboard --version "${{ github.ref_name }}")
+          fi
+          dotnet stryker "${args[@]}"
+
+      - name: Resumo da mutação
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: cat tests/Veritas.Core.Tests/StrykerOutput/*/reports/mutation-report.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Publicar relatório do Stryker
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: stryker-report
+          path: tests/Veritas.Core.Tests/StrykerOutput/*/reports/
+          retention-days: 14
+
+  pack:
+    name: Pacote NuGet
+    needs: build-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+          cache: true
+          cache-dependency-path: '**/packages.lock.json'
+
+      - name: Restore (lock files travados)
+        run: dotnet restore Veritas.sln --locked-mode
+
+      - name: Pack
+        run: dotnet pack src/Veritas.Core --no-restore --configuration Release --output artifacts --version-suffix "ci.${{ github.run_number }}"
+
+      - name: Publicar pacote como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuget-package
+          path: artifacts/
+          retention-days: 14

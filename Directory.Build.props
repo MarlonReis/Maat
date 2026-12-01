@@ -1,0 +1,38 @@
+<Project>
+
+  <!-- Configuração comum a todos os projetos da solução Veritas. -->
+  <PropertyGroup>
+    <LangVersion>8.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <AnalysisLevel>latest-all</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <Deterministic>true</Deterministic>
+    <NeutralLanguage>pt-BR</NeutralLanguage>
+    <SatelliteResourceLanguages>pt-BR</SatelliteResourceLanguages>
+    <!-- Restore reprodutível: versões travadas em packages.lock.json e verificadas no CI com locked-mode. -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+
+  <!-- Build reprodutível apenas no servidor de integração contínua. -->
+  <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true' Or '$(TF_BUILD)' == 'true'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <!-- Metadados do pacote NuGet (versionamento semântico). -->
+  <PropertyGroup>
+    <VersionPrefix>0.1.0</VersionPrefix>
+    <Authors>TOTVS</Authors>
+    <Company>TOTVS</Company>
+    <Product>Veritas</Product>
+    <Description>Veritas: biblioteca de validação regulatória brasileira com API fluente, retorno Result (Either) e zero dependências.</Description>
+    <PackageTags>validation;brazil;cpf;cnpj;nfe;sped;esocial;either;result</PackageTags>
+    <RepositoryUrl>https://github.com/totvs/veritas</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+</Project>

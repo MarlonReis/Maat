@@ -1,0 +1,27 @@
+<Project>
+
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <!-- Configuração dos projetos de teste. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!--
+      CA1707: os testes usam o padrão Metodo_Cenario_ResultadoEsperado.
+      CA1515: classes de teste precisam ser públicas para o xUnit.
+      CA2007: não há contexto de sincronização nos testes.
+      CS1591: testes não são API pública. CA1806/CA1508: testes de construtores e de igualdade com nulo. CA1062/CA1303/CA1861/CA1307/CA1310: regras de API pública que não se aplicam a fixtures de teste.
+    -->
+    <NoWarn>$(NoWarn);CS1591;CA1806;CA1508;CA2201;CA1825;CA1034;CA1062;CA1707;CA1515;CA2007;CA1062;CA1303;CA1861;CA1307;CA1310;CA1311;CA1304;CA1305;CA1812;CA1859;CA1024;CA1822;CA5369;CA3075</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
+    <PackageReference Include="coverlet.msbuild" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>
