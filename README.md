@@ -10,10 +10,8 @@
 [![CI](https://github.com/MarlonReis/Maat/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MarlonReis/Maat/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/MarlonReis/Maat/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/MarlonReis/Maat/actions/workflows/codeql.yml)
 [![Codecov](https://codecov.io/gh/MarlonReis/Maat/branch/main/graph/badge.svg)](https://codecov.io/gh/MarlonReis/Maat)
-[![Mutation testing badge](https://img.shields.io/endpoint?style=for-the-badge&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2FMarlonReis%2FMaat%2Fmain)](https://dashboard.stryker-mutator.io/reports/github.com/MarlonReis/Maat/main)
+[![Mutation score](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2FMarlonReis%2FMaat%2Fmain)](https://dashboard.stryker-mutator.io/reports/github.com/MarlonReis/Maat/main)
 [![NuGet](https://img.shields.io/nuget/v/Maat.Core.svg?logo=nuget)](https://www.nuget.org/packages/Maat.Core)
-[![NuGet downloads](https://img.shields.io/nuget/dt/Maat.Core.svg?logo=nuget)](https://www.nuget.org/packages/Maat.Core)
-
 ![Testes](https://img.shields.io/badge/testes-577%20passando-brightgreen?logo=xunit)
 ![Cobertura](https://img.shields.io/badge/cobertura-100%25%20linha%20%7C%20branch%20%7C%20m%C3%A9todo-brightgreen)
 ![Mutação](https://img.shields.io/badge/muta%C3%A7%C3%A3o-100%25%20mortos-brightgreen?logo=stryker)
