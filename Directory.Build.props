@@ -29,7 +29,7 @@
     <Product>Maat</Product>
     <Description>Maat: biblioteca de validação regulatória brasileira com API fluente, retorno Result (Either) e zero dependências.</Description>
     <PackageTags>validation;brazil;cpf;cnpj;nfe;sped;esocial;either;result</PackageTags>
-    <RepositoryUrl>https://github.com/totvs/veritas</RepositoryUrl>
+    <RepositoryUrl>https://github.com/MarlonReis/Maat</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>

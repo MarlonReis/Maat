@@ -5,7 +5,7 @@
     "target-framework": "net8.0",
     "mutation-level": "Complete",
     "project-info": {
-      "name": "github.com/MarlonReis/Veritas",
+      "name": "github.com/MarlonReis/Maat",
       "module": "Maat.Core"
     },
     "reporters": [ "html", "json", "progress", "cleartext" ],

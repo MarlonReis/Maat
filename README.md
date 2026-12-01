@@ -7,10 +7,10 @@
 
 # Maat
 
-[![CI](https://github.com/MarlonReis/Veritas/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MarlonReis/Veritas/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/MarlonReis/Veritas/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/MarlonReis/Veritas/actions/workflows/codeql.yml)
-[![Codecov](https://codecov.io/gh/MarlonReis/Veritas/branch/main/graph/badge.svg)](https://codecov.io/gh/MarlonReis/Veritas)
-[![Mutation score](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2FOWNER%2FREPO%2Fmain%3Fmodule%3DMaat.Core)](https://dashboard.stryker-mutator.io/reports/github.com/MarlonReis/Veritas/main#mutant/Maat.Core)
+[![CI](https://github.com/MarlonReis/Maat/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MarlonReis/Maat/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/MarlonReis/Maat/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/MarlonReis/Maat/actions/workflows/codeql.yml)
+[![Codecov](https://codecov.io/gh/MarlonReis/Maat/branch/main/graph/badge.svg)](https://codecov.io/gh/MarlonReis/Maat)
+[![Mutation score](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2FMarlonReis%2FMaat%2Fmain%3Fmodule%3DMaat.Core)](https://dashboard.stryker-mutator.io/reports/github.com/MarlonReis/Maat/main#mutant/Maat.Core)
 [![NuGet](https://img.shields.io/nuget/v/Maat.Core.svg?logo=nuget)](https://www.nuget.org/packages/Maat.Core)
 [![NuGet downloads](https://img.shields.io/nuget/dt/Maat.Core.svg?logo=nuget)](https://www.nuget.org/packages/Maat.Core)
 
@@ -763,7 +763,7 @@ Os exemplos deste README são testados em `tests/Maat.Core.Tests/Documentation/`
 
 ### Como ativar os badges
 
-Troque `MarlonReis/Veritas` no topo deste README e em `tests/Maat.Core.Tests/stryker-config.json` pelo dono e pelo nome do repositório no GitHub (por exemplo, `totvs/maat`). Depois, configure cada serviço:
+Os badges apontam para o repositório `MarlonReis/Maat`. Em um fork, troque esse caminho no topo deste README e em `tests/Maat.Core.Tests/stryker-config.json`. Depois, configure cada serviço:
 
 | Badge | O que fazer |
 |---|---|
