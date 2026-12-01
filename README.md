@@ -64,7 +64,13 @@ O que o Núcleo garante:
 
 ## 1. Instalação
 
-O pacote ainda não está publicado no NuGet. Há duas formas de usar.
+Depois da primeira release, instale pelo NuGet:
+
+```bash
+dotnet add package Maat.Core
+```
+
+Enquanto o pacote não estiver publicado (ou para testar uma versão local), há duas outras formas de usar.
 
 **Opção A: referenciar o projeto** (mais simples, para quem está na mesma solução).
 
@@ -753,13 +759,57 @@ O teste de mutação altera o código de propósito (troca `>` por `>=`, apaga u
 | Workflow | Quando roda | O que faz |
 |---|---|---|
 | `ci.yml` | push e pull request na `main`, ou manualmente | Restore travado pelos `packages.lock.json`; build sem avisos e testes com 100% de cobertura em Linux, Windows e macOS; envio da cobertura ao Codecov; Stryker com 100% de mutantes mortos (com resumo na página da execução e publicação no dashboard a cada push); pacote NuGet de pré-visualização como artefato |
-| `release.yml` | tag `vX.Y.Z` | Roda o `build.sh` completo, gera o pacote com a versão da tag, publica no NuGet por Trusted Publishing (OIDC, sem API key) e cria a GitHub Release com notas automáticas |
+| `release.yml` | tag `vX.Y.Z` ou `vX.Y.Z-sufixo` | Confere a tag e se ela está na `main`; roda o `build.sh` completo (100% de cobertura e de mutantes mortos) com a versão da tag; empacota todos os projetos `Maat*`; publica no NuGet por Trusted Publishing (OIDC, sem API key) e cria a GitHub Release com notas automáticas. Veja [Como publicar uma release](#como-publicar-uma-release) |
 | `codeql.yml` | push, pull request e toda segunda-feira | Análise de segurança e qualidade do código C# |
 | `dependabot.yml` | semanal | Atualiza pacotes de teste, actions e SDK do .NET |
 
 Os workflows têm permissões mínimas (só leitura, exceto onde é preciso escrever), tempo limite por job e cancelamento de execuções antigas no mesmo pull request.
 
 Os exemplos deste README são testados em `tests/Maat.Core.Tests/Documentation/`. Se um exemplo deixar de funcionar, o build acusa.
+
+### Como publicar uma release
+
+A publicação no [nuget.org](https://www.nuget.org/packages/Maat.Core) é feita só pelo workflow `release.yml`, disparado por uma tag de versão. Ninguém publica da própria máquina e não existe API key guardada: o GitHub Actions gera um token OIDC, a action `NuGet/login` troca esse token por uma chave temporária (válida por cerca de uma hora) e o pacote é enviado com ela.
+
+**Pré-requisito (uma vez só).** No nuget.org, em *Trusted Publishing*, a conta `marlonreis` precisa ter uma política ativa com:
+
+| Campo | Valor |
+|---|---|
+| Publisher | GitHub Actions |
+| Repository Owner | `MarlonReis` |
+| Repository | `Maat` |
+| Workflow | `release.yml` |
+| Pacotes | `Maat*` |
+
+> Se o arquivo `release.yml` for renomeado ou movido, ou se um pacote novo não começar com `Maat`, a política deixa de valer e o push é recusado.
+
+**Passo a passo.**
+
+1. Garanta que a `main` está verde no CI. As notas da GitHub Release são geradas a partir dos pull requests e commits desde a tag anterior, então mensagens no padrão Conventional Commits deixam as notas legíveis.
+2. Escolha a versão seguindo o [versionamento semântico](https://semver.org/lang/pt-BR/): `MAJOR` para quebra de compatibilidade, `MINOR` para funcionalidade nova, `PATCH` para correção.
+3. Crie a tag a partir da `main` e envie:
+
+   ```bash
+   git switch main && git pull
+   git tag -a v0.1.0 -m "Maat 0.1.0"
+   git push origin v0.1.0
+   ```
+
+4. Acompanhe a execução em *Actions > Release*. Ela:
+   1. confere se a tag é uma versão semântica válida e se o commit está na `main`;
+   2. roda o `build.sh` com a versão da tag (build sem avisos, 100% de cobertura e 100% de mutantes mortos);
+   3. empacota todos os projetos empacotáveis da solução (`dotnet pack Maat.sln`) e confere se todos se chamam `Maat*` e estão na versão da tag;
+   4. faz o login no NuGet por OIDC e publica os `.nupkg` e os símbolos `.snupkg`;
+   5. cria a GitHub Release com os pacotes anexados e notas automáticas.
+5. O pacote aparece no nuget.org em alguns minutos (a indexação na busca pode levar mais).
+
+**Pré-releases.** Uma tag com sufixo, como `v0.2.0-rc.1` ou `v0.2.0-beta.2`, gera um pacote de pré-release no NuGet e uma GitHub Release marcada como *pre-release*.
+
+**Se algo der errado.**
+
+- Se o build, a cobertura ou a mutação falharem, nada é publicado. Corrija na `main`, apague a tag (`git push origin :refs/tags/v0.1.0` e `git tag -d v0.1.0`) e crie de novo.
+- Uma versão já publicada no NuGet não pode ser sobrescrita. Se o push falhou no meio, rodar o workflow de novo é seguro (`--skip-duplicate`); se a versão saiu com defeito, despublique-a (*unlist*) no nuget.org e lance a próxima `PATCH`.
+- Erro `403` ou de login no passo do NuGet quase sempre é a política de Trusted Publishing: confira dono, repositório, nome do workflow e o padrão `Maat*`.
 
 ### Como ativar os badges
 
@@ -770,7 +820,7 @@ Os badges apontam para o repositório `MarlonReis/Maat`. Em um fork, troque esse
 | **CI** e **CodeQL** | Publique o repositório no GitHub. Os workflows `ci.yml` e `codeql.yml` rodam sozinhos a cada push e pull request na `main`. |
 | **Codecov** | Entre em [codecov.io](https://codecov.io) com a conta do GitHub, ative o repositório e salve o token como o segredo `CODECOV_TOKEN` em *Settings > Secrets and variables > Actions*. O CI já envia o `coverage.cobertura.xml`. |
 | **Mutation score** | Entre em [dashboard.stryker-mutator.io](https://dashboard.stryker-mutator.io) com a conta do GitHub, habilite o repositório, copie a API key e salve-a como o segredo `STRYKER_DASHBOARD_API_KEY`. Com o segredo, o `build.sh` publica o resultado a cada push. |
-| **NuGet** e **downloads** | Em [nuget.org](https://www.nuget.org), em *Trusted Publishing*, crie uma política com Repository Owner `MarlonReis`, Repository `Maat`, Workflow `release.yml` e pacotes `Maat*`. Não é preciso guardar API key: o `release.yml` troca o token OIDC do GitHub por uma chave temporária. Depois, crie uma tag `vX.Y.Z` e o pacote é publicado. |
+| **NuGet** e **downloads** | Em [nuget.org](https://www.nuget.org), em *Trusted Publishing*, crie uma política com Repository Owner `MarlonReis`, Repository `Maat`, Workflow `release.yml` e pacotes `Maat*`. Não é preciso guardar API key: o `release.yml` troca o token OIDC do GitHub por uma chave temporária. Depois, siga [Como publicar uma release](#como-publicar-uma-release). |
 | **Badges estáticos** (testes, cobertura, mutação, plataformas) | Não precisam de configuração. Atualize os números quando eles mudarem. Depois que o Codecov e o dashboard do Stryker estiverem ativos, os badges dinâmicos mostram os mesmos dados ao vivo e os estáticos de cobertura e mutação podem ser removidos. |
 
 ---

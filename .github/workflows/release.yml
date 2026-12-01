@@ -1,5 +1,12 @@
 name: Release
 
+# Publica os pacotes Maat* no nuget.org quando uma tag de versão é enviada:
+#   git tag v1.2.3 && git push origin v1.2.3        -> versão estável 1.2.3
+#   git tag v1.2.3-rc.1 && git push origin v1.2.3-rc.1 -> pré-release 1.2.3-rc.1
+# A publicação usa NuGet Trusted Publishing (OIDC): não há API key guardada em segredos.
+# A política no nuget.org está amarrada a este arquivo (release.yml), ao repositório
+# MarlonReis/Maat e aos pacotes Maat*. Renomear este arquivo quebra a publicação.
+
 on:
   push:
     tags: [ 'v[0-9]+.[0-9]+.[0-9]+*' ]
@@ -14,17 +21,46 @@ concurrency:
 env:
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+  NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
 
 jobs:
   release:
     name: Publicar ${{ github.ref_name }}
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     permissions:
       contents: write   # criar a GitHub Release
       id-token: write   # Trusted Publishing do NuGet (OIDC), sem API key guardada
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # histórico completo para conferir que a tag está na main
+
+      - name: Versão a partir da tag
+        id: version
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          semver='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$'
+          if [[ ! "$version" =~ $semver ]]; then
+            echo "::error::A tag '$GITHUB_REF_NAME' não é uma versão semântica válida (use vX.Y.Z ou vX.Y.Z-sufixo)."
+            exit 1
+          fi
+          prerelease=false
+          [[ "$version" == *-* ]] && prerelease=true
+          echo "value=$version" >> "$GITHUB_OUTPUT"
+          echo "prerelease=$prerelease" >> "$GITHUB_OUTPUT"
+          echo "Versão: $version (pré-release: $prerelease)"
+
+      - name: Conferir que a tag aponta para um commit da main
+        shell: bash
+        run: |
+          git fetch --no-tags origin main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::A tag $GITHUB_REF_NAME aponta para um commit que não está na main. Crie a tag a partir da main."
+            exit 1
+          fi
 
       - uses: actions/setup-dotnet@v4
         with:
@@ -34,16 +70,51 @@ jobs:
           cache: true
           cache-dependency-path: '**/packages.lock.json'
 
-      - name: Versão a partir da tag
-        id: version
-        shell: bash
-        run: echo "value=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+      - name: Restore (lock files travados)
+        run: dotnet restore Maat.sln --locked-mode
 
+      # O build.sh é o mesmo portão de qualidade do CI: build sem avisos, 100% de cobertura
+      # (linha, branch e método) e 100% de mutantes mortos. Qualquer falha impede a publicação.
+      # A variável Version é lida pelo MSBuild, então assemblies e pacotes saem com a versão da tag.
       - name: Build, cobertura de 100% e mutação com 100% de mutantes mortos
+        env:
+          Version: ${{ steps.version.outputs.value }}
         run: ./build.sh
 
-      - name: Pack
-        run: dotnet pack src/Maat.Core --configuration Release --output artifacts -p:Version=${{ steps.version.outputs.value }}
+      - name: Pack (todos os projetos empacotáveis da solução)
+        env:
+          Version: ${{ steps.version.outputs.value }}
+        run: dotnet pack Maat.sln --configuration Release --no-restore --output artifacts
+
+      - name: Conferir pacotes gerados
+        shell: bash
+        run: |
+          shopt -s nullglob
+          packages=(artifacts/*.nupkg)
+          if [ ${#packages[@]} -eq 0 ]; then
+            echo "::error::Nenhum pacote foi gerado."
+            exit 1
+          fi
+          for package in "${packages[@]}"; do
+            name="$(basename "$package")"
+            # A política de Trusted Publishing só aceita pacotes Maat*.
+            if [[ "$name" != Maat* ]]; then
+              echo "::error::$name não começa com 'Maat' e seria recusado pelo nuget.org."
+              exit 1
+            fi
+            if [[ "$name" != *".${{ steps.version.outputs.value }}.nupkg" ]]; then
+              echo "::error::$name não está na versão ${{ steps.version.outputs.value }}."
+              exit 1
+            fi
+            echo "- \`$name\`" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Guardar pacotes como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuget-packages-${{ steps.version.outputs.value }}
+          path: artifacts/
+          retention-days: 90
 
       - name: Login no NuGet (Trusted Publishing)
         id: nuget-login
@@ -51,10 +122,21 @@ jobs:
         with:
           user: marlonreis
 
+      # Os .snupkg (símbolos) que estão ao lado de cada .nupkg são enviados junto.
       - name: Publicar no NuGet
-        run: dotnet nuget push "artifacts/*.nupkg" --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+        run: >
+          dotnet nuget push "artifacts/*.nupkg"
+          --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}"
+          --source https://api.nuget.org/v3/index.json
+          --skip-duplicate
 
       - name: Criar GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "${{ github.ref_name }}" artifacts/* --title "${{ github.ref_name }}" --generate-notes --verify-tag
+        shell: bash
+        run: |
+          args=(--title "${GITHUB_REF_NAME}" --generate-notes --verify-tag)
+          if [ "${{ steps.version.outputs.prerelease }}" = "true" ]; then
+            args+=(--prerelease)
+          fi
+          gh release create "${GITHUB_REF_NAME}" artifacts/* "${args[@]}"

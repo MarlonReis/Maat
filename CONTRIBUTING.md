@@ -12,5 +12,7 @@
 O projeto segue o [versionamento semântico](https://semver.org/lang/pt-BR/). Uma release é publicada no NuGet ao criar uma tag `vX.Y.Z`:
 
 ```bash
-git tag v0.1.0 && git push origin v0.1.0
+git tag -a v0.1.0 -m "Maat 0.1.0" && git push origin v0.1.0
 ```
+
+O passo a passo completo, incluindo pré-releases e o que fazer se algo falhar, está em [Como publicar uma release](README.md#como-publicar-uma-release).
