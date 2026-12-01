@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/veritas-logo-dark.svg">
+    <img src="assets/veritas-logo-light.svg" alt="Veritas: validação regulatória brasileira para .NET" width="480">
+  </picture>
+</p>
+
 # Veritas
 
 [![CI](https://github.com/MarlonReis/Veritas/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MarlonReis/Veritas/actions/workflows/ci.yml)
