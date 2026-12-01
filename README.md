@@ -726,7 +726,7 @@ dotnet build Veritas.sln -c Release
 **Testar com cobertura mínima de 100%** de linha, branch e método:
 
 ```bash
-dotnet test tests/Veritas.Core.Tests /p:CollectCoverage=true /p:Threshold=100 /p:ThresholdType=line%2cbranch%2cmethod
+dotnet test tests/Veritas.Core.Tests -p:CollectCoverage=true -p:Threshold=100 -p:ThresholdType=line%2cbranch%2cmethod
 ```
 
 > Use `%2c` no lugar das vírgulas. No zsh (terminal padrão do Mac), a vírgula literal quebra o parâmetro.

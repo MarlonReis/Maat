@@ -13,7 +13,7 @@ Invoke-Step { dotnet build Veritas.sln --configuration Release }
 
 Get-ChildItem tests -Filter *.Tests.csproj -Recurse | ForEach-Object {
     $project = $_.FullName
-    Invoke-Step { dotnet test $project --configuration Release --no-build /p:CollectCoverage=true /p:Threshold=100 '/p:ThresholdType=line%2cbranch%2cmethod' /p:CoverletOutputFormat=cobertura }
+    Invoke-Step { dotnet test $project --configuration Release --no-build -p:CollectCoverage=true -p:Threshold=100 '-p:ThresholdType=line%2cbranch%2cmethod' -p:CoverletOutputFormat=cobertura }
 }
 
 # Com STRYKER_DASHBOARD_API_KEY definida (no CI), o resultado também vai para o dashboard do Stryker.

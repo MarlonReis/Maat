@@ -52,8 +52,8 @@ jobs:
           dotnet test tests/Veritas.Core.Tests --configuration Release --no-build
           --logger "trx;LogFileName=test-results.trx"
           --results-directory TestResults
-          /p:CollectCoverage=true /p:Threshold=100 /p:ThresholdType=line%2cbranch%2cmethod
-          /p:CoverletOutputFormat=cobertura /p:CoverletOutput=$GITHUB_WORKSPACE/TestResults/coverage.cobertura.xml
+          -p:CollectCoverage=true -p:Threshold=100 -p:ThresholdType=line%2cbranch%2cmethod
+          -p:CoverletOutputFormat=cobertura -p:CoverletOutput=$GITHUB_WORKSPACE/TestResults/coverage.cobertura.xml
 
       - name: Enviar cobertura ao Codecov
         if: matrix.os == 'ubuntu-latest' && !cancelled()

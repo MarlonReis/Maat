@@ -43,7 +43,7 @@ jobs:
         run: ./build.sh
 
       - name: Pack
-        run: dotnet pack src/Veritas.Core --configuration Release --output artifacts /p:Version=${{ steps.version.outputs.value }}
+        run: dotnet pack src/Veritas.Core --configuration Release --output artifacts -p:Version=${{ steps.version.outputs.value }}
 
       - name: Login no NuGet (Trusted Publishing)
         id: nuget-login
