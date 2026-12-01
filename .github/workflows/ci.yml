@@ -34,9 +34,9 @@ jobs:
 
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: |
-            8.0.x
-            10.0.x
+          # SDK da versão fixada no global.json (atualizada pelo Dependabot) e runtime 8.0 para os testes net8.0.
+          global-json-file: global.json
+          dotnet-version: 8.0.x
           cache: true
           cache-dependency-path: '**/packages.lock.json'
 
@@ -82,9 +82,9 @@ jobs:
 
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: |
-            8.0.x
-            10.0.x
+          # SDK da versão fixada no global.json (atualizada pelo Dependabot) e runtime 8.0 para os testes net8.0.
+          global-json-file: global.json
+          dotnet-version: 8.0.x
           cache: true
           cache-dependency-path: '**/packages.lock.json'
 
@@ -126,9 +126,9 @@ jobs:
 
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: |
-            8.0.x
-            10.0.x
+          # SDK da versão fixada no global.json (atualizada pelo Dependabot) e runtime 8.0 para os testes net8.0.
+          global-json-file: global.json
+          dotnet-version: 8.0.x
           cache: true
           cache-dependency-path: '**/packages.lock.json'
 
