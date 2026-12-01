@@ -1,6 +1,6 @@
 <Project>
 
-  <!-- Configuração comum a todos os projetos da solução Veritas. -->
+  <!-- Configuração comum a todos os projetos da solução Maat. -->
   <PropertyGroup>
     <LangVersion>8.0</LangVersion>
     <Nullable>enable</Nullable>
@@ -26,8 +26,8 @@
     <VersionPrefix>0.1.0</VersionPrefix>
     <Authors>TOTVS</Authors>
     <Company>TOTVS</Company>
-    <Product>Veritas</Product>
-    <Description>Veritas: biblioteca de validação regulatória brasileira com API fluente, retorno Result (Either) e zero dependências.</Description>
+    <Product>Maat</Product>
+    <Description>Maat: biblioteca de validação regulatória brasileira com API fluente, retorno Result (Either) e zero dependências.</Description>
     <PackageTags>validation;brazil;cpf;cnpj;nfe;sped;esocial;either;result</PackageTags>
     <RepositoryUrl>https://github.com/totvs/veritas</RepositoryUrl>
     <RepositoryType>git</RepositoryType>

@@ -1,5 +1,5 @@
 # ==========================================================
-# Veritas · .gitignore para bibliotecas .NET
+# Maat · .gitignore para bibliotecas .NET
 # Mantidos de propósito no repositório: packages.lock.json,
 # .config/dotnet-tools.json, global.json e Directory.*.props.
 # ==========================================================

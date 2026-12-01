@@ -41,15 +41,15 @@ jobs:
           cache-dependency-path: '**/packages.lock.json'
 
       - name: Restore (lock files travados)
-        run: dotnet restore Veritas.sln --locked-mode
+        run: dotnet restore Maat.sln --locked-mode
 
       - name: Build sem avisos (netstandard2.0 e net8.0)
-        run: dotnet build Veritas.sln --configuration Release --no-restore
+        run: dotnet build Maat.sln --configuration Release --no-restore
 
       - name: Testes com cobertura mínima de 100%
         shell: bash
         run: >
-          dotnet test tests/Veritas.Core.Tests --configuration Release --no-build
+          dotnet test tests/Maat.Core.Tests --configuration Release --no-build
           --logger "trx;LogFileName=test-results.trx"
           --results-directory TestResults
           -p:CollectCoverage=true -p:Threshold=100 -p:ThresholdType=line%2cbranch%2cmethod
@@ -92,7 +92,7 @@ jobs:
         run: dotnet tool restore
 
       - name: Stryker com 100% de mutantes mortos
-        working-directory: tests/Veritas.Core.Tests
+        working-directory: tests/Maat.Core.Tests
         shell: bash
         env:
           STRYKER_DASHBOARD_API_KEY: ${{ secrets.STRYKER_DASHBOARD_API_KEY }}
@@ -106,14 +106,14 @@ jobs:
       - name: Resumo da mutação
         if: ${{ !cancelled() }}
         shell: bash
-        run: cat tests/Veritas.Core.Tests/StrykerOutput/*/reports/mutation-report.md >> "$GITHUB_STEP_SUMMARY" || true
+        run: cat tests/Maat.Core.Tests/StrykerOutput/*/reports/mutation-report.md >> "$GITHUB_STEP_SUMMARY" || true
 
       - name: Publicar relatório do Stryker
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: stryker-report
-          path: tests/Veritas.Core.Tests/StrykerOutput/*/reports/
+          path: tests/Maat.Core.Tests/StrykerOutput/*/reports/
           retention-days: 14
 
   pack:
@@ -133,10 +133,10 @@ jobs:
           cache-dependency-path: '**/packages.lock.json'
 
       - name: Restore (lock files travados)
-        run: dotnet restore Veritas.sln --locked-mode
+        run: dotnet restore Maat.sln --locked-mode
 
       - name: Pack
-        run: dotnet pack src/Veritas.Core --no-restore --configuration Release --output artifacts --version-suffix "ci.${{ github.run_number }}"
+        run: dotnet pack src/Maat.Core --no-restore --configuration Release --output artifacts --version-suffix "ci.${{ github.run_number }}"
 
       - name: Publicar pacote como artefato
         uses: actions/upload-artifact@v4

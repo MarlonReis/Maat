@@ -1,12 +1,12 @@
-# Prompt: documentação de um módulo da Veritas
+# Prompt: documentação de um módulo da Maat
 
-Use este prompt para gerar (ou regerar) a documentação de qualquer módulo da Veritas. Troque `<MODULO>` pelo nome do projeto, como `Veritas.Core` ou `Veritas.Fiscal`, e `<ARQUIVO>` pelo destino, como `README.md` na raiz ou `src/<MODULO>/README.md`.
+Use este prompt para gerar (ou regerar) a documentação de qualquer módulo da Maat. Troque `<MODULO>` pelo nome do projeto, como `Maat.Core` ou `Maat.Fiscal`, e `<ARQUIVO>` pelo destino, como `README.md` na raiz ou `src/<MODULO>/README.md`.
 
 ---
 
-Papel: você é um redator técnico sênior e engenheiro .NET. Vai escrever a documentação do módulo `<MODULO>` da Veritas, uma biblioteca C# de validação regulatória brasileira, e gravá-la em `<ARQUIVO>`.
+Papel: você é um redator técnico sênior e engenheiro .NET. Vai escrever a documentação do módulo `<MODULO>` da Maat, uma biblioteca C# de validação regulatória brasileira, e gravá-la em `<ARQUIVO>`.
 
-Público: desde a pessoa que nunca usou a Veritas (e pode estar começando em C#) até o desenvolvedor sênior do ERP. A pessoa leiga precisa conseguir validar o primeiro objeto só lendo o documento, sem abrir o código.
+Público: desde a pessoa que nunca usou a Maat (e pode estar começando em C#) até o desenvolvedor sênior do ERP. A pessoa leiga precisa conseguir validar o primeiro objeto só lendo o documento, sem abrir o código.
 
 Fontes obrigatórias (leia antes de escrever, e não invente nada que não esteja nelas):
 1. O código em `src/<MODULO>/`: tipos públicos, assinaturas, XML docs, códigos de erro (`*ErrorCodes`) e mensagens padrão (`Resources/*.resx`).
@@ -19,7 +19,7 @@ Idioma e tom: português do Brasil, frases completas e diretas, sem jargão sem 
 Estrutura obrigatória, nesta ordem:
 1. **O que é**: um parágrafo sobre o problema que o módulo resolve e para quem, mais uma lista curta com as garantias (alvos, zero dependências, cobertura, mutação).
 2. **Instalação**: como referenciar o projeto ou o pacote, o `using` necessário e por que o namespace tem esse nome.
-3. **Primeiro uso, passo a passo**: uma classe de exemplo completa, validada com `Veritas.For(this)`, e como ler o resultado com `Match`, `IsSuccess`/`Errors`. Mostre a saída esperada.
+3. **Primeiro uso, passo a passo**: uma classe de exemplo completa, validada com `Maat.For(this)`, e como ler o resultado com `Match`, `IsSuccess`/`Errors`. Mostre a saída esperada.
 4. **Conceitos**: o `Result<T>` (Either), `Error` e `ErrorCollection`, campos, regras, contratos, com um diagrama Mermaid do fluxo de validação e outro (classDiagram) com a hierarquia de `Result`/`Error`.
 5. **Catálogo de regras**: uma tabela com todas as regras públicas, contendo assinatura, tipos de campo aceitos, exemplo de uma linha, código de erro e mensagem padrão. Diga como cada regra trata o valor nulo.
 6. **Personalização**: mensagens por regra, placeholders (`{field}`, `{value}`, `{compare}`, `{min}`, `{max}`, `{length}`), mensagem por função, `WithMessage`, `WithCode`, `WithSeverity`, `WithName` e `IMessageProvider`.

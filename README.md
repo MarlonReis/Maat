@@ -1,18 +1,18 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/veritas-logo-dark.svg">
-    <img src="assets/veritas-logo-light.svg" alt="Veritas: validação regulatória brasileira para .NET" width="480">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/maat-logo-dark.svg">
+    <img src="assets/maat-logo-light.svg" alt="Maat: validação regulatória brasileira para .NET" width="480">
   </picture>
 </p>
 
-# Veritas
+# Maat
 
 [![CI](https://github.com/MarlonReis/Veritas/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MarlonReis/Veritas/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/MarlonReis/Veritas/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/MarlonReis/Veritas/actions/workflows/codeql.yml)
 [![Codecov](https://codecov.io/gh/MarlonReis/Veritas/branch/main/graph/badge.svg)](https://codecov.io/gh/MarlonReis/Veritas)
-[![Mutation score](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2FOWNER%2FREPO%2Fmain%3Fmodule%3DVeritas.Core)](https://dashboard.stryker-mutator.io/reports/github.com/MarlonReis/Veritas/main#mutant/Veritas.Core)
-[![NuGet](https://img.shields.io/nuget/v/Veritas.Core.svg?logo=nuget)](https://www.nuget.org/packages/Veritas.Core)
-[![NuGet downloads](https://img.shields.io/nuget/dt/Veritas.Core.svg?logo=nuget)](https://www.nuget.org/packages/Veritas.Core)
+[![Mutation score](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2FOWNER%2FREPO%2Fmain%3Fmodule%3DMaat.Core)](https://dashboard.stryker-mutator.io/reports/github.com/MarlonReis/Veritas/main#mutant/Maat.Core)
+[![NuGet](https://img.shields.io/nuget/v/Maat.Core.svg?logo=nuget)](https://www.nuget.org/packages/Maat.Core)
+[![NuGet downloads](https://img.shields.io/nuget/dt/Maat.Core.svg?logo=nuget)](https://www.nuget.org/packages/Maat.Core)
 
 ![Testes](https://img.shields.io/badge/testes-577%20passando-brightgreen?logo=xunit)
 ![Cobertura](https://img.shields.io/badge/cobertura-100%25%20linha%20%7C%20branch%20%7C%20m%C3%A9todo-brightgreen)
@@ -30,9 +30,11 @@
 
 > Os badges da primeira linha leem dados ao vivo e passam a funcionar depois de publicar o repositório no GitHub, configurar o CI e publicar o pacote. Os das demais linhas mostram os resultados atuais medidos no build. Veja [Como ativar os badges](#como-ativar-os-badges).
 
-**Veritas** é uma biblioteca C# para validar dados de acordo com as regras brasileiras: CPF, CNPJ, e-mail, valores, datas, documentos fiscais e, nos próximos módulos, as exigências de cada órgão regulador (Receita Federal, SEFAZ, eSocial, BACEN e outros). Ela foi pensada para ser a camada de validação de um ERP, mas funciona em qualquer projeto .NET.
+**Maat** é uma biblioteca C# para validar dados de acordo com as regras brasileiras: CPF, CNPJ, e-mail, valores, datas, documentos fiscais e, nos próximos módulos, as exigências de cada órgão regulador (Receita Federal, SEFAZ, eSocial, BACEN e outros). Ela foi pensada para ser a camada de validação de um ERP, mas funciona em qualquer projeto .NET.
 
-Este repositório traz, por enquanto, o primeiro módulo: o **Núcleo** (`Veritas.Core`). Ele contém a forma de escrever as validações, as regras básicas e as peças que os outros módulos vão reaproveitar.
+O nome vem de Maat, a deusa egípcia da verdade e da justiça. No julgamento dos mortos, a balança de Maat pesava o coração contra uma pena: é o que a biblioteca faz com os dados, pesando cada valor contra as regras.
+
+Este repositório traz, por enquanto, o primeiro módulo: o **Núcleo** (`Maat.Core`). Ele contém a forma de escrever as validações, as regras básicas e as peças que os outros módulos vão reaproveitar.
 
 O que o Núcleo garante:
 
@@ -67,26 +69,26 @@ O pacote ainda não está publicado no NuGet. Há duas formas de usar.
 **Opção A: referenciar o projeto** (mais simples, para quem está na mesma solução).
 
 ```bash
-dotnet add SeuProjeto.csproj reference caminho/para/Veritas/src/Veritas.Core/Veritas.Core.csproj
+dotnet add SeuProjeto.csproj reference caminho/para/Maat/src/Maat.Core/Maat.Core.csproj
 ```
 
 **Opção B: gerar o pacote e usá-lo de uma pasta local.**
 
 ```bash
-dotnet pack src/Veritas.Core -c Release -o ./pacotes
+dotnet pack src/Maat.Core -c Release -o ./pacotes
 ```
 
 ```bash
-dotnet add SeuProjeto.csproj package Veritas.Core --source ./pacotes
+dotnet add SeuProjeto.csproj package Maat.Core --source ./pacotes
 ```
 
 Depois, no arquivo C#, basta **um único `using`**:
 
 ```csharp
-using VeritasLib;
+using MaatLib;
 ```
 
-> **Por que `VeritasLib` e não `Veritas`?** Para você escrever `Veritas.For(this)`, nenhum namespace pode se chamar `Veritas`. Se existisse, o C# encontraria o namespace antes da classe e o código não compilaria (erro CS0234). Por isso os namespaces começam com `VeritasLib`, e o pacote continua se chamando `Veritas.Core`.
+> **Por que `MaatLib` e não `Maat`?** Para você escrever `Maat.For(this)`, nenhum namespace pode se chamar `Maat`. Se existisse, o C# encontraria o namespace antes da classe e o código não compilaria (erro CS0234). Por isso os namespaces começam com `MaatLib`, e o pacote continua se chamando `Maat.Core`.
 
 ---
 
@@ -104,7 +106,7 @@ Imagine um cadastro de colaborador. Queremos garantir que:
 ### Passo 1: escreva a classe e o método `Validate`
 
 ```csharp
-using VeritasLib;
+using MaatLib;
 
 public sealed class Employee : IValidatable<Employee>
 {
@@ -118,7 +120,7 @@ public sealed class Employee : IValidatable<Employee>
     public Address? Address { get; set; }
 
     public Result<Employee> Validate() =>
-        Veritas.For(this)                                   // 1. comece pelo objeto
+        Maat.For(this)                                   // 1. comece pelo objeto
             .Field(x => x.Name)                              // 2. escolha o campo
                 .Required("Informe o nome do colaborador.")  // 3. aplique as regras
                 .MaxLength(100)
@@ -186,11 +188,11 @@ foreach (var error in result.Errors)
 Saída:
 
 ```text
-[VER.CPF.INVALID] Cpf: O CPF 123.456.789-00 não é válido.
-[VER.EMAIL] Email: O campo Email deve ser um e-mail válido.
-[VER.POSITIVE] Salary: O campo Salary deve ser maior que zero.
-[VER.EXACT_LENGTH] Address.ZipCode: O CEP deve ter 8 dígitos.
-[VER.REQUIRED] Address.City: O campo City é obrigatório.
+[MAAT.CPF.INVALID] Cpf: O CPF 123.456.789-00 não é válido.
+[MAAT.EMAIL] Email: O campo Email deve ser um e-mail válido.
+[MAAT.POSITIVE] Salary: O campo Salary deve ser maior que zero.
+[MAAT.EXACT_LENGTH] Address.ZipCode: O CEP deve ter 8 dígitos.
+[MAAT.REQUIRED] Address.City: O campo City é obrigatório.
 ```
 
 Cada linha traz o **código** do erro (que o seu sistema usa para decidir o que fazer), o **campo** (com o caminho completo, como `Address.ZipCode`) e a **mensagem** para o usuário.
@@ -230,7 +232,7 @@ Cada `Error` tem quatro informações:
 
 | Propriedade | Exemplo | Para que serve |
 |---|---|---|
-| `Code` | `VER.CPF.INVALID` | Código estável: use-o no ERP para decidir o que fazer |
+| `Code` | `MAAT.CPF.INVALID` | Código estável: use-o no ERP para decidir o que fazer |
 | `Field` | `Address.ZipCode` | Caminho do campo com erro |
 | `Message` | `O CEP deve ter 8 dígitos.` | Texto para o usuário |
 | `Severity` | `Error`, `Warning` ou `Information` | Gravidade, para exibir ou registrar |
@@ -241,7 +243,7 @@ Cada `Error` tem quatro informações:
 
 | Termo | Significado |
 |---|---|
-| **Contrato** | O conjunto de regras de um objeto, iniciado por `Veritas.For(objeto)` ou escrito como uma classe `Contract<T>` |
+| **Contrato** | O conjunto de regras de um objeto, iniciado por `Maat.For(objeto)` ou escrito como uma classe `Contract<T>` |
 | **Campo** | A propriedade escolhida em `.Field(x => x.Propriedade)` |
 | **Regra** | Uma verificação, como `.Required()` ou `.Cpf()`. Cada uma tem código e mensagem padrão |
 | **Result** | O retorno: sucesso com o objeto ou falha com os erros |
@@ -251,7 +253,7 @@ Cada `Error` tem quatro informações:
 
 ```mermaid
 flowchart TD
-    A["Veritas.For(objeto)"] --> B[".Field(x => x.Campo)"]
+    A["Maat.For(objeto)"] --> B[".Field(x => x.Campo)"]
     B --> C{"Condição When?"}
     C -- "falsa" --> G["Pula as regras seguintes do campo"]
     C -- "verdadeira ou sem When" --> D["Executa a próxima regra"]
@@ -328,12 +330,12 @@ As regras são **tipadas pelo campo**: `Cpf()` só aparece para textos e `Positi
 
 | Regra | Campos | Exemplo | Código | Mensagem padrão |
 |---|---|---|---|---|
-| `Required()` | texto | `.Field(x => x.Name).Required()` | `VER.REQUIRED` | O campo {field} é obrigatório. (recusa nulo, vazio e só espaços) |
-| `Required()` | objeto, tipo anulável (`int?`, `DateTime?`) | `.Field(x => x.Address).Required()` | `VER.REQUIRED` | O campo {field} é obrigatório. |
-| `NotNull()` | objeto, tipo anulável | `.Field(x => x.Address).NotNull()` | `VER.NOT_NULL` | O campo {field} não pode ser nulo. |
-| `Null()` | objeto, tipo anulável | `.Field(x => x.EndDate).When(x => x.IsActive).Null()` | `VER.NULL` | O campo {field} deve ser nulo. |
-| `NotEmpty()` | texto, coleção | `.Field(x => x.Items).NotEmpty()` | `VER.NOT_EMPTY` | O campo {field} não pode ser vazio. |
-| `Empty()` | texto, coleção | `.Field(x => x.Notes).Empty()` | `VER.EMPTY` | O campo {field} deve ser vazio. |
+| `Required()` | texto | `.Field(x => x.Name).Required()` | `MAAT.REQUIRED` | O campo {field} é obrigatório. (recusa nulo, vazio e só espaços) |
+| `Required()` | objeto, tipo anulável (`int?`, `DateTime?`) | `.Field(x => x.Address).Required()` | `MAAT.REQUIRED` | O campo {field} é obrigatório. |
+| `NotNull()` | objeto, tipo anulável | `.Field(x => x.Address).NotNull()` | `MAAT.NOT_NULL` | O campo {field} não pode ser nulo. |
+| `Null()` | objeto, tipo anulável | `.Field(x => x.EndDate).When(x => x.IsActive).Null()` | `MAAT.NULL` | O campo {field} deve ser nulo. |
+| `NotEmpty()` | texto, coleção | `.Field(x => x.Items).NotEmpty()` | `MAAT.NOT_EMPTY` | O campo {field} não pode ser vazio. |
+| `Empty()` | texto, coleção | `.Field(x => x.Notes).Empty()` | `MAAT.EMPTY` | O campo {field} deve ser vazio. |
 
 ### Comparação
 
@@ -341,16 +343,16 @@ Funcionam com números, datas e qualquer tipo de valor comparável, inclusive na
 
 | Regra | Exemplo | Código | Mensagem padrão |
 |---|---|---|---|
-| `GreaterThan(valor)` | `.Field(x => x.Age).GreaterThan(17)` | `VER.GREATER_THAN` | O campo {field} deve ser maior que {compare}. |
-| `GreaterThanOrEqual(valor)` | `.Field(x => x.End).GreaterThanOrEqual(x => x.Start)` | `VER.GREATER_THAN_OR_EQUAL` | O campo {field} deve ser maior ou igual a {compare}. |
-| `LessThan(valor)` | `.Field(x => x.Discount).LessThan(100m)` | `VER.LESS_THAN` | O campo {field} deve ser menor que {compare}. |
-| `LessThanOrEqual(valor)` | `.Field(x => x.Salary).LessThanOrEqual(x => x.SalaryCap)` | `VER.LESS_THAN_OR_EQUAL` | O campo {field} deve ser menor ou igual a {compare}. |
-| `Equal(valor)` | `.Field(x => x.Confirmation).Equal(x => x.Password)` | `VER.EQUAL` | O campo {field} deve ser igual a {compare}. |
-| `NotEqual(valor)` | `.Field(x => x.NewPassword).NotEqual(x => x.OldPassword)` | `VER.NOT_EQUAL` | O campo {field} deve ser diferente de {compare}. |
-| `Between(min, max)` | `.Field(x => x.Percent).Between(0m, 100m)` | `VER.BETWEEN` | O campo {field} deve estar entre {min} e {max}. |
-| `Positive()` | `.Field(x => x.Amount).Positive()` | `VER.POSITIVE` | O campo {field} deve ser maior que zero. |
-| `PositiveOrZero()` | `.Field(x => x.Stock).PositiveOrZero()` | `VER.POSITIVE_OR_ZERO` | O campo {field} não pode ser negativo. |
-| `Negative()` | `.Field(x => x.Adjustment).Negative()` | `VER.NEGATIVE` | O campo {field} deve ser menor que zero. |
+| `GreaterThan(valor)` | `.Field(x => x.Age).GreaterThan(17)` | `MAAT.GREATER_THAN` | O campo {field} deve ser maior que {compare}. |
+| `GreaterThanOrEqual(valor)` | `.Field(x => x.End).GreaterThanOrEqual(x => x.Start)` | `MAAT.GREATER_THAN_OR_EQUAL` | O campo {field} deve ser maior ou igual a {compare}. |
+| `LessThan(valor)` | `.Field(x => x.Discount).LessThan(100m)` | `MAAT.LESS_THAN` | O campo {field} deve ser menor que {compare}. |
+| `LessThanOrEqual(valor)` | `.Field(x => x.Salary).LessThanOrEqual(x => x.SalaryCap)` | `MAAT.LESS_THAN_OR_EQUAL` | O campo {field} deve ser menor ou igual a {compare}. |
+| `Equal(valor)` | `.Field(x => x.Confirmation).Equal(x => x.Password)` | `MAAT.EQUAL` | O campo {field} deve ser igual a {compare}. |
+| `NotEqual(valor)` | `.Field(x => x.NewPassword).NotEqual(x => x.OldPassword)` | `MAAT.NOT_EQUAL` | O campo {field} deve ser diferente de {compare}. |
+| `Between(min, max)` | `.Field(x => x.Percent).Between(0m, 100m)` | `MAAT.BETWEEN` | O campo {field} deve estar entre {min} e {max}. |
+| `Positive()` | `.Field(x => x.Amount).Positive()` | `MAAT.POSITIVE` | O campo {field} deve ser maior que zero. |
+| `PositiveOrZero()` | `.Field(x => x.Stock).PositiveOrZero()` | `MAAT.POSITIVE_OR_ZERO` | O campo {field} não pode ser negativo. |
+| `Negative()` | `.Field(x => x.Adjustment).Negative()` | `MAAT.NEGATIVE` | O campo {field} deve ser menor que zero. |
 
 `Equal` e `NotEqual` funcionam com qualquer tipo; para textos, a comparação diferencia maiúsculas de minúsculas. Os limites de `Between` são inclusivos.
 
@@ -358,13 +360,13 @@ Funcionam com números, datas e qualquer tipo de valor comparável, inclusive na
 
 | Regra | Exemplo | Código | Mensagem padrão |
 |---|---|---|---|
-| `IsNumber()` | `.Field(x => x.Quantity).IsNumber()` | `VER.NUMBER` | O campo {field} deve ser numérico. |
-| `Length(min, max)` | `.Field(x => x.Name).Length(3, 100)` | `VER.LENGTH` | O campo {field} deve ter entre {min} e {max} caracteres. |
-| `Length(n)` | `.Field(x => x.ZipCode).Length(8)` | `VER.EXACT_LENGTH` | O campo {field} deve ter exatamente {length} caracteres. |
-| `MinLength(n)` | `.Field(x => x.Password).MinLength(8)` | `VER.MIN_LENGTH` | O campo {field} deve ter ao menos {min} caracteres. |
-| `MaxLength(n)` | `.Field(x => x.Name).MaxLength(100)` | `VER.MAX_LENGTH` | O campo {field} deve ter no máximo {max} caracteres. |
-| `Email()` | `.Field(x => x.Email).Email()` | `VER.EMAIL` | O campo {field} deve ser um e-mail válido. |
-| `Matches(padrao)` | `.Field(x => x.Plate).Matches("^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$")` | `VER.MATCHES` | O campo {field} está em um formato inválido. |
+| `IsNumber()` | `.Field(x => x.Quantity).IsNumber()` | `MAAT.NUMBER` | O campo {field} deve ser numérico. |
+| `Length(min, max)` | `.Field(x => x.Name).Length(3, 100)` | `MAAT.LENGTH` | O campo {field} deve ter entre {min} e {max} caracteres. |
+| `Length(n)` | `.Field(x => x.ZipCode).Length(8)` | `MAAT.EXACT_LENGTH` | O campo {field} deve ter exatamente {length} caracteres. |
+| `MinLength(n)` | `.Field(x => x.Password).MinLength(8)` | `MAAT.MIN_LENGTH` | O campo {field} deve ter ao menos {min} caracteres. |
+| `MaxLength(n)` | `.Field(x => x.Name).MaxLength(100)` | `MAAT.MAX_LENGTH` | O campo {field} deve ter no máximo {max} caracteres. |
+| `Email()` | `.Field(x => x.Email).Email()` | `MAAT.EMAIL` | O campo {field} deve ser um e-mail válido. |
+| `Matches(padrao)` | `.Field(x => x.Plate).Matches("^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$")` | `MAAT.MATCHES` | O campo {field} está em um formato inválido. |
 
 `IsNumber` aceita sinal opcional e ponto decimal (`-12.50`), sem separador de milhar, em qualquer cultura. `Email` verifica só o formato, não se a caixa postal existe. `Matches` usa expressão regular .NET, com tempo limite de 1 segundo.
 
@@ -372,8 +374,8 @@ Funcionam com números, datas e qualquer tipo de valor comparável, inclusive na
 
 | Regra | Exemplo | Código | Mensagem padrão |
 |---|---|---|---|
-| `Cpf()` | `.Field(x => x.Cpf).Cpf()` | `VER.CPF.INVALID` | O CPF {value} não é válido. |
-| `Cnpj()` | `.Field(x => x.Cnpj).Cnpj()` | `VER.CNPJ.INVALID` | O CNPJ {value} não é válido. |
+| `Cpf()` | `.Field(x => x.Cpf).Cpf()` | `MAAT.CPF.INVALID` | O CPF {value} não é válido. |
+| `Cnpj()` | `.Field(x => x.Cnpj).Cnpj()` | `MAAT.CNPJ.INVALID` | O CNPJ {value} não é válido. |
 
 As duas aceitam o valor com ou sem máscara (`529.982.247-25` ou `52998224725`) e recusam sequências repetidas como `111.111.111-11`. `Cnpj()` já aceita o **CNPJ alfanumérico** (`12.ABC.345/01DE-35`), que começa a ser emitido em julho de 2026.
 
@@ -382,7 +384,7 @@ As duas aceitam o valor com ou sem máscara (`529.982.247-25` ou `52998224725`) 
 | Regra | Exemplo | Código |
 |---|---|---|
 | `SetContract(contrato)` | `.Field(x => x.Address).SetContract(new AddressContract())` | os do contrato filho, com o campo prefixado (`Address.City`) |
-| `Must(predicado)` | `.Field(x => x.BirthDate).Must(d => d <= DateTime.Today)` | `VER.PREDICATE.INVALID` (mensagem: O campo {field} é inválido.) |
+| `Must(predicado)` | `.Field(x => x.BirthDate).Must(d => d <= DateTime.Today)` | `MAAT.PREDICATE.INVALID` (mensagem: O campo {field} é inválido.) |
 
 > `Must` é uma **válvula de escape** para regras de negócio que não têm regra nomeada. Sempre que existir uma regra pronta, prefira a regra pronta, que tem código estável e mensagem padrão.
 
@@ -407,7 +409,7 @@ Use estes marcadores em qualquer mensagem. Eles são preenchidos com cultura inv
 ```csharp
 var person = new Person { Name = "", Salary = -10m };
 
-var result = Veritas.For(person)
+var result = Maat.For(person)
     .Field(x => x.Name)
         .Required()
         .WithName("nome completo")                    // muda o {field}, não o caminho do erro
@@ -424,7 +426,7 @@ var result = Veritas.For(person)
 `WithMessage` e `WithCode` trocam a mensagem e o código da **regra imediatamente anterior**:
 
 ```csharp
-Veritas.For(new Person { Name = "Al" })
+Maat.For(new Person { Name = "Al" })
     .Field(x => x.Name).MinLength(3).WithMessage("O nome precisa de {min} letras ou mais.").WithCode("RH010")
     .Validate();
 
@@ -438,10 +440,10 @@ Com um `IMessageProvider`, você troca as mensagens padrão pelo código, sem me
 ```csharp
 var messages = new DictionaryMessageProvider(new Dictionary<string, string>
 {
-    ["VER.REQUIRED"] = "Por favor, preencha o campo {field}.",
+    ["MAAT.REQUIRED"] = "Por favor, preencha o campo {field}.",
 });
 
-Veritas.For(new Person(), messages).Field(x => x.Name).Required().Validate();
+Maat.For(new Person(), messages).Field(x => x.Name).Required().Validate();
 // Por favor, preencha o campo Name.
 ```
 
@@ -466,7 +468,7 @@ A mensagem final é escolhida nesta ordem:
     .Cnpj()
 ```
 
-Com `IsCompany = true` e `Cnpj` vazio, o erro é `[VER.REQUIRED] Cnpj: O campo Cnpj é obrigatório.`. Com `Cnpj = "12.ABC.345/01DE-35"`, a validação passa.
+Com `IsCompany = true` e `Cnpj` vazio, o erro é `[MAAT.REQUIRED] Cnpj: O campo Cnpj é obrigatório.`. Com `Cnpj = "12.ABC.345/01DE-35"`, a validação passa.
 
 ### Comparar com outro campo
 
@@ -481,7 +483,7 @@ Passe uma função que lê o outro campo. O valor dele aparece em `{compare}`:
 ### Regra própria com `Must`
 
 ```csharp
-Veritas.For(person)
+Maat.For(person)
     .Field(x => x.BirthDate)
         .Must(date => date <= DateTime.Today, "A data de nascimento não pode estar no futuro.", "RH002")
     .Validate();
@@ -494,7 +496,7 @@ Veritas.For(person)
 ### Parar no primeiro erro (`FailFast`)
 
 ```csharp
-var builder = Veritas.For(new Person { Name = null, Salary = 0m })
+var builder = Maat.For(new Person { Name = null, Salary = 0m })
     .Field(x => x.Name).Required()
     .Field(x => x.Salary).Positive();
 
@@ -510,8 +512,8 @@ Use `Accumulate` em formulários (o usuário vê tudo) e `FailFast` em processam
 
 ```csharp
 Result<Unit> all = Result.Combine(
-    Veritas.For(new Person()).Field(x => x.Name).Required().Validate().Map(_ => Unit.Value),
-    Veritas.For(new Address()).Field(x => x.City).Required().Validate().Map(_ => Unit.Value));
+    Maat.For(new Person()).Field(x => x.Name).Required().Validate().Map(_ => Unit.Value),
+    Maat.For(new Address()).Field(x => x.City).Required().Validate().Map(_ => Unit.Value));
 // all.Errors.Count == 2
 
 Result<string> label = Result.Combine(Result.Success("Ana"), Result.Success(30), (name, age) => $"{name}, {age} anos");
@@ -533,10 +535,10 @@ Há versões de `Combine` para 2 a 8 resultados.
 
 ## 8. Algoritmos de dígito verificador
 
-Namespace `VeritasLib.Algorithms`. Todos devolvem `Result<char>`: o dígito, ou a falha `VER.ALGORITHM.EMPTY_INPUT` (entrada vazia) ou `VER.ALGORITHM.NON_DIGIT` (caractere que não é dígito).
+Namespace `MaatLib.Algorithms`. Todos devolvem `Result<char>`: o dígito, ou a falha `MAAT.ALGORITHM.EMPTY_INPUT` (entrada vazia) ou `MAAT.ALGORITHM.NON_DIGIT` (caractere que não é dígito).
 
 ```csharp
-using VeritasLib.Algorithms;
+using MaatLib.Algorithms;
 
 // Primeiro dígito do CPF 529.982.247-25
 Modulo11.ComputeDigit("529982247", WeightSequence.Descending(2), Modulo11Policy.Complement());   // '2'
@@ -561,10 +563,10 @@ Crc16Ccitt.ComputeHex("123456789");           // "29B1" (CRC do QR Code Pix)
 
 ## 9. Texto, máscaras e LGPD
 
-Namespace `VeritasLib.Text`.
+Namespace `MaatLib.Text`.
 
 ```csharp
-using VeritasLib.Text;
+using MaatLib.Text;
 
 Normalizer.DigitsOnly("529.982.247-25");            // "52998224725"
 Normalizer.AlphanumericOnly("12.abc.345/01de-35");  // "12ABC34501DE35"
@@ -572,7 +574,7 @@ Normalizer.RemoveAccents("João Conceição");         // "Joao Conceicao"
 Normalizer.IsRepeatedSequence("11111111111");       // true
 
 Masker.Apply("52998224725", "000.000.000-00");      // Success("529.982.247-25")
-Masker.Apply("123", "000.000.000-00");              // Failure: VER.MASK.MISMATCH
+Masker.Apply("123", "000.000.000-00");              // Failure: MAAT.MASK.MISMATCH
 
 // Ocultação para a LGPD: mantém o começo e o fim, preservando a pontuação
 Masker.Redact("529.982.247-25", 3, 2);              // "529.***.***-25"
@@ -585,12 +587,12 @@ Na máscara, `0` aceita um dígito, `A` aceita uma letra, `*` aceita letra ou d�
 
 ## 10. Vigência, tabelas e XML
 
-### Vigência (`VeritasLib.Time`)
+### Vigência (`MaatLib.Time`)
 
 Alíquotas, leiautes e tabelas mudam com o tempo. `VersionedTable` guarda cada valor com sua vigência e recusa vigências sobrepostas já na criação:
 
 ```csharp
-using VeritasLib.Time;
+using MaatLib.Time;
 
 var rates = new VersionedTable<string, decimal>(new[]
 {
@@ -605,10 +607,10 @@ rates.Get("CBS", new DateTime(2025, 12, 31));  // Failure: "Nenhum valor vigente
 
 Para obter a data atual, receba um `IClock` no construtor e use `SystemClock.Instance` em produção. Assim os testes podem usar uma data fixa.
 
-### Tabelas de domínio (`VeritasLib.Tables`)
+### Tabelas de domínio (`MaatLib.Tables`)
 
 ```csharp
-using VeritasLib.Tables;
+using MaatLib.Tables;
 
 const string csv = "# fonte: IBGE\n# data: 2026-01-01\nsigla;nome\nSP;São Paulo\nRJ;Rio de Janeiro\n";
 CsvTable table = EmbeddedCsvReader.Parse(csv).Value;
@@ -624,15 +626,15 @@ states.Get("MG");            // Failure: "A chave MG não existe na tabela."
 - `EmbeddedCsvReader.Read(assembly, nomeDoRecurso)` lê CSV embutido no assembly (UTF-8, separador `;`, aspas como no RFC 4180, metadados em linhas `# chave: valor`).
 - `ITableProvider` permite que o ERP forneça tabelas mais novas sem atualizar a biblioteca: `new FallbackTableProvider(provedorDoErp, new EmbeddedTableProvider(assembly, "Prefixo"))`.
 
-### XML (`VeritasLib.Xml`)
+### XML (`MaatLib.Xml`)
 
 ```csharp
-using VeritasLib.Xml;
+using MaatLib.Xml;
 
 var validator = new XmlSchemaValidator(typeof(MinhaClasse).Assembly, "MeuProjeto.Schemas.pessoa.xsd");
 Result<Unit> result = validator.Validate(xml);
-// Cada violação vira um erro VER.XML.SCHEMA_VIOLATION com "Linha X, coluna Y: ..."
-// XML ilegível ou com DTD vira VER.XML.MALFORMED
+// Cada violação vira um erro MAAT.XML.SCHEMA_VIOLATION com "Linha X, coluna Y: ..."
+// XML ilegível ou com DTD vira MAAT.XML.MALFORMED
 ```
 
 Os XSD são carregados uma única vez e a instância pode ser compartilhada entre threads. A verificação de assinatura digital (`IXmlSignatureVerifier`) e as consultas externas (`IAsyncQuery<TRequest, TResponse>`) são só interfaces: o ERP fornece a implementação, para que a biblioteca continue sem dependências.
@@ -641,14 +643,14 @@ Os XSD são carregados uma única vez e a instância pode ser compartilhada entr
 
 | Código | Quando |
 |---|---|
-| `VER.REQUIRED` ... `VER.CNPJ.INVALID` | Regras do [catálogo](#5-catálogo-de-regras) |
-| `VER.PREDICATE.INVALID` | `Must` não satisfeito |
-| `VER.ALGORITHM.EMPTY_INPUT` / `VER.ALGORITHM.NON_DIGIT` | Entrada inválida para um algoritmo |
-| `VER.MASK.MISMATCH` | Valor incompatível com a máscara |
-| `VER.VALIDITY.NOT_FOUND` | Sem valor vigente na data |
-| `VER.TABLE.KEY_NOT_FOUND` | Chave inexistente na tabela |
-| `VER.CSV.RESOURCE_NOT_FOUND`, `VER.CSV.MISSING_HEADER`, `VER.CSV.COLUMN_COUNT_MISMATCH`, `VER.CSV.UNTERMINATED_QUOTE` | Problemas no CSV |
-| `VER.XML.MALFORMED` / `VER.XML.SCHEMA_VIOLATION` | XML ilegível ou fora do esquema |
+| `MAAT.REQUIRED` ... `MAAT.CNPJ.INVALID` | Regras do [catálogo](#5-catálogo-de-regras) |
+| `MAAT.PREDICATE.INVALID` | `Must` não satisfeito |
+| `MAAT.ALGORITHM.EMPTY_INPUT` / `MAAT.ALGORITHM.NON_DIGIT` | Entrada inválida para um algoritmo |
+| `MAAT.MASK.MISMATCH` | Valor incompatível com a máscara |
+| `MAAT.VALIDITY.NOT_FOUND` | Sem valor vigente na data |
+| `MAAT.TABLE.KEY_NOT_FOUND` | Chave inexistente na tabela |
+| `MAAT.CSV.RESOURCE_NOT_FOUND`, `MAAT.CSV.MISSING_HEADER`, `MAAT.CSV.COLUMN_COUNT_MISMATCH`, `MAAT.CSV.UNTERMINATED_QUOTE` | Problemas no CSV |
+| `MAAT.XML.MALFORMED` / `MAAT.XML.SCHEMA_VIOLATION` | XML ilegível ou fora do esquema |
 
 ---
 
@@ -656,16 +658,16 @@ Os XSD são carregados uma única vez e a instância pode ser compartilhada entr
 
 ```mermaid
 flowchart LR
-    subgraph Core["Veritas.Core (este repositório)"]
+    subgraph Core["Maat.Core (este repositório)"]
         direction TB
-        Entry["VeritasLib<br/>Veritas.For, regras, Result, Error"]
-        Fluent["VeritasLib.Fluent<br/>IFieldRule, RuleOutcome"]
-        Alg["VeritasLib.Algorithms<br/>Módulos 11, 10, 7, Luhn, CRC16"]
-        Txt["VeritasLib.Text<br/>Normalizer, Masker"]
-        Time["VeritasLib.Time<br/>Validity, VersionedTable"]
-        Tab["VeritasLib.Tables<br/>CSV, tabelas de domínio"]
-        Xml["VeritasLib.Xml<br/>Validação por XSD"]
-        Qry["VeritasLib.Queries<br/>Portas assíncronas"]
+        Entry["MaatLib<br/>Maat.For, regras, Result, Error"]
+        Fluent["MaatLib.Fluent<br/>IFieldRule, RuleOutcome"]
+        Alg["MaatLib.Algorithms<br/>Módulos 11, 10, 7, Luhn, CRC16"]
+        Txt["MaatLib.Text<br/>Normalizer, Masker"]
+        Time["MaatLib.Time<br/>Validity, VersionedTable"]
+        Tab["MaatLib.Tables<br/>CSV, tabelas de domínio"]
+        Xml["MaatLib.Xml<br/>Validação por XSD"]
+        Qry["MaatLib.Queries<br/>Portas assíncronas"]
         Entry --> Fluent
         Entry --> Alg
         Entry --> Txt
@@ -690,13 +692,13 @@ Princípios que todos os módulos seguem (detalhes em [docs/architecture.md](doc
 2. Exponha a regra com um método de extensão em `IRuleBuilder<T, TField>`, com as duas sobrecargas de mensagem.
 3. Teste valores válidos, inválidos e os limites, verificando sempre o código de erro exato.
 
-O exemplo abaixo precisa de `using VeritasLib.Fluent;` (onde ficam `IFieldRule` e `RuleOutcome`) e `using VeritasLib.Text;`.
+O exemplo abaixo precisa de `using MaatLib.Fluent;` (onde ficam `IFieldRule` e `RuleOutcome`) e `using MaatLib.Text;`.
 
 ```csharp
 internal sealed class CepRule<T> : IFieldRule<T, string?>
 {
     internal static CepRule<T> Instance { get; } = new CepRule<T>();
-    public string Code => "VER.CEP.INVALID";
+    public string Code => "MAAT.CEP.INVALID";
     public string DefaultMessage => "O CEP {value} não é válido.";
     public RuleOutcome Evaluate(T instance, string? value) =>
         value is null || Normalizer.DigitsOnly(value).Length == 8 ? RuleOutcome.Valid : RuleOutcome.Invalid();
@@ -727,13 +729,13 @@ No Windows, use `build.ps1`. Para rodar cada etapa separadamente:
 **Compilar** os dois alvos (`netstandard2.0` e `net8.0`), sem nenhum aviso:
 
 ```bash
-dotnet build Veritas.sln -c Release
+dotnet build Maat.sln -c Release
 ```
 
 **Testar com cobertura mínima de 100%** de linha, branch e método:
 
 ```bash
-dotnet test tests/Veritas.Core.Tests -p:CollectCoverage=true -p:Threshold=100 -p:ThresholdType=line%2cbranch%2cmethod
+dotnet test tests/Maat.Core.Tests -p:CollectCoverage=true -p:Threshold=100 -p:ThresholdType=line%2cbranch%2cmethod
 ```
 
 > Use `%2c` no lugar das vírgulas. No zsh (terminal padrão do Mac), a vírgula literal quebra o parâmetro.
@@ -741,10 +743,10 @@ dotnet test tests/Veritas.Core.Tests -p:CollectCoverage=true -p:Threshold=100 -p
 **Teste de mutação** com o Stryker.NET:
 
 ```bash
-cd tests/Veritas.Core.Tests && dotnet tool restore && dotnet stryker
+cd tests/Maat.Core.Tests && dotnet tool restore && dotnet stryker
 ```
 
-O teste de mutação altera o código de propósito (troca `>` por `>=`, apaga uma linha, inverte uma condição) e confere se algum teste falha. Cada alteração é um "mutante", e um mutante "morto" é aquele que os testes detectaram. Com 100% de mutantes mortos, nenhuma alteração passa despercebida pelos testes. O relatório fica em `tests/Veritas.Core.Tests/StrykerOutput/<data>/reports/mutation-report.html`.
+O teste de mutação altera o código de propósito (troca `>` por `>=`, apaga uma linha, inverte uma condição) e confere se algum teste falha. Cada alteração é um "mutante", e um mutante "morto" é aquele que os testes detectaram. Com 100% de mutantes mortos, nenhuma alteração passa despercebida pelos testes. O relatório fica em `tests/Maat.Core.Tests/StrykerOutput/<data>/reports/mutation-report.html`.
 
 ### Pipeline no GitHub
 
@@ -757,18 +759,18 @@ O teste de mutação altera o código de propósito (troca `>` por `>=`, apaga u
 
 Os workflows têm permissões mínimas (só leitura, exceto onde é preciso escrever), tempo limite por job e cancelamento de execuções antigas no mesmo pull request.
 
-Os exemplos deste README são testados em `tests/Veritas.Core.Tests/Documentation/`. Se um exemplo deixar de funcionar, o build acusa.
+Os exemplos deste README são testados em `tests/Maat.Core.Tests/Documentation/`. Se um exemplo deixar de funcionar, o build acusa.
 
 ### Como ativar os badges
 
-Troque `MarlonReis/Veritas` no topo deste README e em `tests/Veritas.Core.Tests/stryker-config.json` pelo dono e pelo nome do repositório no GitHub (por exemplo, `totvs/veritas`). Depois, configure cada serviço:
+Troque `MarlonReis/Veritas` no topo deste README e em `tests/Maat.Core.Tests/stryker-config.json` pelo dono e pelo nome do repositório no GitHub (por exemplo, `totvs/maat`). Depois, configure cada serviço:
 
 | Badge | O que fazer |
 |---|---|
 | **CI** e **CodeQL** | Publique o repositório no GitHub. Os workflows `ci.yml` e `codeql.yml` rodam sozinhos a cada push e pull request na `main`. |
 | **Codecov** | Entre em [codecov.io](https://codecov.io) com a conta do GitHub, ative o repositório e salve o token como o segredo `CODECOV_TOKEN` em *Settings > Secrets and variables > Actions*. O CI já envia o `coverage.cobertura.xml`. |
 | **Mutation score** | Entre em [dashboard.stryker-mutator.io](https://dashboard.stryker-mutator.io) com a conta do GitHub, habilite o repositório, copie a API key e salve-a como o segredo `STRYKER_DASHBOARD_API_KEY`. Com o segredo, o `build.sh` publica o resultado a cada push. |
-| **NuGet** e **downloads** | Em [nuget.org](https://www.nuget.org), em *Trusted Publishing*, crie uma política com Repository Owner `MarlonReis`, Repository `Veritas`, Workflow `release.yml` e pacotes `Veritas*`. Não é preciso guardar API key: o `release.yml` troca o token OIDC do GitHub por uma chave temporária. Depois, crie uma tag `vX.Y.Z` e o pacote é publicado. |
+| **NuGet** e **downloads** | Em [nuget.org](https://www.nuget.org), em *Trusted Publishing*, crie uma política com Repository Owner `MarlonReis`, Repository `Maat`, Workflow `release.yml` e pacotes `Maat*`. Não é preciso guardar API key: o `release.yml` troca o token OIDC do GitHub por uma chave temporária. Depois, crie uma tag `vX.Y.Z` e o pacote é publicado. |
 | **Badges estáticos** (testes, cobertura, mutação, plataformas) | Não precisam de configuração. Atualize os números quando eles mudarem. Depois que o Codecov e o dashboard do Stryker estiverem ativos, os badges dinâmicos mostram os mesmos dados ao vivo e os estáticos de cobertura e mutação podem ser removidos. |
 
 ---
@@ -791,7 +793,7 @@ Troque `MarlonReis/Veritas` no topo deste README e em `tests/Veritas.Core.Tests/
 ## 14. Perguntas frequentes
 
 **A validação lança exceção quando os dados estão errados?**
-Não. Dados errados viram erros dentro do `Result`. Exceções só acontecem por erro de programação, como `Veritas.For(null)` ou `Length(-1)`.
+Não. Dados errados viram erros dentro do `Result`. Exceções só acontecem por erro de programação, como `Maat.For(null)` ou `Length(-1)`.
 
 **Como deixo um campo opcional, mas validado quando vier preenchido?**
 Use só a regra, sem `Required`: `.Field(x => x.Cnpj).Cnpj()`. Nulo passa, e um valor preenchido precisa ser válido.
@@ -800,10 +802,10 @@ Use só a regra, sem `Required`: `.Field(x => x.Cnpj).Cnpj()`. Nulo passa, e um 
 Cada campo para na primeira regra que falha. Se `Required` falhou, `Cpf` não é executado.
 
 **Como traduzo ou padronizo as mensagens para todo o sistema?**
-Crie um `DictionaryMessageProvider` (ou implemente `IMessageProvider`) e passe em `Veritas.For(objeto, provedor)`.
+Crie um `DictionaryMessageProvider` (ou implemente `IMessageProvider`) e passe em `Maat.For(objeto, provedor)`.
 
 **Posso confiar no texto da mensagem para tomar decisões no código?**
-Não. Use o `Code` (como `VER.CPF.INVALID`), que é estável. O texto pode mudar ou ser personalizado.
+Não. Use o `Code` (como `MAAT.CPF.INVALID`), que é estável. O texto pode mudar ou ser personalizado.
 
 **O `Cnpj()` aceita o CNPJ com letras?**
 Sim. Ele aceita o CNPJ numérico e o alfanumérico, com ou sem máscara, inclusive com letras minúsculas.

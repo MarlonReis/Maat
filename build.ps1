@@ -9,7 +9,7 @@ function Invoke-Step([scriptblock] $Step) {
 }
 
 Invoke-Step { dotnet tool restore }
-Invoke-Step { dotnet build Veritas.sln --configuration Release }
+Invoke-Step { dotnet build Maat.sln --configuration Release }
 
 Get-ChildItem tests -Filter *.Tests.csproj -Recurse | ForEach-Object {
     $project = $_.FullName

@@ -1,0 +1,18 @@
+{
+  "stryker-config": {
+    "project": "Maat.Core.csproj",
+    "test-projects": [ "Maat.Core.Tests.csproj" ],
+    "target-framework": "net8.0",
+    "mutation-level": "Complete",
+    "project-info": {
+      "name": "github.com/MarlonReis/Veritas",
+      "module": "Maat.Core"
+    },
+    "reporters": [ "html", "json", "progress", "cleartext" ],
+    "thresholds": {
+      "high": 100,
+      "low": 100,
+      "break": 100
+    }
+  }
+}

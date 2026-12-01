@@ -1,6 +1,6 @@
-# Arquitetura da Veritas
+# Arquitetura da Maat
 
-Este documento descreve o Núcleo (`Veritas.Core`) e as convenções que os módulos de domínio (Prompts 1 a 14) devem seguir. É o padrão de API para todas as bibliotecas do time.
+Este documento descreve o Núcleo (`Maat.Core`) e as convenções que os módulos de domínio (Prompts 1 a 14) devem seguir. É o padrão de API para todas as bibliotecas do time.
 
 ## 1. Princípios
 
@@ -23,13 +23,13 @@ Result<T> = Success(T) | Failure(ErrorCollection)
 - `Result.Combine(...)` é a validação aplicativa: acumula os erros de todos os resultados, na ordem, em vez de parar no primeiro. Há versões de 2 a 8 resultados tipados com função de composição.
 - As leis do functor e da mônada (identidade e composição do `Map`, identidades e associatividade do `Bind`) são testadas.
 
-Cada `Error` tem `Code` estável (`VER.DOMINIO.MOTIVO`, como `VER.CPF.INVALID`), `Field` (caminho, como `Address.ZipCode`), `Message` e `Severity`. O ERP decide pelo código, nunca pelo texto.
+Cada `Error` tem `Code` estável (`MAAT.DOMINIO.MOTIVO`, como `MAAT.CPF.INVALID`), `Field` (caminho, como `Address.ZipCode`), `Message` e `Severity`. O ERP decide pelo código, nunca pelo texto.
 
 ## 3. A API fluente
 
 ```csharp
 public Result<Employee> Validate() =>
-    Veritas.For(this)
+    Maat.For(this)
         .Field(x => x.Cpf)
             .Required("Informe o CPF do colaborador.")
             .Cpf("O CPF {value} não é válido.")
@@ -41,18 +41,18 @@ public Result<Employee> Validate() =>
         .Validate();
 ```
 
-> **Namespaces `VeritasLib`.** Em C#, um nome simples encontra primeiro um namespace com aquele nome. Se algum namespace se chamasse `Veritas`, `Veritas.For(...)` não compilaria (erro CS0234). Por isso os namespaces começam com `VeritasLib` (`VeritasLib`, `VeritasLib.Fluent`, `VeritasLib.Algorithms`...), enquanto pacotes e assemblies mantêm o nome `Veritas.*` (`Veritas.Core`, `Veritas.Fiscal`...). Os módulos seguintes usam `VeritasLib.<Dominio>` e põem as extensões de regra no namespace `VeritasLib`, para que um único `using VeritasLib;` traga todas as regras.
+> **Namespaces `MaatLib`.** Em C#, um nome simples encontra primeiro um namespace com aquele nome. Se algum namespace se chamasse `Maat`, `Maat.For(...)` não compilaria (erro CS0234). Por isso os namespaces começam com `MaatLib` (`MaatLib`, `MaatLib.Fluent`, `MaatLib.Algorithms`...), enquanto pacotes e assemblies mantêm o nome `Maat.*` (`Maat.Core`, `Maat.Fiscal`...). Os módulos seguintes usam `MaatLib.<Dominio>` e põem as extensões de regra no namespace `MaatLib`, para que um único `using MaatLib;` traga todas as regras.
 
 Como funciona:
 
-1. `Veritas.For(instance)` cria um `IContractBuilder<T>` novo, sem estado compartilhado.
+1. `Maat.For(instance)` cria um `IContractBuilder<T>` novo, sem estado compartilhado.
 2. `Field(x => x.Prop)` aceita só acesso direto a propriedade ou campo do parâmetro. O nome vira o `Error.Field`, e o delegate compilado fica em cache por membro (sem reflexão a cada validação).
 3. O retorno é `IRuleBuilder<T, TField>`, **covariante em `TField`**. As regras são métodos de extensão sobre ele, tipados pelo campo: uma regra de `string?` aparece para campos `string` e `string?`, e o compilador impede `Cpf()` em um `decimal`.
 4. `When(cond)` vale para as regras seguintes do mesmo campo; várias condições se somam. `WithMessage`, `WithCode` e `WithSeverity` valem para a regra imediatamente anterior. `WithName` muda o `{field}` sem mudar o caminho.
 5. Cada campo para na primeira regra que falha. `Validate()` acumula todos os campos (`ValidationMode.Accumulate`); `Validate(ValidationMode.FailFast)` para no primeiro campo com erro.
 6. `SetContract(contract)` valida o objeto filho com outro `IValidator<TField, TOut>` (normalmente um `Contract<TField>`), prefixando o caminho dos erros. Não roda quando o valor é nulo.
 
-Escolha da mensagem: (1) a mensagem da própria regra ou de `WithMessage`; (2) a do `IMessageProvider` passado em `Veritas.For(instance, provider)`, buscada pelo código original da regra; (3) a mensagem padrão da regra. Os marcadores `{field}`, `{value}` e os argumentos da regra (`{compare}`, `{min}`, `{max}`...) são substituídos com cultura invariante; marcadores desconhecidos ficam como estão.
+Escolha da mensagem: (1) a mensagem da própria regra ou de `WithMessage`; (2) a do `IMessageProvider` passado em `Maat.For(instance, provider)`, buscada pelo código original da regra; (3) a mensagem padrão da regra. Os marcadores `{field}`, `{value}` e os argumentos da regra (`{compare}`, `{min}`, `{max}`...) são substituídos com cultura invariante; marcadores desconhecidos ficam como estão.
 
 ## 4. Regras nomeadas
 
@@ -67,14 +67,14 @@ internal sealed class CepRule<T> : IFieldRule<T, string?>
 {
     internal static CepRule<T> Instance { get; } = new CepRule<T>();
 
-    public string Code => CepErrorCodes.Invalid;            // "VER.CEP.INVALID"
+    public string Code => CepErrorCodes.Invalid;            // "MAAT.CEP.INVALID"
     public string DefaultMessage => CepMessages.Invalid;     // "O CEP {value} não é válido." (.resx)
 
     public RuleOutcome Evaluate(T instance, string? value) =>
         value is null || Cep.Create(value).IsSuccess ? RuleOutcome.Valid : RuleOutcome.Invalid();
 }
 
-namespace VeritasLib
+namespace MaatLib
 {
     public static class CepRuleExtensions
     {
@@ -94,7 +94,7 @@ Regras:
 - **Nulo é válido**, exceto nas regras de obrigatoriedade (`Required`, `NotNull`). Assim `Cpf()` sozinho torna o campo opcional.
 - Regras que comparam com outro campo recebem `Func<T, TCompare>` e informam o valor em `RuleOutcome.Invalid().WithArgument("compare", valor)`.
 - Para tipos de referência, a extensão recebe `IRuleBuilder<T, TField?>`; para tipos de valor, `IRuleBuilder<T, TField>` e, se fizer sentido, uma sobrecarga para `TField?`.
-- Códigos em classes estáticas de constantes (`CpfErrorCodes.Invalid = "VER.CPF.INVALID"`), mensagens em `.resx` em pt-BR acessadas por propriedades com `nameof`.
+- Códigos em classes estáticas de constantes (`CpfErrorCodes.Invalid = "MAAT.CPF.INVALID"`), mensagens em `.resx` em pt-BR acessadas por propriedades com `nameof`.
 
 ## 5. Objetos de valor ("parse, don't validate")
 
@@ -116,17 +116,17 @@ Documentos (CPF, CNPJ, IE, chave de acesso...) também existem como objetos de v
 
 ## 7. Blocos reutilizáveis
 
-- **Algoritmos** (`Veritas.Core.Algorithms`): `Modulo11` com `WeightSequence` (`Ascending`, `Descending`, `Cyclic`, `Explicit`) e `Modulo11Policy` (`Complement(whenTen, whenEleven)`, `Remainder(whenTen)`); `Modulo10` (FEBRABAN/Luhn e GTIN); `Luhn`; `Modulo7`; `Crc16Ccitt`.
-- **Texto** (`Veritas.Core.Text`): `Normalizer` e `Masker` (máscara `0` dígito, `A` letra, `*` alfanumérico; `Redact` para LGPD).
-- **Tempo** (`Veritas.Core.Time`): `Validity` e `VersionedTable<TKey, TValue>`, que recusa vigências sobrepostas na construção.
-- **Tabelas** (`Veritas.Core.Tables`): `EmbeddedCsvReader` (UTF-8, `;`, aspas RFC 4180, metadados `# chave: valor`), `CsvTable`, `InMemoryTable`.
-- **XML** (`Veritas.Core.Xml`): `XmlSchemaValidator`, com XSD embutido, cache thread-safe, DTD proibido e um erro por violação com linha e coluna.
+- **Algoritmos** (`Maat.Core.Algorithms`): `Modulo11` com `WeightSequence` (`Ascending`, `Descending`, `Cyclic`, `Explicit`) e `Modulo11Policy` (`Complement(whenTen, whenEleven)`, `Remainder(whenTen)`); `Modulo10` (FEBRABAN/Luhn e GTIN); `Luhn`; `Modulo7`; `Crc16Ccitt`.
+- **Texto** (`Maat.Core.Text`): `Normalizer` e `Masker` (máscara `0` dígito, `A` letra, `*` alfanumérico; `Redact` para LGPD).
+- **Tempo** (`Maat.Core.Time`): `Validity` e `VersionedTable<TKey, TValue>`, que recusa vigências sobrepostas na construção.
+- **Tabelas** (`Maat.Core.Tables`): `EmbeddedCsvReader` (UTF-8, `;`, aspas RFC 4180, metadados `# chave: valor`), `CsvTable`, `InMemoryTable`.
+- **XML** (`Maat.Core.Xml`): `XmlSchemaValidator`, com XSD embutido, cache thread-safe, DTD proibido e um erro por violação com linha e coluna.
 
 ## 8. Roteiro para criar um módulo
 
-1. Criar `src/Veritas.<Modulo>/Veritas.<Modulo>.csproj` (herda `src/Directory.Build.props`) com `<RootNamespace>VeritasLib.<Modulo></RootNamespace>` e `ProjectReference` para `Veritas.Core`, sem `PackageReference`.
-2. Criar `tests/Veritas.<Modulo>.Tests/` (herda `tests/Directory.Build.props`) com `stryker-config.json` copiado do Núcleo, trocando o nome do projeto.
-3. Escrever os objetos de valor, as regras (`IFieldRule`) e as extensões fluentes, com códigos `VER.<DOMINIO>.<MOTIVO>` e mensagens em `.resx`.
+1. Criar `src/Maat.<Modulo>/Maat.<Modulo>.csproj` (herda `src/Directory.Build.props`) com `<RootNamespace>MaatLib.<Modulo></RootNamespace>` e `ProjectReference` para `Maat.Core`, sem `PackageReference`.
+2. Criar `tests/Maat.<Modulo>.Tests/` (herda `tests/Directory.Build.props`) com `stryker-config.json` copiado do Núcleo, trocando o nome do projeto.
+3. Escrever os objetos de valor, as regras (`IFieldRule`) e as extensões fluentes, com códigos `MAAT.<DOMINIO>.<MOTIVO>` e mensagens em `.resx`.
 4. Documentar todo membro público com `<summary>`, `<param>`, `<returns>` (sucesso e cada código de erro), `<remarks>` com a norma de origem e `<example>` nos pontos de entrada.
 5. Testar no padrão `Metodo_Cenario_ResultadoEsperado`, com `[Theory]` e dados reais, sempre verificando o código de erro exato. Fakes escritos à mão, sem bibliotecas de mock ou asserção.
 6. Rodar `./build.sh` até passar: build sem avisos, 100% de cobertura e 100% de mutantes mortos. Mutante equivalente se resolve refatorando o código, nunca com supressão.

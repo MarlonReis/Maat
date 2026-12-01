@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 dotnet tool restore
-dotnet build Veritas.sln --configuration Release
+dotnet build Maat.sln --configuration Release
 
 for project in tests/*/*.Tests.csproj; do
   dotnet test "$project" --configuration Release --no-build \

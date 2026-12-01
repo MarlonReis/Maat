@@ -21,11 +21,11 @@ body:
     id: esperado
     attributes:
       label: Resultado esperado e resultado obtido
-      description: Inclua o código de erro (como VER.CNPJ.INVALID) e a norma que fundamenta o esperado.
+      description: Inclua o código de erro (como MAAT.CNPJ.INVALID) e a norma que fundamenta o esperado.
     validations:
       required: true
   - type: input
     id: versao
     attributes:
-      label: Versão da Veritas e do .NET
-      placeholder: "Ex.: Veritas.Core 0.1.0, .NET 8"
+      label: Versão da Maat e do .NET
+      placeholder: "Ex.: Maat.Core 0.1.0, .NET 8"
