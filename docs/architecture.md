@@ -58,6 +58,15 @@ Escolha da mensagem: (1) a mensagem da própria regra ou de `WithMessage`; (2) a
 
 As regras nomeadas são a forma principal de validar. O Núcleo já traz `Required`, `NotNull`, `Null`, `NotEmpty`, `Empty`, `IsNumber`, `GreaterThan`, `GreaterThanOrEqual`, `LessThan`, `LessThanOrEqual` (com valor fixo ou `x => x.OutroCampo`), `Equal`, `NotEqual`, `Between`, `Positive`, `PositiveOrZero`, `Negative`, `Length`, `MinLength`, `MaxLength`, `Email`, `Matches`, `Cpf` e `Cnpj`. `Must` existe só como escape para regras de negócio sem regra nomeada.
 
+As validações genéricas ficam no módulo `Maat.Rules` (Prompt 1): presença, texto, números, datas, coleções, comparação, formatos, enums, conversão (`ConvertTo` com `IValueConverter<TTarget>`), segurança de entrada e composição (`Or`, `Not`, `MustAsync`). As classes de extensão ficam no namespace `MaatLib`, as regras em `MaatLib.Rules.<Area>` e os códigos em `MaatLib.Rules.<Area>ErrorCodes`. O catálogo completo está em [src/Maat.Rules/README.md](../src/Maat.Rules/README.md). Os módulos de domínio devem reaproveitá-las antes de criar regra nova.
+
+Recursos da API fluente usados pelos módulos:
+
+- `IAsyncFieldRule<T, TField>` e `AddAsyncRule`, para regras que consultam E/S; o contrato é então validado com `ValidateAsync(cancellationToken)`, e `Validate()` lança `InvalidOperationException`.
+- `Include(IValidator<T, T>)`, para juntar outro contrato do mesmo tipo.
+- `AddContract` com erros de caminho começando por `[`, que entram sem ponto: é assim que `ForEach` produz `Items[3].Price`.
+- Regras de coleção que mantêm o tipo do campo (`where TField : class?, IEnumerable?`), para que `NotEmpty()` possa vir antes de regras tipadas nos itens.
+
 ### Como escrever uma regra (módulos 1 a 14)
 
 Cada regra é uma classe `internal sealed` que implementa `IFieldRule<T, TField>` e é exposta por um método de extensão público com duas sobrecargas:
@@ -125,7 +134,7 @@ Documentos (CPF, CNPJ, IE, chave de acesso...) também existem como objetos de v
 ## 8. Roteiro para criar um módulo
 
 1. Criar `src/Maat.<Modulo>/Maat.<Modulo>.csproj` (herda `src/Directory.Build.props`) com `<RootNamespace>MaatLib.<Modulo></RootNamespace>` e `ProjectReference` para `Maat.Core`, sem `PackageReference`.
-2. Criar `tests/Maat.<Modulo>.Tests/` (herda `tests/Directory.Build.props`) com `stryker-config.json` copiado do Núcleo, trocando o nome do projeto.
+2. Criar `tests/Maat.<Modulo>.Tests/` (herda `tests/Directory.Build.props`) com `stryker-config.json` copiado do Núcleo, trocando o nome do projeto, e `<Include>[Maat.<Modulo>]*</Include>` no `.csproj`, para a cobertura medir só o módulo. Acrescentar o módulo na matriz do job `mutation` do `ci.yml` e na lista de arquivos enviados ao Codecov.
 3. Escrever os objetos de valor, as regras (`IFieldRule`) e as extensões fluentes, com códigos `MAAT.<DOMINIO>.<MOTIVO>` e mensagens em `.resx`.
 4. Documentar todo membro público com `<summary>`, `<param>`, `<returns>` (sucesso e cada código de erro), `<remarks>` com a norma de origem e `<example>` nos pontos de entrada.
 5. Testar no padrão `Metodo_Cenario_ResultadoEsperado`, com `[Theory]` e dados reais, sempre verificando o código de erro exato. Fakes escritos à mão, sem bibliotecas de mock ou asserção.

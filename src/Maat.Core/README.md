@@ -61,7 +61,7 @@ Cada regra tem a assinatura `Regra(string? message = null, string? code = null)`
 |---|---|---|---|
 | `Required()` | texto, objeto, tipo anulável | `MAAT.REQUIRED` | O campo {field} é obrigatório. (texto só com espaços também falha) |
 | `NotNull()` / `Null()` | objeto, tipo anulável | `MAAT.NOT_NULL` / `MAAT.NULL` | O campo {field} não pode ser nulo. / deve ser nulo. |
-| `NotEmpty()` / `Empty()` | texto, coleção | `MAAT.NOT_EMPTY` / `MAAT.EMPTY` | O campo {field} não pode ser vazio. / deve ser vazio. |
+| `NotEmpty()` / `Empty()` | texto, coleção (mantém o tipo do campo) | `MAAT.NOT_EMPTY` / `MAAT.EMPTY` | O campo {field} não pode ser vazio. / deve ser vazio. |
 | `IsNumber()` | texto | `MAAT.NUMBER` | O campo {field} deve ser numérico. |
 | `GreaterThan(v)` ou `GreaterThan(x => x.Outro)` | número, data, qualquer struct comparável e seu anulável | `MAAT.GREATER_THAN` | O campo {field} deve ser maior que {compare}. |
 | `GreaterThanOrEqual`, `LessThan`, `LessThanOrEqual` | idem | `MAAT.GREATER_THAN_OR_EQUAL`, `MAAT.LESS_THAN`, `MAAT.LESS_THAN_OR_EQUAL` | ... {compare}. |

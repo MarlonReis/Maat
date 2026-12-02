@@ -3,15 +3,17 @@ using System.Collections.Generic;
 
 namespace MaatLib.Fluent
 {
-    /// <summary>Passo que executa uma <see cref="IFieldRule{T, TField}"/> e monta a mensagem do erro.</summary>
-    internal sealed class RuleStep<T, TField> : FieldStep<T, TField>
+    /// <summary>Passo de regra configurável por <c>WithMessage</c>, <c>WithCode</c> e <c>WithSeverity</c>; monta a mensagem do erro.</summary>
+    internal abstract class RuleStep<T, TField> : FieldStep<T, TField>
     {
-        private readonly IFieldRule<T, TField> rule;
+        private readonly string ruleCode;
+        private readonly string defaultMessage;
 
-        internal RuleStep(IFieldRule<T, TField> rule, Func<T, bool> condition, Func<T, string?> message, string? code)
+        protected RuleStep(string ruleCode, string defaultMessage, Func<T, bool> condition, Func<T, string?> message, string? code)
             : base(condition)
         {
-            this.rule = rule;
+            this.ruleCode = ruleCode;
+            this.defaultMessage = defaultMessage;
             Message = message;
             Code = code;
         }
@@ -22,15 +24,15 @@ namespace MaatLib.Fluent
 
         internal Severity Severity { get; set; }
 
-        internal override bool Check(T instance, TField value, FieldContext context)
+        /// <summary>Acrescenta o erro quando o resultado é inválido. Devolve <see langword="false"/> quando acrescentou.</summary>
+        protected bool Report(T instance, TField value, RuleOutcome outcome, FieldContext context)
         {
-            var outcome = rule.Evaluate(instance, value);
             if (outcome.IsValid)
             {
                 return true;
             }
 
-            var template = Message(instance) ?? context.MessageProvider.GetMessage(rule.Code) ?? rule.DefaultMessage;
+            var template = Message(instance) ?? context.MessageProvider.GetMessage(ruleCode) ?? defaultMessage;
             var arguments = new Dictionary<string, object?>(StringComparer.Ordinal)
             {
                 ["field"] = context.DisplayName,
@@ -41,8 +43,20 @@ namespace MaatLib.Fluent
                 arguments[argument.Key] = argument.Value;
             }
 
-            context.Errors.Add(new Error(Code ?? rule.Code, MessageFormatter.Format(template, arguments), context.Path, Severity));
+            context.Errors.Add(new Error(Code ?? ruleCode, MessageFormatter.Format(template, arguments), context.Path, Severity));
             return false;
         }
+    }
+
+    /// <summary>Passo que executa uma <see cref="IFieldRule{T, TField}"/>.</summary>
+    internal sealed class SyncRuleStep<T, TField> : RuleStep<T, TField>
+    {
+        private readonly IFieldRule<T, TField> rule;
+
+        internal SyncRuleStep(IFieldRule<T, TField> rule, Func<T, bool> condition, Func<T, string?> message, string? code)
+            : base(rule.Code, rule.DefaultMessage, condition, message, code) => this.rule = rule;
+
+        internal override bool Check(T instance, TField value, FieldContext context) =>
+            Report(instance, value, rule.Evaluate(instance, value), context);
     }
 }

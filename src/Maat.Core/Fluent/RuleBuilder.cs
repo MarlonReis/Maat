@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
+using System.Threading;
+using System.Threading.Tasks;
 using MaatLib.Internal;
 
 namespace MaatLib.Fluent
@@ -30,6 +32,13 @@ namespace MaatLib.Fluent
 
         public Result<T> Validate(ValidationMode mode) => parent.Validate(mode);
 
+        public Task<Result<T>> ValidateAsync(CancellationToken cancellationToken = default) => parent.ValidateAsync(cancellationToken);
+
+        public Task<Result<T>> ValidateAsync(ValidationMode mode, CancellationToken cancellationToken = default) =>
+            parent.ValidateAsync(mode, cancellationToken);
+
+        public IContractBuilder<T> Include(IValidator<T, T> contract) => parent.Include(contract);
+
         public IRuleBuilder<T, TField> AddRule(IFieldRule<T, TField> rule, string? message = null, string? code = null) =>
             Add(rule, _ => message, code);
 
@@ -41,6 +50,31 @@ namespace MaatLib.Fluent
             }
 
             return Add(rule, message, code);
+        }
+
+        public IRuleBuilder<T, TField> AddAsyncRule(IAsyncFieldRule<T, TField> rule, string? message = null, string? code = null)
+        {
+            if (rule is null)
+            {
+                throw new ArgumentNullException(nameof(rule));
+            }
+
+            return Add(new AsyncRuleStep<T, TField>(rule, activeCondition, _ => message, code));
+        }
+
+        public IRuleBuilder<T, TField> AddAsyncRule(IAsyncFieldRule<T, TField> rule, Func<T, string> message, string? code = null)
+        {
+            if (rule is null)
+            {
+                throw new ArgumentNullException(nameof(rule));
+            }
+
+            if (message is null)
+            {
+                throw new ArgumentNullException(nameof(message));
+            }
+
+            return Add(new AsyncRuleStep<T, TField>(rule, activeCondition, message, code));
         }
 
         public IRuleBuilder<T, TField> When(Func<T, bool> condition)
@@ -125,6 +159,19 @@ namespace MaatLib.Fluent
             }
         }
 
+        public async Task EvaluateAsync(T instance, IMessageProvider messageProvider, List<Error> errors, CancellationToken cancellationToken)
+        {
+            var value = accessor.Getter(instance);
+            var context = new FieldContext(accessor.Name, displayName, messageProvider, errors);
+            foreach (var step in steps)
+            {
+                if (step.Condition(instance) && !await step.CheckAsync(instance, value, context, cancellationToken).ConfigureAwait(false))
+                {
+                    return;
+                }
+            }
+        }
+
         private RuleBuilder<T, TField> Add(IFieldRule<T, TField> rule, Func<T, string?> message, string? code)
         {
             if (rule is null)
@@ -132,8 +179,13 @@ namespace MaatLib.Fluent
                 throw new ArgumentNullException(nameof(rule));
             }
 
-            lastRule = new RuleStep<T, TField>(rule, activeCondition, message, code);
-            steps.Add(lastRule);
+            return Add(new SyncRuleStep<T, TField>(rule, activeCondition, message, code));
+        }
+
+        private RuleBuilder<T, TField> Add(RuleStep<T, TField> step)
+        {
+            lastRule = step;
+            steps.Add(step);
             return this;
         }
 

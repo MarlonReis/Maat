@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>Maat.Rules.Tests</AssemblyName>
+    <RootNamespace>MaatLib.Rules.Tests</RootNamespace>
+    <!-- A cobertura mede só este módulo: o Maat.Core tem a própria suíte e o próprio limite de 100%. -->
+    <Include>[Maat.Rules]*</Include>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Maat.Rules\Maat.Rules.csproj" />
+  </ItemGroup>
+
+</Project>

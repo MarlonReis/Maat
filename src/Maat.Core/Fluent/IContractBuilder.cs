@@ -1,5 +1,7 @@
 using System;
 using System.Linq.Expressions;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace MaatLib
 {
@@ -25,5 +27,29 @@ namespace MaatLib
         /// <returns>O sucesso com o próprio objeto, ou a falha com os erros encontrados.</returns>
         /// <remarks>Em todos os modos, cada campo para na primeira regra que falhar.</remarks>
         Result<T> Validate(ValidationMode mode);
+
+        /// <summary>Executa o contrato de forma assíncrona, acumulando todos os erros. Executa também as regras assíncronas, como <c>MustAsync</c>.</summary>
+        /// <param name="cancellationToken">Token de cancelamento, verificado antes de cada campo e repassado às regras assíncronas.</param>
+        /// <returns>O sucesso com o próprio objeto, ou a falha com os erros encontrados, na ordem dos campos.</returns>
+        /// <exception cref="System.OperationCanceledException">O token foi cancelado.</exception>
+        Task<Result<T>> ValidateAsync(CancellationToken cancellationToken = default);
+
+        /// <summary>Executa o contrato de forma assíncrona no modo informado.</summary>
+        /// <param name="mode">Modo de execução. Valores diferentes de <see cref="ValidationMode.FailFast"/> acumulam os erros.</param>
+        /// <param name="cancellationToken">Token de cancelamento, verificado antes de cada campo e repassado às regras assíncronas.</param>
+        /// <returns>O sucesso com o próprio objeto, ou a falha com os erros encontrados.</returns>
+        /// <exception cref="System.OperationCanceledException">O token foi cancelado.</exception>
+        Task<Result<T>> ValidateAsync(ValidationMode mode, CancellationToken cancellationToken = default);
+
+        /// <summary>Reaproveita as regras de outro contrato do mesmo tipo. Os erros dele entram com os caminhos originais.</summary>
+        /// <param name="contract">Contrato a incluir, como um <see cref="Contract{T}"/>.</param>
+        /// <returns>O mesmo construtor.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="contract"/> é nulo.</exception>
+        /// <example>
+        /// <code>
+        /// Maat.For(employee).Include(new PersonContract()).Field(x =&gt; x.Salary).Positive().Validate();
+        /// </code>
+        /// </example>
+        IContractBuilder<T> Include(IValidator<T, T> contract);
     }
 }

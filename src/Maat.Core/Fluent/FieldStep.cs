@@ -1,4 +1,6 @@
 using System;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace MaatLib.Fluent
 {
@@ -11,5 +13,9 @@ namespace MaatLib.Fluent
 
         /// <summary>Executa o passo. Devolve <see langword="false"/> quando acrescentou erros.</summary>
         internal abstract bool Check(T instance, TField value, FieldContext context);
+
+        /// <summary>Executa o passo de forma assíncrona. Por padrão, executa <see cref="Check"/>.</summary>
+        internal virtual Task<bool> CheckAsync(T instance, TField value, FieldContext context, CancellationToken cancellationToken) =>
+            Task.FromResult(Check(instance, value, context));
     }
 }

@@ -25,6 +25,8 @@ namespace MaatLib.Internal
 
         internal static string NoRuleToConfigure => Get(nameof(NoRuleToConfigure));
 
+        internal static string AsyncRuleRequiresValidateAsync => Get(nameof(AsyncRuleRequiresValidateAsync));
+
         internal static string PredicateFailed => Get(nameof(PredicateFailed));
 
         internal static string AlgorithmEmptyInput => Get(nameof(AlgorithmEmptyInput));

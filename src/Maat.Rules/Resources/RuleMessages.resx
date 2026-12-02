@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="PresenceNotDefault" xml:space="preserve">
+    <value>O campo {field} não pode ter o valor padrão.</value>
+  </data>
+  <data name="PresenceHasValue" xml:space="preserve">
+    <value>O campo {field} deve ter um valor.</value>
+  </data>
+  <data name="StringByteLength" xml:space="preserve">
+    <value>O campo {field} deve ter no máximo {max} bytes; tem {length}.</value>
+  </data>
+  <data name="StringStartsWith" xml:space="preserve">
+    <value>O campo {field} deve começar com {compare}.</value>
+  </data>
+  <data name="StringEndsWith" xml:space="preserve">
+    <value>O campo {field} deve terminar com {compare}.</value>
+  </data>
+  <data name="StringContains" xml:space="preserve">
+    <value>O campo {field} deve conter {compare}.</value>
+  </data>
+  <data name="StringNotContains" xml:space="preserve">
+    <value>O campo {field} não pode conter {compare}.</value>
+  </data>
+  <data name="StringDigits" xml:space="preserve">
+    <value>O campo {field} deve conter apenas dígitos.</value>
+  </data>
+  <data name="StringLetters" xml:space="preserve">
+    <value>O campo {field} deve conter apenas letras.</value>
+  </data>
+  <data name="StringAlphanumeric" xml:space="preserve">
+    <value>O campo {field} deve conter apenas letras e dígitos.</value>
+  </data>
+  <data name="StringAscii" xml:space="preserve">
+    <value>O campo {field} deve conter apenas caracteres ASCII.</value>
+  </data>
+  <data name="StringNoAccents" xml:space="preserve">
+    <value>O campo {field} não pode ter acentos.</value>
+  </data>
+  <data name="StringUpperCase" xml:space="preserve">
+    <value>O campo {field} deve estar em letras maiúsculas.</value>
+  </data>
+  <data name="StringLowerCase" xml:space="preserve">
+    <value>O campo {field} deve estar em letras minúsculas.</value>
+  </data>
+  <data name="StringTrimmed" xml:space="preserve">
+    <value>O campo {field} não pode começar nem terminar com espaços.</value>
+  </data>
+  <data name="StringNoControlChars" xml:space="preserve">
+    <value>O campo {field} não pode ter caracteres de controle.</value>
+  </data>
+  <data name="StringAllowedChars" xml:space="preserve">
+    <value>O campo {field} só pode conter os caracteres {compare}.</value>
+  </data>
+  <data name="StringEqualIgnoringCaseAndAccents" xml:space="preserve">
+    <value>O campo {field} deve ser igual a {compare}.</value>
+  </data>
+  <data name="NumberIsInteger" xml:space="preserve">
+    <value>O campo {field} deve ser um número inteiro.</value>
+  </data>
+  <data name="NumberIsDecimal" xml:space="preserve">
+    <value>O campo {field} deve ser um número decimal.</value>
+  </data>
+  <data name="NumberZero" xml:space="preserve">
+    <value>O campo {field} deve ser zero.</value>
+  </data>
+  <data name="NumberNotZero" xml:space="preserve">
+    <value>O campo {field} não pode ser zero.</value>
+  </data>
+  <data name="NumberMultipleOf" xml:space="preserve">
+    <value>O campo {field} deve ser múltiplo de {compare}.</value>
+  </data>
+  <data name="NumberEven" xml:space="preserve">
+    <value>O campo {field} deve ser um número par.</value>
+  </data>
+  <data name="NumberOdd" xml:space="preserve">
+    <value>O campo {field} deve ser um número ímpar.</value>
+  </data>
+  <data name="NumberMaxDecimalPlaces" xml:space="preserve">
+    <value>O campo {field} deve ter no máximo {max} casas decimais.</value>
+  </data>
+  <data name="NumberPrecisionScale" xml:space="preserve">
+    <value>O campo {field} deve ter no máximo {precision} dígitos, com até {scale} casas decimais.</value>
+  </data>
+  <data name="NumberFinite" xml:space="preserve">
+    <value>O campo {field} deve ser um número finito.</value>
+  </data>
+  <data name="NumberPercentage" xml:space="preserve">
+    <value>O campo {field} deve ser um percentual entre 0 e 100.</value>
+  </data>
+  <data name="NumberFitsIn" xml:space="preserve">
+    <value>O campo {field} deve estar entre {min} e {max} para caber em {compare}.</value>
+  </data>
+  <data name="ComparisonExclusiveBetween" xml:space="preserve">
+    <value>O campo {field} deve estar entre {min} e {max}, sem incluir os limites.</value>
+  </data>
+  <data name="ComparisonIn" xml:space="preserve">
+    <value>O campo {field} deve ser um destes valores: {compare}.</value>
+  </data>
+  <data name="ComparisonNotIn" xml:space="preserve">
+    <value>O campo {field} não pode ser um destes valores: {compare}.</value>
+  </data>
+  <data name="ComparisonEqualTo" xml:space="preserve">
+    <value>O campo {field} deve ser igual ao campo {compare}.</value>
+  </data>
+  <data name="DateDate" xml:space="preserve">
+    <value>O campo {field} deve ser uma data válida no formato {compare}.</value>
+  </data>
+  <data name="DateInPast" xml:space="preserve">
+    <value>O campo {field} deve estar no passado.</value>
+  </data>
+  <data name="DateInFuture" xml:space="preserve">
+    <value>O campo {field} deve estar no futuro.</value>
+  </data>
+  <data name="DateToday" xml:space="preserve">
+    <value>O campo {field} deve ser a data de hoje.</value>
+  </data>
+  <data name="DateNotInFuture" xml:space="preserve">
+    <value>O campo {field} não pode estar no futuro.</value>
+  </data>
+  <data name="DateAfter" xml:space="preserve">
+    <value>O campo {field} deve ser posterior a {compare}.</value>
+  </data>
+  <data name="DateBefore" xml:space="preserve">
+    <value>O campo {field} deve ser anterior a {compare}.</value>
+  </data>
+  <data name="DateBetween" xml:space="preserve">
+    <value>O campo {field} deve estar entre {min} e {max}.</value>
+  </data>
+  <data name="DateMinAge" xml:space="preserve">
+    <value>A idade em {field} deve ser de pelo menos {min} anos.</value>
+  </data>
+  <data name="DateMaxAge" xml:space="preserve">
+    <value>A idade em {field} deve ser de no máximo {max} anos.</value>
+  </data>
+  <data name="DateYearMonth" xml:space="preserve">
+    <value>O campo {field} deve ser uma competência no formato MM/AAAA.</value>
+  </data>
+  <data name="DateTime" xml:space="preserve">
+    <value>O campo {field} deve ser um horário no formato HH:mm ou HH:mm:ss.</value>
+  </data>
+  <data name="DateDayOfWeek" xml:space="preserve">
+    <value>O campo {field} deve cair em um destes dias: {compare}.</value>
+  </data>
+  <data name="DateNotWeekend" xml:space="preserve">
+    <value>O campo {field} não pode cair em sábado ou domingo.</value>
+  </data>
+  <data name="DateSqlDateTimeRange" xml:space="preserve">
+    <value>O campo {field} deve estar entre 01/01/1753 e 31/12/9999.</value>
+  </data>
+  <data name="CollectionCount" xml:space="preserve">
+    <value>O campo {field} deve ter entre {min} e {max} itens; tem {count}.</value>
+  </data>
+  <data name="CollectionMinCount" xml:space="preserve">
+    <value>O campo {field} deve ter pelo menos {min} itens; tem {count}.</value>
+  </data>
+  <data name="CollectionMaxCount" xml:space="preserve">
+    <value>O campo {field} deve ter no máximo {max} itens; tem {count}.</value>
+  </data>
+  <data name="CollectionNoNullItems" xml:space="preserve">
+    <value>O campo {field} não pode ter itens nulos.</value>
+  </data>
+  <data name="CollectionUnique" xml:space="preserve">
+    <value>O campo {field} não pode ter itens repetidos ({compare}).</value>
+  </data>
+  <data name="CollectionContainsItem" xml:space="preserve">
+    <value>O campo {field} deve conter {compare}.</value>
+  </data>
+  <data name="CollectionNotContainsItem" xml:space="preserve">
+    <value>O campo {field} não pode conter {compare}.</value>
+  </data>
+  <data name="CollectionAll" xml:space="preserve">
+    <value>Todos os itens de {field} devem atender à condição.</value>
+  </data>
+  <data name="CollectionAny" xml:space="preserve">
+    <value>Pelo menos um item de {field} deve atender à condição.</value>
+  </data>
+  <data name="CollectionNone" xml:space="preserve">
+    <value>Nenhum item de {field} pode atender à condição.</value>
+  </data>
+  <data name="CollectionOrdered" xml:space="preserve">
+    <value>Os itens de {field} devem estar em ordem {compare}.</value>
+  </data>
+  <data name="FormatUrl" xml:space="preserve">
+    <value>O campo {field} deve ser uma URL absoluta com um destes esquemas: {compare}.</value>
+  </data>
+  <data name="FormatIsGuid" xml:space="preserve">
+    <value>O campo {field} deve ser um GUID válido.</value>
+  </data>
+  <data name="FormatIpAddress" xml:space="preserve">
+    <value>O campo {field} deve ser um endereço IP válido.</value>
+  </data>
+  <data name="FormatIpV4" xml:space="preserve">
+    <value>O campo {field} deve ser um endereço IPv4 válido.</value>
+  </data>
+  <data name="FormatIpV6" xml:space="preserve">
+    <value>O campo {field} deve ser um endereço IPv6 válido.</value>
+  </data>
+  <data name="FormatCidr" xml:space="preserve">
+    <value>O campo {field} deve ser uma faixa CIDR válida, como 10.0.0.0/8.</value>
+  </data>
+  <data name="FormatHex" xml:space="preserve">
+    <value>O campo {field} deve conter apenas dígitos hexadecimais.</value>
+  </data>
+  <data name="FormatBase64" xml:space="preserve">
+    <value>O campo {field} deve estar em Base64.</value>
+  </data>
+  <data name="FormatBase64Url" xml:space="preserve">
+    <value>O campo {field} deve estar em Base64Url.</value>
+  </data>
+  <data name="FormatPhoneE164" xml:space="preserve">
+    <value>O campo {field} deve ser um telefone no formato internacional, como +5511999998888.</value>
+  </data>
+  <data name="FormatSlug" xml:space="preserve">
+    <value>O campo {field} deve conter apenas letras minúsculas, dígitos e hifens entre palavras.</value>
+  </data>
+  <data name="FormatHexColor" xml:space="preserve">
+    <value>O campo {field} deve ser uma cor hexadecimal, como #1A2B3C.</value>
+  </data>
+  <data name="FormatMacAddress" xml:space="preserve">
+    <value>O campo {field} deve ser um endereço MAC válido.</value>
+  </data>
+  <data name="FormatSemVer" xml:space="preserve">
+    <value>O campo {field} deve ser uma versão semântica, como 1.2.3.</value>
+  </data>
+  <data name="FormatWellFormedXml" xml:space="preserve">
+    <value>O campo {field} deve ser um XML bem formado.</value>
+  </data>
+  <data name="EnumInEnum" xml:space="preserve">
+    <value>O campo {field} deve ser um valor de {compare}.</value>
+  </data>
+  <data name="EnumValidFlags" xml:space="preserve">
+    <value>O campo {field} tem bits não definidos em {compare}.</value>
+  </data>
+  <data name="EnumEnumName" xml:space="preserve">
+    <value>O campo {field} deve ser um nome de {compare}.</value>
+  </data>
+  <data name="EnumInTable" xml:space="preserve">
+    <value>O campo {field} não existe na tabela de domínio.</value>
+  </data>
+  <data name="ConversionBoolean" xml:space="preserve">
+    <value>O campo {field} deve ser um valor lógico, como sim ou não.</value>
+  </data>
+  <data name="ConversionInvalid" xml:space="preserve">
+    <value>O campo {field} não pode ser convertido para {compare}.</value>
+  </data>
+  <data name="SecurityStrongPassword" xml:space="preserve">
+    <value>A senha em {field} é fraca: {reason}</value>
+  </data>
+  <data name="SecurityNoHtml" xml:space="preserve">
+    <value>O campo {field} não pode conter HTML.</value>
+  </data>
+  <data name="SecurityNoScript" xml:space="preserve">
+    <value>O campo {field} não pode conter scripts.</value>
+  </data>
+  <data name="SecurityNoInvisibleChars" xml:space="preserve">
+    <value>O campo {field} não pode ter caracteres invisíveis ou de controle de direção.</value>
+  </data>
+  <data name="SecuritySafeFileName" xml:space="preserve">
+    <value>O campo {field} deve ser um nome de arquivo seguro.</value>
+  </data>
+  <data name="SecurityFileSignature" xml:space="preserve">
+    <value>O conteúdo de {field} não é de um destes tipos: {compare}.</value>
+  </data>
+  <data name="SecurityMaxSize" xml:space="preserve">
+    <value>O campo {field} deve ter no máximo {max} bytes; tem {length}.</value>
+  </data>
+  <data name="CompositionNot" xml:space="preserve">
+    <value>O campo {field} não pode atender à regra {compare}.</value>
+  </data>
+  <data name="CompositionOr" xml:space="preserve">
+    <value>O campo {field} deve atender a pelo menos uma das alternativas.</value>
+  </data>
+  <data name="CoreNotEmpty" xml:space="preserve">
+    <value>O campo {field} não pode ser vazio.</value>
+  </data>
+  <data name="CoreEmpty" xml:space="preserve">
+    <value>O campo {field} deve ser vazio.</value>
+  </data>
+  <data name="CoreEqual" xml:space="preserve">
+    <value>O campo {field} deve ser igual a {compare}.</value>
+  </data>
+  <data name="CoreNotEqual" xml:space="preserve">
+    <value>O campo {field} deve ser diferente de {compare}.</value>
+  </data>
+  <data name="CoreGreaterThan" xml:space="preserve">
+    <value>O campo {field} deve ser maior que {compare}.</value>
+  </data>
+  <data name="CoreGreaterThanOrEqual" xml:space="preserve">
+    <value>O campo {field} deve ser maior ou igual a {compare}.</value>
+  </data>
+  <data name="CoreLessThan" xml:space="preserve">
+    <value>O campo {field} deve ser menor que {compare}.</value>
+  </data>
+  <data name="CoreLessThanOrEqual" xml:space="preserve">
+    <value>O campo {field} deve ser menor ou igual a {compare}.</value>
+  </data>
+  <data name="CoreMatches" xml:space="preserve">
+    <value>O campo {field} está em um formato inválido.</value>
+  </data>
+  <data name="CorePredicate" xml:space="preserve">
+    <value>O campo {field} é inválido.</value>
+  </data>
+  <data name="PasswordTooShort" xml:space="preserve">
+    <value>deve ter pelo menos {0} caracteres.</value>
+  </data>
+  <data name="PasswordMissingUpper" xml:space="preserve">
+    <value>deve ter uma letra maiúscula.</value>
+  </data>
+  <data name="PasswordMissingLower" xml:space="preserve">
+    <value>deve ter uma letra minúscula.</value>
+  </data>
+  <data name="PasswordMissingDigit" xml:space="preserve">
+    <value>deve ter um dígito.</value>
+  </data>
+  <data name="PasswordMissingSymbol" xml:space="preserve">
+    <value>deve ter um símbolo.</value>
+  </data>
+  <data name="PasswordSequence" xml:space="preserve">
+    <value>não pode ter sequências de caracteres repetidos ou consecutivos, como 1234 ou aaaa.</value>
+  </data>
+  <data name="PasswordContainsUser" xml:space="preserve">
+    <value>não pode conter o nome do usuário.</value>
+  </data>
+  <data name="Ascending" xml:space="preserve">
+    <value>crescente</value>
+  </data>
+  <data name="Descending" xml:space="preserve">
+    <value>decrescente</value>
+  </data>
+  <data name="NegativeArgument" xml:space="preserve">
+    <value>O valor não pode ser negativo.</value>
+  </data>
+  <data name="MaxBelowMin" xml:space="preserve">
+    <value>O máximo não pode ser menor que o mínimo.</value>
+  </data>
+  <data name="EmptyList" xml:space="preserve">
+    <value>A lista precisa ter ao menos um item.</value>
+  </data>
+  <data name="NullItem" xml:space="preserve">
+    <value>A lista não pode ter itens nulos.</value>
+  </data>
+  <data name="PositiveArgument" xml:space="preserve">
+    <value>O valor precisa ser maior que zero.</value>
+  </data>
+  <data name="RegexWithoutTimeout" xml:space="preserve">
+    <value>A expressão regular precisa de tempo limite (MatchTimeout).</value>
+  </data>
+  <data name="ConversionTarget" xml:space="preserve">
+    <value>O valor não pode ser convertido para {0}.</value>
+  </data>
+  <data name="InvalidMemberSelector" xml:space="preserve">
+    <value>A expressão deve acessar diretamente uma propriedade ou um campo, como x =&gt; x.ConfirmPassword.</value>
+  </data>
+  <data name="UndefinedEnumValue" xml:space="preserve">
+    <value>O valor não está definido no enum.</value>
+  </data>
+  <data name="UnsupportedInComposition" xml:space="preserve">
+    <value>{0} não pode ser usado dentro de Or ou Not.</value>
+  </data>
+  <data name="ScaleAbovePrecision" xml:space="preserve">
+    <value>A escala não pode ser maior que a precisão.</value>
+  </data>
+</root>

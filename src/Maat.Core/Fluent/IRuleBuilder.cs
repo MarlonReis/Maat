@@ -29,6 +29,22 @@ namespace MaatLib
         /// <exception cref="ArgumentNullException"><paramref name="rule"/> ou <paramref name="message"/> é nulo.</exception>
         IRuleBuilder<T, TField> AddRule(IFieldRule<T, TField> rule, Func<T, string> message, string? code = null);
 
+        /// <summary>Acrescenta uma regra assíncrona ao campo. Ela só roda em <see cref="IContractBuilder{T}.ValidateAsync(System.Threading.CancellationToken)"/>.</summary>
+        /// <param name="rule">Regra a acrescentar.</param>
+        /// <param name="message">Mensagem personalizada, com marcadores, ou <see langword="null"/> para a mensagem padrão.</param>
+        /// <param name="code">Código personalizado, ou <see langword="null"/> para o código da regra.</param>
+        /// <returns>O mesmo construtor.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="rule"/> é nulo.</exception>
+        IRuleBuilder<T, TField> AddAsyncRule(IAsyncFieldRule<T, TField> rule, string? message = null, string? code = null);
+
+        /// <summary>Acrescenta uma regra assíncrona ao campo, com mensagem montada a partir do objeto validado.</summary>
+        /// <param name="rule">Regra a acrescentar.</param>
+        /// <param name="message">Função que monta a mensagem.</param>
+        /// <param name="code">Código personalizado, ou <see langword="null"/> para o código da regra.</param>
+        /// <returns>O mesmo construtor.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="rule"/> ou <paramref name="message"/> é nulo.</exception>
+        IRuleBuilder<T, TField> AddAsyncRule(IAsyncFieldRule<T, TField> rule, Func<T, string> message, string? code = null);
+
         /// <summary>Aplica as regras seguintes deste campo só quando a condição for verdadeira. Várias condições se somam (E lógico).</summary>
         /// <param name="condition">Condição sobre o objeto validado.</param>
         /// <returns>O mesmo construtor.</returns>

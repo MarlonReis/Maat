@@ -12,7 +12,7 @@
 [![Codecov](https://codecov.io/gh/MarlonReis/Maat/branch/main/graph/badge.svg)](https://codecov.io/gh/MarlonReis/Maat)
 [![Mutation score](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2FMarlonReis%2FMaat%2Fmain)](https://dashboard.stryker-mutator.io/reports/github.com/MarlonReis/Maat/main)
 [![NuGet](https://img.shields.io/nuget/v/Maat.Core.svg?logo=nuget)](https://www.nuget.org/packages/Maat.Core)
-![Testes](https://img.shields.io/badge/testes-577%20passando-brightgreen?logo=xunit)
+![Testes](https://img.shields.io/badge/testes-1342%20passando-brightgreen?logo=xunit)
 ![Cobertura](https://img.shields.io/badge/cobertura-100%25%20linha%20%7C%20branch%20%7C%20m%C3%A9todo-brightgreen)
 ![Mutação](https://img.shields.io/badge/muta%C3%A7%C3%A3o-100%25%20mortos-brightgreen?logo=stryker)
 ![Stryker](https://img.shields.io/badge/Stryker.NET-n%C3%ADvel%20Complete-e74c3c)
@@ -32,7 +32,7 @@
 
 O nome vem de Maat, a deusa egípcia da verdade e da justiça. No julgamento dos mortos, a balança de Maat pesava o coração contra uma pena: é o que a biblioteca faz com os dados, pesando cada valor contra as regras.
 
-Este repositório traz, por enquanto, o primeiro módulo: o **Núcleo** (`Maat.Core`). Ele contém a forma de escrever as validações, as regras básicas e as peças que os outros módulos vão reaproveitar.
+Este repositório traz, por enquanto, dois módulos. O **Núcleo** (`Maat.Core`), documentado aqui, contém a forma de escrever as validações, as regras básicas e as peças que os outros módulos vão reaproveitar. As **validações genéricas** (`Maat.Rules`) acrescentam cerca de 190 regras de presença, texto, números, datas, coleções, formatos, enums, conversão, segurança de entrada e composição, e têm a própria documentação em [src/Maat.Rules/README.md](src/Maat.Rules/README.md).
 
 O que o Núcleo garante:
 
@@ -338,7 +338,7 @@ As regras são **tipadas pelo campo**: `Cpf()` só aparece para textos e `Positi
 | `Required()` | objeto, tipo anulável (`int?`, `DateTime?`) | `.Field(x => x.Address).Required()` | `MAAT.REQUIRED` | O campo {field} é obrigatório. |
 | `NotNull()` | objeto, tipo anulável | `.Field(x => x.Address).NotNull()` | `MAAT.NOT_NULL` | O campo {field} não pode ser nulo. |
 | `Null()` | objeto, tipo anulável | `.Field(x => x.EndDate).When(x => x.IsActive).Null()` | `MAAT.NULL` | O campo {field} deve ser nulo. |
-| `NotEmpty()` | texto, coleção | `.Field(x => x.Items).NotEmpty()` | `MAAT.NOT_EMPTY` | O campo {field} não pode ser vazio. |
+| `NotEmpty()` | texto, coleção (mantém o tipo do campo) | `.Field(x => x.Items).NotEmpty()` | `MAAT.NOT_EMPTY` | O campo {field} não pode ser vazio. |
 | `Empty()` | texto, coleção | `.Field(x => x.Notes).Empty()` | `MAAT.EMPTY` | O campo {field} deve ser vazio. |
 
 ### Comparação
@@ -662,7 +662,7 @@ Os XSD são carregados uma única vez e a instância pode ser compartilhada entr
 
 ```mermaid
 flowchart LR
-    subgraph Core["Maat.Core (este repositório)"]
+    subgraph Core["Maat.Core"]
         direction TB
         Entry["MaatLib<br/>Maat.For, regras, Result, Error"]
         Fluent["MaatLib.Fluent<br/>IFieldRule, RuleOutcome"]
@@ -676,7 +676,7 @@ flowchart LR
         Entry --> Alg
         Entry --> Txt
     end
-    Gen["Prompt 1<br/>Validações genéricas"] --> Core
+    Gen["Maat.Rules<br/>Validações genéricas"] --> Core
     Dom["Prompts 2 a 14<br/>Receita, SEFAZ, eSocial, BACEN..."] --> Gen
     Dom --> Core
     ERP["ERP"] --> Dom
@@ -742,6 +742,8 @@ dotnet build Maat.sln -c Release
 dotnet test tests/Maat.Core.Tests -p:CollectCoverage=true -p:Threshold=100 -p:ThresholdType=line%2cbranch%2cmethod
 ```
 
+Cada módulo tem o próprio projeto de teste, que mede só a cobertura do módulo. Para as validações genéricas, troque o caminho por `tests/Maat.Rules.Tests`.
+
 > Use `%2c` no lugar das vírgulas. No zsh (terminal padrão do Mac), a vírgula literal quebra o parâmetro.
 
 **Teste de mutação** com o Stryker.NET:
@@ -750,20 +752,22 @@ dotnet test tests/Maat.Core.Tests -p:CollectCoverage=true -p:Threshold=100 -p:Th
 cd tests/Maat.Core.Tests && dotnet tool restore && dotnet stryker
 ```
 
+O mesmo comando vale em `tests/Maat.Rules.Tests`.
+
 O teste de mutação altera o código de propósito (troca `>` por `>=`, apaga uma linha, inverte uma condição) e confere se algum teste falha. Cada alteração é um "mutante", e um mutante "morto" é aquele que os testes detectaram. Com 100% de mutantes mortos, nenhuma alteração passa despercebida pelos testes. O relatório fica em `tests/Maat.Core.Tests/StrykerOutput/<data>/reports/mutation-report.html`.
 
 ### Pipeline no GitHub
 
 | Workflow | Quando roda | O que faz |
 |---|---|---|
-| `ci.yml` | push e pull request na `main`, ou manualmente | Restore travado pelos `packages.lock.json`; build sem avisos e testes com 100% de cobertura em Linux, Windows e macOS; envio da cobertura ao Codecov; Stryker com 100% de mutantes mortos (com resumo na página da execução e publicação no dashboard a cada push); pacote NuGet de pré-visualização como artefato |
+| `ci.yml` | push e pull request na `main`, ou manualmente | Restore travado pelos `packages.lock.json`; build sem avisos e testes com 100% de cobertura em Linux, Windows e macOS; envio da cobertura ao Codecov; Stryker com 100% de mutantes mortos, um job por módulo (com resumo na página da execução e publicação no dashboard a cada push); pacotes NuGet de pré-visualização de todos os módulos como artefato |
 | `release.yml` | tag `vX.Y.Z` ou `vX.Y.Z-sufixo` | Confere a tag e se ela está na `main`; roda o `build.sh` completo (100% de cobertura e de mutantes mortos) com a versão da tag; empacota todos os projetos `Maat*`; publica no NuGet por Trusted Publishing (OIDC, sem API key) e cria a GitHub Release com notas automáticas. Veja [Como publicar uma release](#como-publicar-uma-release) |
 | `codeql.yml` | push, pull request e toda segunda-feira | Análise de segurança e qualidade do código C# |
 | `dependabot.yml` | semanal | Atualiza pacotes de teste, actions e SDK do .NET |
 
 Os workflows têm permissões mínimas (só leitura, exceto onde é preciso escrever), tempo limite por job e cancelamento de execuções antigas no mesmo pull request.
 
-Os exemplos deste README são testados em `tests/Maat.Core.Tests/Documentation/`. Se um exemplo deixar de funcionar, o build acusa.
+Os exemplos deste README são testados em `tests/Maat.Core.Tests/Documentation/`, e os do README do `Maat.Rules` em `tests/Maat.Rules.Tests/Documentation/`. Se um exemplo deixar de funcionar, o build acusa.
 
 ### Como publicar uma release
 

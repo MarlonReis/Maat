@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace MaatLib.Fluent
 {
@@ -38,7 +40,40 @@ namespace MaatLib.Fluent
                 }
             }
 
-            return errors.Count == 0 ? Result.Success(instance) : Result.Failure<T>(new ErrorCollection(errors));
+            return Complete(errors);
         }
+
+        public Task<Result<T>> ValidateAsync(CancellationToken cancellationToken = default) =>
+            ValidateAsync(ValidationMode.Accumulate, cancellationToken);
+
+        public async Task<Result<T>> ValidateAsync(ValidationMode mode, CancellationToken cancellationToken = default)
+        {
+            var errors = new List<Error>();
+            foreach (var field in fields)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                await field.EvaluateAsync(instance, messageProvider, errors, cancellationToken).ConfigureAwait(false);
+                if (mode == ValidationMode.FailFast && errors.Count > 0)
+                {
+                    break;
+                }
+            }
+
+            return Complete(errors);
+        }
+
+        public IContractBuilder<T> Include(IValidator<T, T> contract)
+        {
+            if (contract is null)
+            {
+                throw new ArgumentNullException(nameof(contract));
+            }
+
+            fields.Add(new IncludeEvaluator<T>(contract));
+            return this;
+        }
+
+        private Result<T> Complete(List<Error> errors) =>
+            errors.Count == 0 ? Result.Success(instance) : Result.Failure<T>(new ErrorCollection(errors));
     }
 }

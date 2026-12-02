@@ -135,6 +135,12 @@ namespace MaatLib.Rules
     /// <summary>Verificações de formato escritas à mão, sem expressões regulares e independentes da cultura.</summary>
     internal static class TextChecks
     {
+        /// <summary>Tamanho máximo de um endereço de e-mail (RFC 5321, seção 4.5.3.1.3).</summary>
+        internal const int MaxEmailLength = 254;
+
+        /// <summary>Tamanho máximo da parte local de um e-mail (RFC 5321, seção 4.5.3.1.1).</summary>
+        internal const int MaxLocalPartLength = 64;
+
         internal static bool IsNumber(string value)
         {
             var index = value.Length > 0 && (value[0] == '+' || value[0] == '-') ? 1 : 0;
@@ -162,7 +168,7 @@ namespace MaatLib.Rules
         internal static bool IsEmail(string value)
         {
             var parts = value.Split('@');
-            if (parts.Length != 2 || !IsAtom(parts[0]))
+            if (value.Length > MaxEmailLength || parts.Length != 2 || parts[0].Length > MaxLocalPartLength || !IsAtom(parts[0]))
             {
                 return false;
             }

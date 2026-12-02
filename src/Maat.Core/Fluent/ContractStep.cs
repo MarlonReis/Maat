@@ -25,10 +25,14 @@ namespace MaatLib.Fluent
 
             foreach (var error in result.Errors)
             {
-                context.Errors.Add(error.WithField(error.Field is null ? context.Path : context.Path + "." + error.Field));
+                context.Errors.Add(error.WithField(Join(context.Path, error.Field)));
             }
 
             return false;
         }
+
+        /// <summary>Junta o caminho do campo ao do erro. Índices de coleção (<c>[2].Price</c>) entram sem ponto.</summary>
+        private static string Join(string path, string? field) =>
+            field is null ? path : field.Length != 0 && field[0] == '[' ? path + field : path + "." + field;
     }
 }

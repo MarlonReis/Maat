@@ -145,7 +145,7 @@ namespace MaatLib
         /// <param name="code">Código personalizado, ou <see langword="null"/> para <see cref="CoreErrorCodes.Email"/>.</param>
         /// <returns>O mesmo construtor, para encadear regras.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="builder"/> é nulo.</exception>
-        /// <remarks>Verifica só o formato (RFC 5321, de forma simplificada), não a existência da caixa postal. Nulo é considerado válido; combine com <c>Required</c> para exigir o campo.</remarks>
+        /// <remarks>Verifica só o formato (RFC 5321, de forma simplificada: até 254 caracteres, parte local até 64 e domínio com ponto), não a existência da caixa postal. Nulo é considerado válido; combine com <c>Required</c> para exigir o campo.</remarks>
         public static IRuleBuilder<T, string?> Email<T>(this IRuleBuilder<T, string?> builder, string? message = null, string? code = null)
             => Apply.Rule<T, string?>(builder, EmailRule<T>.Instance, message, code);
 
@@ -156,7 +156,7 @@ namespace MaatLib
         /// <param name="code">Código personalizado, ou <see langword="null"/> para <see cref="CoreErrorCodes.Email"/>.</param>
         /// <returns>O mesmo construtor, para encadear regras.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="builder"/> é nulo ou <paramref name="message"/> é nulo.</exception>
-        /// <remarks>Verifica só o formato (RFC 5321, de forma simplificada), não a existência da caixa postal. Nulo é considerado válido; combine com <c>Required</c> para exigir o campo.</remarks>
+        /// <remarks>Verifica só o formato (RFC 5321, de forma simplificada: até 254 caracteres, parte local até 64 e domínio com ponto), não a existência da caixa postal. Nulo é considerado válido; combine com <c>Required</c> para exigir o campo.</remarks>
         public static IRuleBuilder<T, string?> Email<T>(this IRuleBuilder<T, string?> builder, Func<T, string> message, string? code = null)
             => Apply.Rule<T, string?>(builder, EmailRule<T>.Instance, message, code);
 

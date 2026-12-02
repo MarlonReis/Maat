@@ -213,25 +213,29 @@ namespace MaatLib
 
         /// <summary>Exige coleção não nula e com ao menos um item.</summary>
         /// <typeparam name="T">Tipo do objeto validado.</typeparam>
+        /// <typeparam name="TField">Tipo da coleção, como <c>List&lt;Item&gt;</c>; as regras seguintes continuam com esse tipo.</typeparam>
         /// <param name="builder">Construtor do campo.</param>
         /// <param name="message">Mensagem personalizada, com marcadores, ou <see langword="null"/> para a padrão.</param>
         /// <param name="code">Código personalizado, ou <see langword="null"/> para <see cref="CoreErrorCodes.NotEmpty"/>.</param>
         /// <returns>O mesmo construtor, para encadear regras.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="builder"/> é nulo.</exception>
         /// <remarks>Regra de obrigatoriedade: nulo é inválido. Vale para listas, arrays e qualquer <see cref="IEnumerable"/> de tipo de referência.</remarks>
-        public static IRuleBuilder<T, IEnumerable?> NotEmpty<T>(this IRuleBuilder<T, IEnumerable?> builder, string? message = null, string? code = null)
-            => Apply.Rule<T, IEnumerable?>(builder, NotEmptyCollectionRule<T>.Instance, message, code);
+        public static IRuleBuilder<T, TField> NotEmpty<T, TField>(this IRuleBuilder<T, TField> builder, string? message = null, string? code = null)
+            where TField : class?, IEnumerable?
+            => Apply.Rule<T, TField>(builder, NotEmptyCollectionRule<T>.Instance, message, code);
 
         /// <summary>Exige coleção não nula e com ao menos um item.</summary>
         /// <typeparam name="T">Tipo do objeto validado.</typeparam>
+        /// <typeparam name="TField">Tipo da coleção, como <c>List&lt;Item&gt;</c>; as regras seguintes continuam com esse tipo.</typeparam>
         /// <param name="builder">Construtor do campo.</param>
         /// <param name="message">Função que monta a mensagem a partir do objeto validado.</param>
         /// <param name="code">Código personalizado, ou <see langword="null"/> para <see cref="CoreErrorCodes.NotEmpty"/>.</param>
         /// <returns>O mesmo construtor, para encadear regras.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="builder"/> é nulo ou <paramref name="message"/> é nulo.</exception>
         /// <remarks>Regra de obrigatoriedade: nulo é inválido. Vale para listas, arrays e qualquer <see cref="IEnumerable"/> de tipo de referência.</remarks>
-        public static IRuleBuilder<T, IEnumerable?> NotEmpty<T>(this IRuleBuilder<T, IEnumerable?> builder, Func<T, string> message, string? code = null)
-            => Apply.Rule<T, IEnumerable?>(builder, NotEmptyCollectionRule<T>.Instance, message, code);
+        public static IRuleBuilder<T, TField> NotEmpty<T, TField>(this IRuleBuilder<T, TField> builder, Func<T, string> message, string? code = null)
+            where TField : class?, IEnumerable?
+            => Apply.Rule<T, TField>(builder, NotEmptyCollectionRule<T>.Instance, message, code);
 
         /// <summary>Exige texto nulo ou vazio.</summary>
         /// <typeparam name="T">Tipo do objeto validado.</typeparam>
@@ -257,24 +261,28 @@ namespace MaatLib
 
         /// <summary>Exige coleção nula ou sem itens.</summary>
         /// <typeparam name="T">Tipo do objeto validado.</typeparam>
+        /// <typeparam name="TField">Tipo da coleção, como <c>List&lt;Item&gt;</c>; as regras seguintes continuam com esse tipo.</typeparam>
         /// <param name="builder">Construtor do campo.</param>
         /// <param name="message">Mensagem personalizada, com marcadores, ou <see langword="null"/> para a padrão.</param>
         /// <param name="code">Código personalizado, ou <see langword="null"/> para <see cref="CoreErrorCodes.Empty"/>.</param>
         /// <returns>O mesmo construtor, para encadear regras.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="builder"/> é nulo.</exception>
         /// <remarks>Nulo é considerado vazio.</remarks>
-        public static IRuleBuilder<T, IEnumerable?> Empty<T>(this IRuleBuilder<T, IEnumerable?> builder, string? message = null, string? code = null)
-            => Apply.Rule<T, IEnumerable?>(builder, EmptyCollectionRule<T>.Instance, message, code);
+        public static IRuleBuilder<T, TField> Empty<T, TField>(this IRuleBuilder<T, TField> builder, string? message = null, string? code = null)
+            where TField : class?, IEnumerable?
+            => Apply.Rule<T, TField>(builder, EmptyCollectionRule<T>.Instance, message, code);
 
         /// <summary>Exige coleção nula ou sem itens.</summary>
         /// <typeparam name="T">Tipo do objeto validado.</typeparam>
+        /// <typeparam name="TField">Tipo da coleção, como <c>List&lt;Item&gt;</c>; as regras seguintes continuam com esse tipo.</typeparam>
         /// <param name="builder">Construtor do campo.</param>
         /// <param name="message">Função que monta a mensagem a partir do objeto validado.</param>
         /// <param name="code">Código personalizado, ou <see langword="null"/> para <see cref="CoreErrorCodes.Empty"/>.</param>
         /// <returns>O mesmo construtor, para encadear regras.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="builder"/> é nulo ou <paramref name="message"/> é nulo.</exception>
         /// <remarks>Nulo é considerado vazio.</remarks>
-        public static IRuleBuilder<T, IEnumerable?> Empty<T>(this IRuleBuilder<T, IEnumerable?> builder, Func<T, string> message, string? code = null)
-            => Apply.Rule<T, IEnumerable?>(builder, EmptyCollectionRule<T>.Instance, message, code);
+        public static IRuleBuilder<T, TField> Empty<T, TField>(this IRuleBuilder<T, TField> builder, Func<T, string> message, string? code = null)
+            where TField : class?, IEnumerable?
+            => Apply.Rule<T, TField>(builder, EmptyCollectionRule<T>.Instance, message, code);
     }
 }

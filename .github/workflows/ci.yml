@@ -48,18 +48,22 @@ jobs:
 
       - name: Testes com cobertura mínima de 100%
         shell: bash
-        run: >
-          dotnet test tests/Maat.Core.Tests --configuration Release --no-build
-          --logger "trx;LogFileName=test-results.trx"
-          --results-directory TestResults
-          -p:CollectCoverage=true -p:Threshold=100 -p:ThresholdType=line%2cbranch%2cmethod
-          -p:CoverletOutputFormat=cobertura -p:CoverletOutput=$GITHUB_WORKSPACE/TestResults/coverage.cobertura.xml
+        run: |
+          # Um projeto de teste por módulo; cada um mede a cobertura do próprio módulo.
+          for project in tests/*/*.Tests.csproj; do
+            module="$(basename "$project" .Tests.csproj)"
+            dotnet test "$project" --configuration Release --no-build \
+              --logger "trx;LogFileName=$module.trx" \
+              --results-directory TestResults \
+              -p:CollectCoverage=true -p:Threshold=100 -p:ThresholdType=line%2cbranch%2cmethod \
+              -p:CoverletOutputFormat=cobertura -p:CoverletOutput="$GITHUB_WORKSPACE/TestResults/$module.cobertura.xml"
+          done
 
       - name: Enviar cobertura ao Codecov
         if: matrix.os == 'ubuntu-latest' && !cancelled()
         uses: codecov/codecov-action@v7
         with:
-          files: TestResults/coverage.cobertura.xml
+          files: TestResults/Maat.Core.cobertura.xml,TestResults/Maat.Rules.cobertura.xml
           flags: unittests
           token: ${{ secrets.CODECOV_TOKEN }}
           fail_ci_if_error: false
@@ -73,10 +77,14 @@ jobs:
           retention-days: 14
 
   mutation:
-    name: Teste de mutação (Stryker)
+    name: Teste de mutação (${{ matrix.module }})
     needs: build-test
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [ Maat.Core, Maat.Rules ]
     steps:
       - uses: actions/checkout@v7
 
@@ -92,7 +100,7 @@ jobs:
         run: dotnet tool restore
 
       - name: Stryker com 100% de mutantes mortos
-        working-directory: tests/Maat.Core.Tests
+        working-directory: tests/${{ matrix.module }}.Tests
         shell: bash
         env:
           STRYKER_DASHBOARD_API_KEY: ${{ secrets.STRYKER_DASHBOARD_API_KEY }}
@@ -106,14 +114,14 @@ jobs:
       - name: Resumo da mutação
         if: ${{ !cancelled() }}
         shell: bash
-        run: cat tests/Maat.Core.Tests/StrykerOutput/*/reports/mutation-report.md >> "$GITHUB_STEP_SUMMARY" || true
+        run: cat tests/${{ matrix.module }}.Tests/StrykerOutput/*/reports/mutation-report.md >> "$GITHUB_STEP_SUMMARY" || true
 
       - name: Publicar relatório do Stryker
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: stryker-report
-          path: tests/Maat.Core.Tests/StrykerOutput/*/reports/
+          name: stryker-report-${{ matrix.module }}
+          path: tests/${{ matrix.module }}.Tests/StrykerOutput/*/reports/
           retention-days: 14
 
   pack:
@@ -135,12 +143,12 @@ jobs:
       - name: Restore (lock files travados)
         run: dotnet restore Maat.sln --locked-mode
 
-      - name: Pack
-        run: dotnet pack src/Maat.Core --no-restore --configuration Release --output artifacts --version-suffix "ci.${{ github.run_number }}"
+      - name: Pack (todos os módulos Maat*)
+        run: dotnet pack Maat.sln --no-restore --configuration Release --output artifacts --version-suffix "ci.${{ github.run_number }}"
 
       - name: Publicar pacote como artefato
         uses: actions/upload-artifact@v7
         with:
-          name: nuget-package
+          name: nuget-packages
           path: artifacts/
           retention-days: 14
