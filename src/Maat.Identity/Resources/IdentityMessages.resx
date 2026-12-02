@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="BrazilState" xml:space="preserve">
+    <value>O campo {field} deve ser a sigla de uma UF brasileira.</value>
+  </data>
+  <data name="BrazilStateIbgeCode" xml:space="preserve">
+    <value>O campo {field} deve ser o código IBGE de uma UF (11 a 53).</value>
+  </data>
+  <data name="BrazilPhone" xml:space="preserve">
+    <value>O campo {field} deve ser um telefone brasileiro com DDD válido.</value>
+  </data>
+  <data name="BrazilMobilePhone" xml:space="preserve">
+    <value>O campo {field} deve ser um celular brasileiro com DDD e 9 dígitos começando por 9.</value>
+  </data>
+  <data name="BrazilAreaCode" xml:space="preserve">
+    <value>O campo {field} deve ser um DDD válido.</value>
+  </data>
+  <data name="BrazilCurrency" xml:space="preserve">
+    <value>O campo {field} deve ser um valor em reais com até duas casas decimais, como 1.234,56.</value>
+  </data>
+  <data name="BrazilBusinessDay" xml:space="preserve">
+    <value>O campo {field} deve ser um dia útil.</value>
+  </data>
+  <data name="BrazilTimeZone" xml:space="preserve">
+    <value>O campo {field} deve estar em um fuso horário oficial do Brasil (UTC-2 a UTC-5).</value>
+  </data>
+  <data name="CpfStatus" xml:space="preserve">
+    <value>O campo {field} deve indicar um CPF em situação regular.</value>
+  </data>
+  <data name="CnpjInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um CNPJ válido.</value>
+  </data>
+  <data name="CnpjNumericOnly" xml:space="preserve">
+    <value>O campo {field} deve ser um CNPJ numérico válido.</value>
+  </data>
+  <data name="CnpjStatus" xml:space="preserve">
+    <value>O campo {field} deve indicar um CNPJ ativo.</value>
+  </data>
+  <data name="CnpjLegalNature" xml:space="preserve">
+    <value>O campo {field} deve ser um código de natureza jurídica válido.</value>
+  </data>
+  <data name="CaepfInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um CAEPF válido.</value>
+  </data>
+  <data name="CnoInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um CNO válido.</value>
+  </data>
+  <data name="CibInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um CIB válido.</value>
+  </data>
+  <data name="CnaeInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser uma subclasse CNAE 2.3 válida.</value>
+  </data>
+  <data name="VoterIdInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um título de eleitor válido.</value>
+  </data>
+  <data name="VoterIdZone" xml:space="preserve">
+    <value>O campo {field} deve ser uma zona eleitoral com até 4 dígitos.</value>
+  </data>
+  <data name="VoterIdSection" xml:space="preserve">
+    <value>O campo {field} deve ser uma seção eleitoral com até 4 dígitos.</value>
+  </data>
+  <data name="VoterIdStatus" xml:space="preserve">
+    <value>O campo {field} deve indicar um título de eleitor em situação regular.</value>
+  </data>
+  <data name="VoterIdClearance" xml:space="preserve">
+    <value>O campo {field} deve indicar um eleitor quite com a Justiça Eleitoral.</value>
+  </data>
+  <data name="CepInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um CEP válido.</value>
+  </data>
+  <data name="CepStateMismatch" xml:space="preserve">
+    <value>O CEP {value} não pertence à UF {compare}.</value>
+  </data>
+  <data name="CepCityMismatch" xml:space="preserve">
+    <value>O CEP {value} não pertence à UF do município {compare}.</value>
+  </data>
+  <data name="IbgeCity" xml:space="preserve">
+    <value>O campo {field} deve ser um código de município do IBGE válido.</value>
+  </data>
+  <data name="IbgeCityStateMismatch" xml:space="preserve">
+    <value>O município {value} não pertence à UF {compare}.</value>
+  </data>
+  <data name="IbgeCountry" xml:space="preserve">
+    <value>O campo {field} deve ser um código de país da tabela do BACEN.</value>
+  </data>
+  <data name="CnsInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um Cartão Nacional de Saúde válido.</value>
+  </data>
+  <data name="GtinInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um GTIN válido.</value>
+  </data>
+  <data name="GtinNfe" xml:space="preserve">
+    <value>O campo {field} deve ser um GTIN válido ou SEM GTIN.</value>
+  </data>
+  <data name="GtinTaxableMismatch" xml:space="preserve">
+    <value>O campo {field} deve ser coerente com o cEAN {compare}: SEM GTIN nos dois ou GTIN nos dois.</value>
+  </data>
+  <data name="DocumentFormat" xml:space="preserve">
+    <value>O {0} {1} não está no formato esperado ({2}).</value>
+  </data>
+  <data name="DocumentRepeated" xml:space="preserve">
+    <value>O {0} {1} não pode ter todos os caracteres iguais.</value>
+  </data>
+  <data name="DocumentCheckDigit" xml:space="preserve">
+    <value>Os dígitos verificadores do {0} {1} não conferem.</value>
+  </data>
+  <data name="CnpjNumericOnlyCreate" xml:space="preserve">
+    <value>O CNPJ {0} tem letras, mas o formato exigido é só numérico.</value>
+  </data>
+  <data name="VoterIdStateCreate" xml:space="preserve">
+    <value>O título de eleitor {0} tem o código de UF {1}, que não existe (01 a 28).</value>
+  </data>
+  <data name="CepRangeCreate" xml:space="preserve">
+    <value>O CEP {0} não está na faixa de nenhuma UF.</value>
+  </data>
+  <data name="IbgeStateCreate" xml:space="preserve">
+    <value>O código de município {0} não começa com o código IBGE de uma UF.</value>
+  </data>
+  <data name="IbgeNotFoundCreate" xml:space="preserve">
+    <value>O código de município {0} não está na tabela do IBGE.</value>
+  </data>
+  <data name="CnsTypeCreate" xml:space="preserve">
+    <value>O CNS {0} deve começar com 1 ou 2 (definitivo) ou com 7, 8 ou 9 (provisório).</value>
+  </data>
+  <data name="CnsCpfMismatchCreate" xml:space="preserve">
+    <value>O CNS {0} não está vinculado ao CPF {1}.</value>
+  </data>
+  <data name="CnaeNotFoundCreate" xml:space="preserve">
+    <value>A subclasse CNAE {0} não está na tabela CNAE 2.3.</value>
+  </data>
+  <data name="LegalNatureNotFoundCreate" xml:space="preserve">
+    <value>A natureza jurídica {0} não está na tabela da Receita Federal.</value>
+  </data>
+  <data name="CountryNotFoundCreate" xml:space="preserve">
+    <value>O país {0} não está na tabela de países do BACEN.</value>
+  </data>
+  <data name="StateNotFoundCreate" xml:space="preserve">
+    <value>A UF {0} não existe.</value>
+  </data>
+  <data name="StateIbgeNotFoundCreate" xml:space="preserve">
+    <value>O código IBGE de UF {0} não existe.</value>
+  </data>
+  <data name="PhoneCreate" xml:space="preserve">
+    <value>O telefone {0} deve ter DDD e 8 dígitos (fixo, começando por 2 a 5) ou 9 dígitos (celular, começando por 9).</value>
+  </data>
+  <data name="AreaCodeCreate" xml:space="preserve">
+    <value>O DDD {0} não existe no plano de numeração brasileiro.</value>
+  </data>
+  <data name="CurrencyCreate" xml:space="preserve">
+    <value>O valor {0} não está no formato de reais, como 1.234,56.</value>
+  </data>
+  <data name="CurrencyRangeCreate" xml:space="preserve">
+    <value>O valor {0} não pode ser escrito por extenso: use até 2 casas decimais e no máximo 999 trilhões.</value>
+  </data>
+  <data name="CepStateMismatchCreate" xml:space="preserve">
+    <value>O CEP {0} não pertence à UF {1}.</value>
+  </data>
+  <data name="IbgeCityStateMismatchCreate" xml:space="preserve">
+    <value>O município {0} não pertence à UF {1}.</value>
+  </data>
+  <data name="TimeZoneCreate" xml:space="preserve">
+    <value>O deslocamento {0} não é de um fuso horário oficial do Brasil.</value>
+  </data>
+</root>

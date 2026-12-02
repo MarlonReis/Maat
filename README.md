@@ -32,7 +32,7 @@
 
 O nome vem de Maat, a deusa egípcia da verdade e da justiça. No julgamento dos mortos, a balança de Maat pesava o coração contra uma pena: é o que a biblioteca faz com os dados, pesando cada valor contra as regras.
 
-Este repositório traz, por enquanto, dois módulos. O **Núcleo** (`Maat.Core`), documentado aqui, contém a forma de escrever as validações, as regras básicas e as peças que os outros módulos vão reaproveitar. As **validações genéricas** (`Maat.Rules`) acrescentam cerca de 190 regras de presença, texto, números, datas, coleções, formatos, enums, conversão, segurança de entrada e composição, e têm a própria documentação em [src/Maat.Rules/README.md](src/Maat.Rules/README.md).
+Este repositório traz, por enquanto, três módulos. O **Núcleo** (`Maat.Core`), documentado aqui, contém a forma de escrever as validações, as regras básicas e as peças que os outros módulos vão reaproveitar. As **validações genéricas** (`Maat.Rules`) acrescentam cerca de 190 regras de presença, texto, números, datas, coleções, formatos, enums, conversão, segurança de entrada e composição, e têm a própria documentação em [src/Maat.Rules/README.md](src/Maat.Rules/README.md). Os **cadastros e identificação** (`Maat.Identity`) validam e formatam CPF, CNPJ (inclusive o alfanumérico), CAEPF, CNO, CIB, CNAE, título de eleitor, CEP, município do IBGE, país, CNS e GTIN, e trazem a base comum do Brasil (UFs, feriados e dias úteis, telefone, reais e fusos), com documentação em [src/Maat.Identity/README.md](src/Maat.Identity/README.md).
 
 O que o Núcleo garante:
 
@@ -677,7 +677,10 @@ flowchart LR
         Entry --> Txt
     end
     Gen["Maat.Rules<br/>Validações genéricas"] --> Core
-    Dom["Prompts 2 a 14<br/>Receita, SEFAZ, eSocial, BACEN..."] --> Gen
+    Id["Maat.Identity<br/>Cadastros e identificação"] --> Gen
+    Id --> Core
+    Dom["Prompts 3 a 14<br/>SEFAZ, eSocial, BACEN..."] --> Id
+    Dom --> Gen
     Dom --> Core
     ERP["ERP"] --> Dom
     ERP --> Core
@@ -742,7 +745,7 @@ dotnet build Maat.sln -c Release
 dotnet test tests/Maat.Core.Tests -p:CollectCoverage=true -p:Threshold=100 -p:ThresholdType=line%2cbranch%2cmethod
 ```
 
-Cada módulo tem o próprio projeto de teste, que mede só a cobertura do módulo. Para as validações genéricas, troque o caminho por `tests/Maat.Rules.Tests`.
+Cada módulo tem o próprio projeto de teste, que mede só a cobertura do módulo. Para os outros módulos, troque o caminho por `tests/Maat.Rules.Tests` ou `tests/Maat.Identity.Tests`.
 
 > Use `%2c` no lugar das vírgulas. No zsh (terminal padrão do Mac), a vírgula literal quebra o parâmetro.
 
@@ -752,7 +755,7 @@ Cada módulo tem o próprio projeto de teste, que mede só a cobertura do módul
 cd tests/Maat.Core.Tests && dotnet tool restore && dotnet stryker
 ```
 
-O mesmo comando vale em `tests/Maat.Rules.Tests`.
+O mesmo comando vale em `tests/Maat.Rules.Tests` e `tests/Maat.Identity.Tests`.
 
 O teste de mutação altera o código de propósito (troca `>` por `>=`, apaga uma linha, inverte uma condição) e confere se algum teste falha. Cada alteração é um "mutante", e um mutante "morto" é aquele que os testes detectaram. Com 100% de mutantes mortos, nenhuma alteração passa despercebida pelos testes. O relatório fica em `tests/Maat.Core.Tests/StrykerOutput/<data>/reports/mutation-report.html`.
 
@@ -767,7 +770,7 @@ O teste de mutação altera o código de propósito (troca `>` por `>=`, apaga u
 
 Os workflows têm permissões mínimas (só leitura, exceto onde é preciso escrever), tempo limite por job e cancelamento de execuções antigas no mesmo pull request.
 
-Os exemplos deste README são testados em `tests/Maat.Core.Tests/Documentation/`, e os do README do `Maat.Rules` em `tests/Maat.Rules.Tests/Documentation/`. Se um exemplo deixar de funcionar, o build acusa.
+Os exemplos deste README são testados em `tests/Maat.Core.Tests/Documentation/`, os do README do `Maat.Rules` em `tests/Maat.Rules.Tests/Documentation/` e os do `Maat.Identity` em `tests/Maat.Identity.Tests/Documentation/`. Se um exemplo deixar de funcionar, o build acusa.
 
 ### Como publicar uma release
 
