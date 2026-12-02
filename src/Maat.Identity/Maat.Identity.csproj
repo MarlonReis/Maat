@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>Maat.Identity</AssemblyName>
+    <RootNamespace>MaatLib.Identity</RootNamespace>
+    <PackageId>Maat.Identity</PackageId>
+    <Description>Cadastros e identificação da Maat: CPF, CNPJ (numérico e alfanumérico), CAEPF, CNO, CIB, CNAE, título de eleitor, CEP, município IBGE, países, CNS e GTIN, além da base comum MaatLib.Brazil (UF, feriados, dias úteis, telefone, moeda e fusos), com API fluente Maat.For.</Description>
+    <PackageIcon>maat-icon.png</PackageIcon>
+    <!--
+      CA1845/CA1846: as sobrecargas de string.Concat e int.Parse com ReadOnlySpan não existem em netstandard2.0, um dos alvos,
+      e usá-las exigiria o pacote System.Memory (proibido: zero dependências). As máscaras e prefixos usam Substring.
+    -->
+    <NoWarn>$(NoWarn);CA1845;CA1846</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Maat.Core\Maat.Core.csproj" />
+    <ProjectReference Include="..\Maat.Rules\Maat.Rules.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Tabelas de domínio embutidas, lidas pelo EmbeddedCsvReader do Core (fonte e data no cabeçalho #). -->
+    <EmbeddedResource Include="Resources\Tables\*.csv" LogicalName="MaatLib.Identity.Tables.%(Filename).csv" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Ícone do pacote NuGet (PNG 128x128). Fonte vetorial em assets/maat-icon.svg. -->
+    <None Include="$(MSBuildThisFileDirectory)..\..\assets\maat-icon.png" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+
+</Project>

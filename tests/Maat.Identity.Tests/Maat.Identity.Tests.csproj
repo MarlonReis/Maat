@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>Maat.Identity.Tests</AssemblyName>
+    <RootNamespace>MaatLib.Identity.Tests</RootNamespace>
+    <!-- A cobertura mede só este módulo: Maat.Core e Maat.Rules têm as próprias suítes e os próprios limites de 100%. -->
+    <Include>[Maat.Identity]*</Include>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Maat.Identity\Maat.Identity.csproj" />
+  </ItemGroup>
+
+</Project>
