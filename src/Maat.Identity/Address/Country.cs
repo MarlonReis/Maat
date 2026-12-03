@@ -8,10 +8,7 @@ namespace MaatLib.Identity.Address
         public const string BrazilCode = "1058";
 
         internal Country(string code, string name)
-        {
-            Code = code;
-            Name = name;
-        }
+            => (Code, Name) = (code, name);
 
         /// <summary>Código com 4 dígitos.</summary>
         public string Code { get; }

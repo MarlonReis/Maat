@@ -10,10 +10,7 @@ namespace MaatLib.Identity.ReceitaFederal
     public sealed class LegalNature
     {
         internal LegalNature(string code, string description)
-        {
-            Code = code;
-            Description = description;
-        }
+            => (Code, Description) = (code, description);
 
         /// <summary>Código com 4 dígitos, sem máscara.</summary>
         public string Code { get; }
