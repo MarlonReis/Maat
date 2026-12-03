@@ -152,21 +152,26 @@ namespace MaatLib.Identity.Tests.Address
         [Fact]
         public void IdentityTables_Embutidas()
         {
-            var city = IdentityTables.Embedded.FindCity("3550308").Value;
+            // Instância nova a cada execução: a carga das tabelas (que a instância Embedded faz uma vez só) roda sempre neste teste.
+            var tables = new IdentityTables(IdentityTables.EmbeddedProvider);
+            var city = tables.FindCity("3550308").Value;
             Assert.Equal("3550308", city.Code);
+            Assert.Equal("São Paulo", city.Name);
+            Assert.Equal("SP", city.State);
             Assert.Equal("São Paulo/SP", city.ToString());
-            var brazil = IdentityTables.Embedded.FindCountry(Country.BrazilCode).Value;
+            var brazil = tables.FindCountry(Country.BrazilCode).Value;
             Assert.Equal("1058", brazil.Code);
             Assert.Equal("BRASIL", brazil.Name);
             Assert.Equal("1058 BRASIL", brazil.ToString());
-            Assert.Equal(new Error(IbgeErrorCodes.Country, "O país 9999 não está na tabela de países do BACEN."), Assert.Single(IdentityTables.Embedded.FindCountry("9999").Errors));
-            var ltda = IdentityTables.Embedded.FindLegalNature("2062").Value;
+            Assert.Equal(new Error(IbgeErrorCodes.Country, "O país 9999 não está na tabela de países do BACEN."), Assert.Single(tables.FindCountry("9999").Errors));
+            var ltda = tables.FindLegalNature("2062").Value;
             Assert.Equal("2062", ltda.Code);
             Assert.Equal("Sociedade Empresária Limitada", ltda.Description);
             Assert.Equal("206-2", ltda.Format());
             Assert.Equal("206-2 Sociedade Empresária Limitada", ltda.ToString());
-            Assert.Equal(new Error(CnpjErrorCodes.LegalNature, "A natureza jurídica 0000 não está na tabela da Receita Federal."), Assert.Single(IdentityTables.Embedded.FindLegalNature("0000").Errors));
-            Assert.Equal("CULTIVO DE ARROZ", IdentityTables.Embedded.FindCnae("0111301").Value);
+            Assert.Equal(new Error(CnpjErrorCodes.LegalNature, "A natureza jurídica 0000 não está na tabela da Receita Federal."), Assert.Single(tables.FindLegalNature("0000").Errors));
+            Assert.Equal("CULTIVO DE ARROZ", tables.FindCnae("0111301").Value);
+            Assert.Equal("1058 BRASIL", IdentityTables.Embedded.FindCountry("1058").Value.ToString());
             Assert.Equal(5571, IdentityTables.EmbeddedProvider.GetTable("municipios").Value.Rows.Count);
             Assert.Equal(253, IdentityTables.EmbeddedProvider.GetTable("paises").Value.Rows.Count);
             Assert.Equal(89, IdentityTables.EmbeddedProvider.GetTable("natureza-juridica").Value.Rows.Count);

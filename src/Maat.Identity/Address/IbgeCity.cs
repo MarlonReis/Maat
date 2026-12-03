@@ -5,11 +5,7 @@ namespace MaatLib.Identity.Address
     public sealed class IbgeCity
     {
         internal IbgeCity(string code, string name, string state)
-        {
-            Code = code;
-            Name = name;
-            State = state;
-        }
+            => (Code, Name, State) = (code, name, state);
 
         /// <summary>Código IBGE com 7 dígitos.</summary>
         public string Code { get; }

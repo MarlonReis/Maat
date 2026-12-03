@@ -26,10 +26,7 @@ namespace MaatLib.Identity.ReceitaFederal
         };
 
         private CpfFiscalRegion(int digit, params string[] states)
-        {
-            Digit = digit;
-            States = states;
-        }
+            => (Digit, States) = (digit, states);
 
         /// <summary>As dez regiões, na ordem do dígito (0 a 9).</summary>
         public static IReadOnlyList<CpfFiscalRegion> All => Regions;
