@@ -84,7 +84,7 @@ namespace MaatLib.Tax.Sefaz
         /// <param name="other">Outra inscrição.</param>
         /// <returns><see langword="true"/> quando a UF e o valor são iguais.</returns>
         public bool Equals(StateRegistration? other) =>
-            other is object && string.Equals(State, other.State, StringComparison.Ordinal) && string.Equals(Value, other.Value, StringComparison.Ordinal);
+            other != null && string.Equals(State, other.State, StringComparison.Ordinal) && string.Equals(Value, other.Value, StringComparison.Ordinal);
 
         /// <summary>Compara com outro objeto.</summary>
         /// <param name="obj">Outro objeto.</param>
