@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="StateRegistrationInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser uma Inscrição Estadual válida para a UF {compare}.</value>
+  </data>
+  <data name="StateRegistrationOrExemptInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser uma Inscrição Estadual válida para a UF {compare} ou ISENTO.</value>
+  </data>
+  <data name="StateRegistrationIndicator" xml:space="preserve">
+    <value>O campo {field} não é compatível com a Inscrição Estadual informada ({compare}): o contribuinte (1) exige a IE e o contribuinte isento (2) não a informa.</value>
+  </data>
+  <data name="StateRegistrationNotEnabled" xml:space="preserve">
+    <value>O campo {field} deve ser uma Inscrição Estadual habilitada no cadastro de contribuintes da SEFAZ.</value>
+  </data>
+  <data name="IcmsCstInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um código de tributação do ICMS válido (Tabela B).</value>
+  </data>
+  <data name="CsosnInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um CSOSN válido.</value>
+  </data>
+  <data name="IcmsOriginInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser uma origem da mercadoria de 0 a 8.</value>
+  </data>
+  <data name="IcmsRegimeMismatch" xml:space="preserve">
+    <value>O campo {field} deve ser um CSOSN quando o CRT é 1 ou 4 e um CST do ICMS quando o CRT é 2 ou 3 (CRT {compare}).</value>
+  </data>
+  <data name="InterstateRateInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser a alíquota interestadual da operação ({compare}%).</value>
+  </data>
+  <data name="BenefitCodeInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um código de benefício fiscal (cBenef) da UF {compare}.</value>
+  </data>
+  <data name="CfopInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um CFOP válido.</value>
+  </data>
+  <data name="CfopDestination" xml:space="preserve">
+    <value>O campo {field} deve ser um CFOP compatível com o destino da operação ({compare}).</value>
+  </data>
+  <data name="CestInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um CEST válido.</value>
+  </data>
+  <data name="CestNcmMismatch" xml:space="preserve">
+    <value>O campo {field} deve ser um CEST vinculado à NCM {compare}.</value>
+  </data>
+  <data name="FciInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um número de FCI no formato XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX.</value>
+  </data>
+  <data name="FciRequired" xml:space="preserve">
+    <value>O campo {field} é obrigatório para mercadoria de origem {compare} (conteúdo de importação).</value>
+  </data>
+  <data name="AdjustmentCodeInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um código de ajuste da apuração do ICMS da UF {compare}.</value>
+  </data>
+  <data name="NcmInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser uma NCM de 8 dígitos existente na TIPI.</value>
+  </data>
+  <data name="ExTipiInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um Ex-TIPI existente para a NCM {compare}.</value>
+  </data>
+  <data name="IpiCstInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um CST do IPI válido.</value>
+  </data>
+  <data name="IpiLegalFrameworkInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um código de enquadramento legal do IPI válido.</value>
+  </data>
+  <data name="IpiFrameworkMismatch" xml:space="preserve">
+    <value>O campo {field} deve ser um enquadramento legal compatível com o CST do IPI {compare}.</value>
+  </data>
+  <data name="PisCofinsCstInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um CST do PIS/COFINS válido.</value>
+  </data>
+  <data name="NatureOfRevenueInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser uma natureza da receita das tabelas exigidas pelo CST {compare}.</value>
+  </data>
+  <data name="DarfCodeInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um código de receita do DARF válido.</value>
+  </data>
+  <data name="DarfMinimum" xml:space="preserve">
+    <value>O campo {field} é menor que o valor mínimo de um DARF (R$ {compare}); acumule-o para o próximo período.</value>
+  </data>
+  <data name="RegimeRevenue" xml:space="preserve">
+    <value>O campo {field} não admite a receita bruta anual de {compare}.</value>
+  </data>
+  <data name="SimplesLimit" xml:space="preserve">
+    <value>O campo {field} ultrapassa o limite de receita bruta do Simples Nacional ({compare}).</value>
+  </data>
+  <data name="SimplesSublimit" xml:space="preserve">
+    <value>O campo {field} ultrapassa o sublimite estadual e municipal do Simples Nacional ({compare}).</value>
+  </data>
+  <data name="MeiLimit" xml:space="preserve">
+    <value>O campo {field} ultrapassa o limite de receita bruta do MEI ({compare}).</value>
+  </data>
+  <data name="SimplesImpedingActivity" xml:space="preserve">
+    <value>O campo {field} é uma atividade impeditiva ao Simples Nacional.</value>
+  </data>
+  <data name="CsosnCredit" xml:space="preserve">
+    <value>O campo {field} só pode ter crédito de ICMS com os CSOSN 101, 201 ou 900 (CSOSN {compare}).</value>
+  </data>
+  <data name="FactorRMismatch" xml:space="preserve">
+    <value>O campo {field} não corresponde ao Fator R da empresa (anexo {compare}).</value>
+  </data>
+  <data name="PgdasDeadline" xml:space="preserve">
+    <value>O campo {field} é posterior ao prazo do PGDAS-D ({compare}).</value>
+  </data>
+  <data name="DebtInscriptionInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um número de inscrição em dívida ativa válido.</value>
+  </data>
+  <data name="CertificateInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser uma CND ou CPEN dentro da validade.</value>
+  </data>
+  <data name="TaxStatusIrregular" xml:space="preserve">
+    <value>O campo {field} deve ter certidão negativa (ou positiva com efeitos de negativa) válida na Receita Federal e na PGFN.</value>
+  </data>
+  <data name="EnrolledDebts" xml:space="preserve">
+    <value>O campo {field} tem débitos inscritos em dívida ativa da União ou protesto.</value>
+  </data>
+  <data name="IbsCbsCstInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um CST do IBS e da CBS válido.</value>
+  </data>
+  <data name="ClassTribInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um código de classificação tributária (cClassTrib) válido.</value>
+  </data>
+  <data name="ClassTribMismatch" xml:space="preserve">
+    <value>O campo {field} deve começar pelo CST {compare}.</value>
+  </data>
+  <data name="ClassTribDocument" xml:space="preserve">
+    <value>O campo {field} não é aceito no modelo de documento {compare}.</value>
+  </data>
+  <data name="LegalRate" xml:space="preserve">
+    <value>O campo {field} deve ser a alíquota fixada em lei para a data ({compare}%).</value>
+  </data>
+  <data name="ReductionMismatch" xml:space="preserve">
+    <value>O campo {field} deve ser o percentual de redução previsto para a classificação tributária ({compare}%).</value>
+  </data>
+  <data name="SelectiveTaxRequired" xml:space="preserve">
+    <value>O campo {field} é obrigatório porque a NCM {compare} está sujeita ao Imposto Seletivo.</value>
+  </data>
+  <data name="AmountMismatch" xml:space="preserve">
+    <value>O campo {field} difere do valor calculado ({compare}).</value>
+  </data>
+  <data name="GroupMismatch" xml:space="preserve">
+    <value>O campo {field} está em desacordo com o CST {compare} (grupo obrigatório ausente ou vedado informado).</value>
+  </data>
+  <data name="DocumentFormat" xml:space="preserve">
+    <value>O {0} {1} não está no formato esperado ({2}).</value>
+  </data>
+  <data name="DocumentNotFound" xml:space="preserve">
+    <value>O {0} {1} não existe na tabela oficial.</value>
+  </data>
+  <data name="AmountInvalid" xml:space="preserve">
+    <value>O valor {1} informado em {0} está fora do intervalo aceito.</value>
+  </data>
+  <data name="NotInForceCreate" xml:space="preserve">
+    <value>Não há {0} vigente em {1:dd/MM/yyyy}.</value>
+  </data>
+  <data name="StateRegistrationFormatCreate" xml:space="preserve">
+    <value>A Inscrição Estadual {0} não está no formato de {1} ({2}).</value>
+  </data>
+  <data name="StateRegistrationPrefixCreate" xml:space="preserve">
+    <value>A Inscrição Estadual {0} não começa por um prefixo aceito em {1} ({2}).</value>
+  </data>
+  <data name="StateRegistrationCheckDigitCreate" xml:space="preserve">
+    <value>Os dígitos verificadores da Inscrição Estadual {0} não conferem para {1}.</value>
+  </data>
+  <data name="StateRegistrationStateCreate" xml:space="preserve">
+    <value>A UF {0} não tem validador de Inscrição Estadual registrado.</value>
+  </data>
+  <data name="IcmsInterstateCreate" xml:space="preserve">
+    <value>A operação de {0} para {1} não tem UFs de origem e de destino válidas.</value>
+  </data>
+  <data name="IcmsInternalOperationCreate" xml:space="preserve">
+    <value>A operação dentro de {0} é interna: não há alíquota interestadual.</value>
+  </data>
+  <data name="ExTipiNotFoundCreate" xml:space="preserve">
+    <value>O Ex-TIPI {0} não existe para a NCM {1}.</value>
+  </data>
+  <data name="NatureOfRevenueNotFoundCreate" xml:space="preserve">
+    <value>A natureza da receita {0} não existe na Tabela {1} da EFD-Contribuições.</value>
+  </data>
+  <data name="InternalRateNotFoundCreate" xml:space="preserve">
+    <value>Não há alíquota interna do ICMS vigente para {0} em {1:dd/MM/yyyy}.</value>
+  </data>
+  <data name="AgreementNotFoundCreate" xml:space="preserve">
+    <value>Não há adesão de {1} ao ato {0} vigente em {2:dd/MM/yyyy}.</value>
+  </data>
+  <data name="SimplesNacionalLimitCreate" xml:space="preserve">
+    <value>A receita bruta de {0} ultrapassa a última faixa do Simples Nacional.</value>
+  </data>
+  <data name="CertificateCreate" xml:space="preserve">
+    <value>A certidão {0} emitida em {1:dd/MM/yyyy} com validade até {2:dd/MM/yyyy} não é válida (validade máxima de 180 dias).</value>
+  </data>
+  <data name="InstallmentsCountCreate" xml:space="preserve">
+    <value>O número de parcelas {0} está fora do permitido (de 1 a {1}).</value>
+  </data>
+  <data name="InstallmentsMinimumCreate" xml:space="preserve">
+    <value>A parcela de {0} é menor que o mínimo de {1}.</value>
+  </data>
+  <data name="MonthsOutOfRange" xml:space="preserve">
+    <value>O número de meses deve ficar entre 1 e 12.</value>
+  </data>
+</root>

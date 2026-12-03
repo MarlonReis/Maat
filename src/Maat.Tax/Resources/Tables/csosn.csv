@@ -1,0 +1,14 @@
+# fonte: Código de Situação da Operação no Simples Nacional, Ajuste SINIEF 07/2005, Anexo, e LC 123/2006, art. 23
+# data: 2026-12-03
+# registros: 10
+codigo;credito;descricao
+101;1;Tributada com permissão de crédito
+102;0;Tributada sem permissão de crédito
+103;0;Isento de icms para a faixa de receita bruta
+201;1;Tributada com permissão de crédito e cobrança de ICMS por ST
+202;0;Tributada sem permissão de crédito e cobrança de ICMS por ST
+203;0;Isento de ICMS para a faixa de receita bruta e cobrança de ICMS por ST
+300;0;Imune
+400;0;Não tributada pelo SIMPLES
+500;0;ICMS cobrado anteriormente por ST ou por antecipação
+900;1;Outros

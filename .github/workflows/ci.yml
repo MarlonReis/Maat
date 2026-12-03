@@ -63,7 +63,7 @@ jobs:
         if: matrix.os == 'ubuntu-latest' && !cancelled()
         uses: codecov/codecov-action@v7
         with:
-          files: TestResults/Maat.Core.cobertura.xml,TestResults/Maat.Rules.cobertura.xml,TestResults/Maat.Identity.cobertura.xml
+          files: TestResults/Maat.Core.cobertura.xml,TestResults/Maat.Rules.cobertura.xml,TestResults/Maat.Identity.cobertura.xml,TestResults/Maat.Tax.cobertura.xml
           flags: unittests
           token: ${{ secrets.CODECOV_TOKEN }}
           fail_ci_if_error: false
@@ -84,7 +84,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [ Maat.Core, Maat.Rules, Maat.Identity ]
+        module: [ Maat.Core, Maat.Rules, Maat.Identity, Maat.Tax ]
     steps:
       - uses: actions/checkout@v7
 

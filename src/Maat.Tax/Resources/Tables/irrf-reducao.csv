@@ -1,0 +1,5 @@
+# fonte: Lei 15.270/2025, que inclui o art. 3º-A na Lei 9.250/1995: redução mensal do IRRF a partir de 01/01/2026
+# data: 2026-12-03
+# observacao: até limite_total a redução é de até reducao_maxima (zera o imposto); até limite_parcial a redução é constante - coeficiente x rendimentos; acima, não há redução
+inicio;fim;limite_total;reducao_maxima;limite_parcial;constante;coeficiente
+2026-01-01;;5000.00;312.89;7350.00;978.62;0.133145

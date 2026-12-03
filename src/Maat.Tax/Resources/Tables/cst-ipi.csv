@@ -1,0 +1,18 @@
+# fonte: CST do IPI, IN RFB 1.009/2010 (Anexo II do leiaute da NF-e)
+# data: 2026-12-03
+# registros: 14
+codigo;sentido;descricao
+00;E;Entrada com recuperação de crédito
+01;E;Entrada tributada com alíquota zero
+02;E;Entrada isenta
+03;E;Entrada não-tributada
+04;E;Entrada imune
+05;E;Entrada com suspensão
+49;E;Outras entradas
+50;S;Saída tributada
+51;S;Saída tributada com alíquota zero
+52;S;Saída isenta
+53;S;Saída não-tributada
+54;S;Saída imune
+55;S;Saída com suspensão
+99;S;Outras saídas

@@ -1,0 +1,5 @@
+# fonte: LC 214/2025, arts. 343 a 346 (ano-teste de 2026 e alíquotas do IBS em 2027 e 2028); a alíquota de referência da CBS a partir de 2027 depende de resolução do Senado e deve vir do ERP
+# data: 2026-12-03
+inicio;fim;cbs;ibs_uf;ibs_mun
+2026-01-01;2026-12-31;0.9;0.1;0
+2027-01-01;2028-12-31;;0.05;0.05
