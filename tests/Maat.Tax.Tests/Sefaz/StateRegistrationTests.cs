@@ -105,6 +105,12 @@ namespace MaatLib.Tax.Tests.Sefaz
             var sp = StateRegistration.Create("123", "SP", custom).Value;
             var rj = StateRegistration.Create("123", "RJ", custom).Value;
 
+            Assert.NotNull(a);
+            Assert.NotNull(b);
+            Assert.NotNull(c);
+            Assert.NotNull(sp);
+            Assert.NotNull(rj);
+
             Assert.True(a.Equals(b));
             Assert.True(a == b);
             Assert.False(a != b);
