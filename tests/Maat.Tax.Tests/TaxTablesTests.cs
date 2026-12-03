@@ -266,7 +266,7 @@ namespace MaatLib.Tax.Tests
             Assert.Equal((DarfPeriodicity.Quarterly, "IRPJ - Lucro presumido"), (darf.Periodicity, darf.Description));
             var brackets = tables.FindIncomeTaxTable(day).Value;
             Assert.Equal((2428.80m, 0m, 0m), (brackets[0].UpperLimit!.Value, brackets[0].Rate, brackets[0].Deduction));
-            Assert.Equal(((decimal?)null, 27.5m, 908.73m), (brackets[4].UpperLimit, brackets[4].Rate, brackets[4].Deduction));
+            Assert.Equal((null, 27.5m, 908.73m), (brackets[4].UpperLimit, brackets[4].Rate, brackets[4].Deduction));
             var icmsCst = tables.FindIcmsCst("00").Value;
             Assert.Equal(("00", "Tributada integralmente"), (icmsCst.Value, icmsCst.Description));
             var csosn = tables.FindCsosn("101").Value;
