@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using MaatLib.Brazil;
 using MaatLib.Tax.SimplesNacional;
 using Xunit;
@@ -142,12 +143,9 @@ namespace MaatLib.Tax.Tests.SimplesNacional
 
         public System.Collections.Generic.IEnumerable<Holiday> GetHolidays(int year)
         {
-            foreach (var date in dates)
+            foreach (var date in dates.Where(date => date.Year == year))
             {
-                if (date.Year == year)
-                {
-                    yield return new Holiday(date, "Feriado do ERP", HolidayKind.Municipal);
-                }
+                yield return new Holiday(date, "Feriado do ERP", HolidayKind.Municipal);
             }
         }
     }
