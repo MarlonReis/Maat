@@ -40,7 +40,7 @@ namespace MaatLib.Tax.Tests.Extensions
             var builder = Maat.For(new Box<string?>("1")).Field(x => x.Value);
             Check.ThrowsNull("origin", () => builder.CompatibleWithDestination((System.Func<Box<string?>, string?>)null!, _ => "SP"));
             Check.ThrowsNull("destination", () => builder.CompatibleWithDestination(_ => "SP", (System.Func<Box<string?>, string?>)null!));
-            Check.ThrowsNull("destination", () => builder.CompatibleWithDestination(null!));
+            Check.ThrowsNull("destination", () => builder.CompatibleWithDestination((System.Func<Box<string?>, OperationScope?>)null!));
             Check.ThrowsNull("destination", () => builder.CompatibleWithDestination((System.Func<Box<string?>, OperationScope?>)null!, _ => "m"));
         }
 

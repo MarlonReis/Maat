@@ -105,11 +105,15 @@ namespace MaatLib.Tax.Internal
             return new DelegateRule<T, string?>(CfopErrorCodes.Destination, () => TaxMessages.CfopDestination, (instance, value) =>
             {
                 if (value is null)
+                {
                     return true;
+                }
 
                 var scope = destination(instance);
                 if (!scope.HasValue)
+                {
                     return true;
+                }
 
                 var scopeValue = scope.GetValueOrDefault();
                 return Confaz.Cfop.Create(value).Match(cfop => cfop.IsCompatibleWith(scopeValue), _ => true);
@@ -203,7 +207,7 @@ namespace MaatLib.Tax.Internal
         {
             Guard.NotNull(clock, nameof(clock));
             Func<decimal?> current = () => TaxTables.Embedded.FindSimplesNacionalLimits(clock.Today).Match(limits => (decimal?)limit(limits), _ => null);
-            return new DelegateRule<T, decimal>(code, message, (_, revenue) => revenue <= current(), _ => current());
+            return new DelegateRule<T, decimal>(code, message, (_, revenue) => !(current() is decimal maximum) || revenue <= maximum, _ => current());
         }
 
         internal static IFieldRule<T, string?> AllowedInSimplesNacional<T>() =>
