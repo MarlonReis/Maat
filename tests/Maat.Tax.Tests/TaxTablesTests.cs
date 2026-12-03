@@ -297,7 +297,7 @@ namespace MaatLib.Tax.Tests
             var rates = tables.FindIbsCbsRates(day).Value;
             Assert.Equal(((decimal?)0.9m, 0.1m, 0m), (rates.Cbs, rates.IbsState, rates.IbsCity));
             var later = tables.FindIbsCbsRates(new DateTime(2027, 6, 1)).Value;
-            Assert.Equal(((decimal?)null, 0.05m, 0.05m), (later.Cbs, later.IbsState, later.IbsCity));
+            Assert.Equal((null, 0.05m, 0.05m), (later.Cbs, later.IbsState, later.IbsCity));
             Assert.Equal(0.9m, tables.FindTransitionFactor(new DateTime(2029, 6, 1)).Value);
             Assert.True(tables.IsSubjectToSelectiveTax("22021000", new DateTime(2027, 1, 1)).Value);
             Assert.False(tables.IsSubjectToSelectiveTax("22021000", new DateTime(2026, 12, 31)).Value);
