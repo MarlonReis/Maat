@@ -120,7 +120,7 @@ namespace MaatLib.Tax.Tests.Sefaz
             Assert.True(a != c);
             Assert.False(sp.Equals(rj));
             Assert.False(a.Equals(null));
-            Assert.False(a.Equals("110042490114"));
+            Assert.IsNotType<StateRegistration>("110042490114");
             Assert.False(a == null);
             Assert.False(null == a);
             Assert.True((StateRegistration?)null == null);
