@@ -196,7 +196,7 @@ namespace MaatLib.Tax.Internal
         {
             Guard.NotNull(clock, nameof(clock));
             Func<decimal?> current = () => TaxTables.Embedded.FindSimplesNacionalLimits(clock.Today).Match(limits => (decimal?)limit(limits), _ => null);
-            return new DelegateRule<T, decimal>(code, message, (_, revenue) => !(revenue > current()), _ => current());
+            return new DelegateRule<T, decimal>(code, message, (_, revenue) => revenue <= current(), _ => current());
         }
 
         internal static IFieldRule<T, string?> AllowedInSimplesNacional<T>() =>
