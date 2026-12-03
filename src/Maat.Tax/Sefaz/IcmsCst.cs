@@ -21,6 +21,11 @@ namespace MaatLib.Tax.Sefaz
         /// <summary>Descrição oficial.</summary>
         public string Description { get; }
 
+        /// <summary>Compara este código com outro objeto.</summary>
+        /// <param name="obj">Objeto a comparar.</param>
+        /// <returns><see langword="true"/> quando representa o mesmo código.</returns>
+        public override bool Equals(object? obj) => obj is IcmsCst other && base.Equals(other);
+
         /// <summary>Valida o código nas tabelas embutidas.</summary>
         /// <param name="text">Código de 2 dígitos.</param>
         /// <returns>O código; ou a falha <see cref="CstErrorCodes.Icms"/>.</returns>
