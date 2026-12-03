@@ -104,8 +104,15 @@ namespace MaatLib.Tax.Internal
             Guard.NotNull(destination, nameof(destination));
             return new DelegateRule<T, string?>(CfopErrorCodes.Destination, () => TaxMessages.CfopDestination, (instance, value) =>
             {
+                if (value is null)
+                    return true;
+
                 var scope = destination(instance);
-                return value is null || scope is null || Confaz.Cfop.Create(value).Match(cfop => cfop.IsCompatibleWith(scope.Value), _ => true);
+                if (!scope.HasValue)
+                    return true;
+
+                var scopeValue = scope.GetValueOrDefault();
+                return Confaz.Cfop.Create(value).Match(cfop => cfop.IsCompatibleWith(scopeValue), _ => true);
             }, instance => ScopeName(destination(instance)));
         }
 
