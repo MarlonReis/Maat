@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>Maat.Tax</AssemblyName>
+    <RootNamespace>MaatLib.Tax</RootNamespace>
+    <PackageId>Maat.Tax</PackageId>
+    <Description>Fiscal e tributário da Maat: Inscrição Estadual das 27 UFs, CFOP, CST e CSOSN, NCM e TIPI, CEST, Simples Nacional, IRRF e retenções, ICMS (alíquotas, DIFAL e ST), PGFN e a reforma tributária (IBS, CBS e Imposto Seletivo), com API fluente Maat.For.</Description>
+    <PackageIcon>maat-icon.png</PackageIcon>
+    <!--
+      CA1845/CA1846: as sobrecargas de string.Concat e int.Parse com ReadOnlySpan não existem em netstandard2.0, um dos alvos,
+      e usá-las exigiria o pacote System.Memory (proibido: zero dependências).
+    -->
+    <NoWarn>$(NoWarn);CA1845;CA1846</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Maat.Core\Maat.Core.csproj" />
+    <ProjectReference Include="..\Maat.Rules\Maat.Rules.csproj" />
+    <ProjectReference Include="..\Maat.Identity\Maat.Identity.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Tabelas de domínio embutidas, lidas pelo EmbeddedCsvReader do Core (fonte e data no cabeçalho #). -->
+    <EmbeddedResource Include="Resources\Tables\*.csv" LogicalName="MaatLib.Tax.Tables.%(Filename).csv" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)..\..\assets\maat-icon.png" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+
+</Project>

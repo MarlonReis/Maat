@@ -1,0 +1,22 @@
+# fonte: CST do IBS e da CBS, Informe Técnico 2025.002 (v1.60) e Calculadora da RFB V0059
+# data: 2026-12-03
+# registros: 18
+codigo;inicio;fim;descricao;gIBSCBS;gRed;gDif;gTransfCred;gIBSCBSMono;gCredPresIBSZFM;gAjusteCompet;redutorBC
+000;2026-01-01;;Tributação integral;obrigatorio;vedado;vedado;vedado;vedado;vedado;vedado;vedado
+010;2026-01-01;;Tributação com alíquotas uniformes;obrigatorio;vedado;vedado;vedado;vedado;vedado;vedado;vedado
+011;2026-01-01;;Tributação com alíquotas uniformes reduzidas;obrigatorio;obrigatorio;vedado;vedado;vedado;vedado;vedado;vedado
+200;2026-01-01;;Alíquota reduzida;obrigatorio;obrigatorio;vedado;vedado;vedado;vedado;vedado;vedado
+220;2026-01-01;;Alíquota fixa;obrigatorio;vedado;vedado;vedado;vedado;vedado;vedado;vedado
+221;2026-01-01;;Alíquota fixa proporcional;obrigatorio;vedado;vedado;vedado;vedado;vedado;vedado;vedado
+222;2026-01-01;;Redução de Base de Cálculo;obrigatorio;vedado;vedado;vedado;vedado;vedado;vedado;obrigatorio
+400;2026-01-01;;Isenção;vedado;vedado;vedado;vedado;vedado;vedado;vedado;vedado
+410;2026-01-01;;Imunidade e não incidência;vedado;vedado;vedado;vedado;vedado;vedado;vedado;vedado
+510;2026-01-01;;Diferimento;obrigatorio;vedado;obrigatorio;vedado;vedado;vedado;vedado;vedado
+515;2026-01-01;;Diferimento com redução de alíquota;obrigatorio;obrigatorio;obrigatorio;vedado;vedado;vedado;vedado;vedado
+550;2026-01-01;;Suspensão;obrigatorio;vedado;vedado;vedado;vedado;vedado;vedado;vedado
+620;2026-01-01;;Tributação monofásica;vedado;vedado;vedado;vedado;obrigatorio;vedado;vedado;vedado
+800;2026-01-01;;Transferência de crédito;vedado;vedado;vedado;obrigatorio;vedado;vedado;vedado;vedado
+810;2026-01-01;;Ajustes de IBS na ZFM;vedado;vedado;vedado;vedado;vedado;obrigatorio;vedado;vedado
+811;2026-01-01;;Ajustes;vedado;vedado;vedado;vedado;vedado;vedado;obrigatorio;vedado
+820;2026-01-01;;Tributação em documento específico;vedado;vedado;vedado;vedado;vedado;vedado;vedado;vedado
+830;2026-01-01;;Exclusão de base de cálculo;obrigatorio;vedado;vedado;vedado;vedado;vedado;vedado;vedado

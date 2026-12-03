@@ -1,0 +1,5 @@
+# fonte: LC 123/2006, art. 3º, II (EPP: R$ 4.800.000,00), art. 19 e 20 (sublimite estadual: R$ 3.600.000,00) e art. 18-A, § 1º (MEI: R$ 81.000,00), na redação da LC 155/2016
+# data: 2026-12-03
+# observacao: o PLP 186/2026 (MEI de R$ 110 mil em 2027) ainda não foi sancionado; quando for, acrescente uma linha com a nova vigência
+inicio;fim;receita_bruta;sublimite;mei;fator_r
+2018-01-01;;4800000.00;3600000.00;81000.00;28

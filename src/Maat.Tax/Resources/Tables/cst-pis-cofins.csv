@@ -1,0 +1,37 @@
+# fonte: CST do PIS/Pasep e da COFINS, IN RFB 1.009/2010 (Tabela 4.3.3 da EFD-Contribuições)
+# data: 2026-12-03
+# registros: 33
+codigo;sentido;descricao
+01;S;Operação Tributável com Alíquota Básica
+02;S;Operação Tributável com Alíquota Diferenciada
+03;S;Operação Tributável com Alíquota por Unidade de Medida de Produto
+04;S;Operação Tributável Monofásica - Revenda a Alíquota Zero
+05;S;Operação Tributável por Substituição Tributária
+06;S;Operação Tributável a Alíquota Zero
+07;S;Operação Isenta da Contribuição
+08;S;Operação sem Incidência da Contribuição
+09;S;Operação com Suspensão da Contribuição
+49;S;Outras Operações de Saída
+50;E;Operação com Direito a Crédito - Vinculada Exclusivamente a Receita Tributada no Mercado Interno
+51;E;Operação com Direito a Crédito – Vinculada Exclusivamente a Receita Não Tributada no Mercado Interno
+52;E;Operação com Direito a Crédito - Vinculada Exclusivamente a Receita de Exportação
+53;E;Operação com Direito a Crédito - Vinculada a Receitas Tributadas e Não-Tributadas no Mercado Interno
+54;E;Operação com Direito a Crédito - Vinculada a Receitas Tributadas no Mercado Interno e de Exportação
+55;E;Operação com Direito a Crédito - Vinculada a Receitas Não-Tributadas no Mercado Interno e de Exportação
+56;E;Operação com Direito a Crédito - Vinculada a Receitas Tributadas e Não-Tributadas no Mercado Interno, e de Exportação
+60;E;Crédito Presumido - Operação de Aquisição Vinculada Exclusivamente a Receita Tributada no Mercado Interno
+61;E;Crédito Presumido - Operação de Aquisição Vinculada Exclusivamente a Receita Não-Tributada no Mercado Interno
+62;E;Crédito Presumido - Operação de Aquisição Vinculada Exclusivamente a Receita de Exportação
+63;E;Crédito Presumido - Operação de Aquisição Vinculada a Receitas Tributadas e Não-Tributadas no Mercado Interno
+64;E;Crédito Presumido - Operação de Aquisição Vinculada a Receitas Tributadas no Mercado Interno e de Exportação
+65;E;Crédito Presumido - Operação de Aquisição Vinculada a Receitas Não-Tributadas no Mercado Interno e de Exportação
+66;E;Crédito Presumido - Operação de Aquisição Vinculada a Receitas Tributadas e Não-Tributadas no Mercado Interno, e de Exportação
+67;E;Crédito Presumido - Outras Operações
+70;E;Operação de Aquisição sem Direito a Crédito
+71;E;Operação de Aquisição com Isenção
+72;E;Operação de Aquisição com Suspensão
+73;E;Operação de Aquisição a Alíquota Zero
+74;E;Operação de Aquisição sem Incidência da Contribuição
+75;E;Operação de Aquisição por Substituição Tributária
+98;E;Outras Operações de Entrada
+99;S;Outras Operações

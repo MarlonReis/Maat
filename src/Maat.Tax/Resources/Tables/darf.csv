@@ -1,0 +1,19 @@
+# fonte: Tabela de códigos de receita do DARF (Sicalc e Manual do DARF da RFB, IN RFB 1.932/2020 e ADE Codac)
+# data: 2026-12-03
+# observacao: códigos de uso mais comum no ERP; amplie com ITableProvider para a tabela completa do Sicalc
+codigo;periodicidade;descricao
+0190;Monthly;IRPF - Carnê-Leão
+0561;Monthly;IRRF - Rendimentos do trabalho assalariado
+0588;Monthly;IRRF - Rendimentos do trabalho sem vínculo empregatício
+1708;Monthly;IRRF - Remuneração de serviços profissionais prestados por pessoa jurídica
+2089;Quarterly;IRPJ - Lucro presumido
+2372;Quarterly;CSLL - Lucro presumido ou arbitrado
+2362;Monthly;IRPJ - Estimativa mensal, pessoa jurídica obrigada ao lucro real
+2484;Monthly;CSLL - Estimativa mensal, demais pessoas jurídicas
+3208;Monthly;IRRF - Aluguéis e royalties pagos a pessoa física
+4600;Monthly;IRPF - Ganhos de capital na alienação de bens e direitos
+5952;Monthly;Retenção de CSLL, COFINS e PIS/Pasep sobre pagamentos a pessoa jurídica (CSRF)
+8109;Monthly;PIS/Pasep - Faturamento, regime cumulativo
+2172;Monthly;COFINS - Faturamento, regime cumulativo
+6912;Monthly;PIS/Pasep - Regime não cumulativo
+5856;Monthly;COFINS - Regime não cumulativo
