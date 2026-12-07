@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>Maat.Finance.Tests</AssemblyName>
+    <RootNamespace>MaatLib.Finance.Tests</RootNamespace>
+    <!-- A cobertura mede só este módulo: Maat.Core, Maat.Rules e Maat.Identity têm as próprias suítes e os próprios limites de 100%. -->
+    <Include>[Maat.Finance]*</Include>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Maat.Finance\Maat.Finance.csproj" />
+  </ItemGroup>
+
+</Project>

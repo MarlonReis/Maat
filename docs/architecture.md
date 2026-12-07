@@ -11,6 +11,7 @@ Este documento descreve o Núcleo (`Maat.Core`) e as convenções que os módulo
 | `Maat.Identity` | 2 | `MaatLib.Identity` e `MaatLib.Brazil` | Core, Rules | [src/Maat.Identity/README.md](../src/Maat.Identity/README.md) |
 | `Maat.Tax` | 3 | `MaatLib.Tax` | Core, Rules, Identity | [src/Maat.Tax/README.md](../src/Maat.Tax/README.md) |
 | `Maat.Labor` | 4 | `MaatLib.Labor` | Core, Rules, Identity | [src/Maat.Labor/README.md](../src/Maat.Labor/README.md) |
+| `Maat.Finance` | 5 | `MaatLib.Finance` | Core, Rules, Identity | [src/Maat.Finance/README.md](../src/Maat.Finance/README.md) |
 
 ```mermaid
 flowchart LR
@@ -24,12 +25,16 @@ flowchart LR
     Labor["Maat.Labor"] --> Identity
     Labor --> Rules
     Labor --> Core
-    Next["Prompts 5 a 14"] -.-> Labor
+    Finance["Maat.Finance"] --> Identity
+    Finance --> Rules
+    Finance --> Core
+    Next["Prompts 6 a 14"] -.-> Finance
+    Next -.-> Labor
     Next -.-> Tax
     Next -.-> Identity
 ```
 
-Um módulo só referencia os que estão à sua esquerda no diagrama, nunca um módulo irmão: `Maat.Tax` e `Maat.Labor` não se conhecem. O que dois módulos de domínio precisarem em comum sobe para o `Maat.Identity` (objetos de valor e base comum do Brasil) ou para o Núcleo.
+Um módulo só referencia os que estão à sua esquerda no diagrama, nunca um módulo irmão: `Maat.Tax`, `Maat.Labor` e `Maat.Finance` não se conhecem. O que dois módulos de domínio precisarem em comum sobe para o `Maat.Identity` (objetos de valor e base comum do Brasil) ou para o Núcleo.
 
 ## 1. Princípios
 
@@ -94,6 +99,8 @@ Os cadastros e identificação ficam no módulo `Maat.Identity` (Prompt 2), que 
 O fiscal e tributário fica no módulo `Maat.Tax` (Prompt 3), que referencia `Maat.Core`, `Maat.Rules` e `Maat.Identity`. Há um namespace por órgão (`MaatLib.Tax.Sefaz`, `.Confaz`, `.ReceitaFederal`, `.SimplesNacional`, `.Pgfn`, `.TaxReform`); as extensões fluentes ficam em `MaatLib` (`SefazRules`, `ConfazRules`, `ReceitaFederalTaxRules`, `SimplesNacionalRules`, `PgfnRules`, `TaxReformRules`) e os códigos em `MaatLib.Tax.<Area>ErrorCodes`. A Inscrição Estadual é o exemplo de estratégia por UF: cada UF é uma classe derivada de `StateRegistrationValidator`, registrada em `StateRegistrationValidators`, e o ERP troca uma UF com `With(...)`. As tabelas oficiais (NCM, CEST, CFOP, CST, alíquotas, Simples Nacional, IBS e CBS) são CSV embutidos lidos por `TaxTables`, com vigência quando o valor muda no tempo; as consultas externas são as portas `ITaxpayerRegistryQuery`, `ITaxClearanceQuery` e `IEnrolledDebtQuery`. O catálogo está em [src/Maat.Tax/README.md](../src/Maat.Tax/README.md).
 
 O trabalhista e previdenciário fica no módulo `Maat.Labor` (Prompt 4), que também referencia `Maat.Core`, `Maat.Rules` e `Maat.Identity`. Os namespaces são por área (`MaatLib.Labor.ESocial`, `.ESocial.Rules`, `.Inss`, `.Fgts`, `.Mte`); as extensões ficam em `MaatLib` (`ESocialRules`, `InssRules`, `FgtsRules`, `MteRules`) e os códigos em `MaatLib.Labor.<Area>ErrorCodes`. O eSocial mostra como tratar um leiaute com XSD: os 52 esquemas do S-1.3 ficam embutidos e `ESocialSchemaValidator` reaproveita o `IXmlSchemaValidator` do Núcleo, a assinatura é conferida pela porta `IXmlSignatureVerifier`, e cada regra oficial de ordem entre eventos (`REGRA_*`) é uma classe derivada de `OfficialESocialRule`, aplicada em lote por `ESocialEventSequence`, que aceita regras próprias por `IESocialEventRule`. As tabelas (CBO, categorias, motivos, INSS, salário mínimo, pisos) são lidas por `LaborTables`, e a qualificação cadastral é a porta `IQualificationQuery`. O catálogo está em [src/Maat.Labor/README.md](../src/Maat.Labor/README.md).
+
+O financeiro e de pagamentos fica no módulo `Maat.Finance` (Prompt 5), que também referencia `Maat.Core`, `Maat.Rules` e `Maat.Identity`. Os namespaces são por área (`MaatLib.Finance.Bacen`, `.Cmn`, `.Pix`, `.OpenFinance`, `.Febraban`); as extensões ficam em `MaatLib` (`BacenRules`, `CmnRules`, `PixRules`, `OpenFinanceRules`, `FebrabanRules`) e os códigos em `MaatLib.Finance.<Area>ErrorCodes`, nas áreas `BANK`, `PIX`, `OPENFINANCE`, `BOLETO` e `CNAB`. O DV de agência e conta é o exemplo de estratégia por banco: cada banco é uma `IAccountCheckDigitCalculator`, registrada pelo código COMPE em `AccountCheckDigits`, e o ERP acrescenta um banco com `With(...)`. Os leiautes CNAB são dados (`CnabLayout`, `CnabRecordLayout`, `CnabField`), lidos em streaming por `CnabReader`, e o BR Code do Pix reaproveita o `Crc16Ccitt` do Núcleo. As tabelas (instituições, finalidades de câmbio, ocorrências CNAB) são lidas por `FinanceTables`, e as consultas ao diretório de participantes e ao JSON Schema do Open Finance são as portas `IParticipantDirectory` e `IJsonSchemaValidator`. O catálogo está em [src/Maat.Finance/README.md](../src/Maat.Finance/README.md).
 
 Recursos da API fluente usados pelos módulos:
 
@@ -168,8 +175,10 @@ As portas de consulta já definidas pelos módulos seguem esse formato:
 | `Maat.Tax` | `ITaxClearanceQuery`, `IEnrolledDebtQuery` | Certidão RFB/PGFN e dívida ativa |
 | `Maat.Labor` | `IQualificationQuery` | Qualificação cadastral do trabalhador |
 | `Maat.Labor` | `IXmlSignatureVerifier` (do Núcleo) | Assinatura XMLDSig dos eventos do eSocial |
+| `Maat.Finance` | `IParticipantDirectory` | Diretório de participantes do Open Finance |
+| `Maat.Finance` | `IJsonSchemaValidator` | JSON Schema das especificações do Open Finance |
 
-No `Maat.Tax` e no `Maat.Labor`, uma falha da porta (`Result.Failure`) nas regras que confirmam situação (IE habilitada, qualificação cadastral) é tratada como recusa: a regra prefere recusar a aceitar sem confirmação.
+No `Maat.Tax`, no `Maat.Labor` e no `Maat.Finance`, uma falha da porta (`Result.Failure`) nas regras que confirmam situação (IE habilitada, qualificação cadastral, participante ativo) é tratada como recusa: a regra prefere recusar a aceitar sem confirmação.
 
 ## 7. Blocos reutilizáveis
 

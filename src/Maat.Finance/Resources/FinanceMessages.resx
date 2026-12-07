@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="DocumentFormat" xml:space="preserve">
+    <value>O {0} {1} não está no formato esperado ({2}).</value>
+  </data>
+  <data name="DocumentCheckDigit" xml:space="preserve">
+    <value>O dígito verificador do {0} {1} não confere.</value>
+  </data>
+  <data name="DocumentNotFound" xml:space="preserve">
+    <value>O {0} {1} não existe na tabela oficial.</value>
+  </data>
+  <data name="AmountInvalid" xml:space="preserve">
+    <value>O valor {1} de {0} não é aceito.</value>
+  </data>
+  <data name="CetMissingCreate" xml:space="preserve">
+    <value>O CET {0} deve ser informado com valor positivo.</value>
+  </data>
+  <data name="CetFlowsCreate" xml:space="preserve">
+    <value>O valor liberado deve ser positivo e as parcelas precisam ter valor positivo e data depois da liberação.</value>
+  </data>
+  <data name="CetMismatchCreate" xml:space="preserve">
+    <value>O CET {0}% a.a. não corresponde ao valor liberado e às parcelas.</value>
+  </data>
+  <data name="PixKeyTypeCreate" xml:space="preserve">
+    <value>O texto {0} não tem o formato de nenhum tipo de chave Pix.</value>
+  </data>
+  <data name="PixKeyInvalidCreate" xml:space="preserve">
+    <value>A chave Pix {0} não é válida para o tipo {1}.</value>
+  </data>
+  <data name="BrCodeCrcCreate" xml:space="preserve">
+    <value>O BR Code não termina com o campo 63 ou o CRC16 não confere.</value>
+  </data>
+  <data name="BrCodeFormatCreate" xml:space="preserve">
+    <value>O BR Code tem campos TLV malformados ou não começa com 000201.</value>
+  </data>
+  <data name="BrCodeGuiCreate" xml:space="preserve">
+    <value>O BR Code não tem conta com o identificador br.gov.bcb.pix.</value>
+  </data>
+  <data name="BrCodeKeyCreate" xml:space="preserve">
+    <value>O BR Code não tem chave Pix válida nem URL de cobrança.</value>
+  </data>
+  <data name="BrCodeFieldCreate" xml:space="preserve">
+    <value>O campo {0} do BR Code está ausente ou inválido.</value>
+  </data>
+  <data name="DueChargeAmountCreate" xml:space="preserve">
+    <value>O valor original da cobrança com vencimento deve ser positivo.</value>
+  </data>
+  <data name="DueChargeValidityCreate" xml:space="preserve">
+    <value>Os dias de validade após o vencimento não podem ser negativos.</value>
+  </data>
+  <data name="DueChargePenaltyCreate" xml:space="preserve">
+    <value>A multa deve ter modalidade 1 (valor menor que o original) ou 2 (percentual até 100%).</value>
+  </data>
+  <data name="DueChargeInterestCreate" xml:space="preserve">
+    <value>Os juros devem ter modalidade de 1 a 8 e valor positivo.</value>
+  </data>
+  <data name="DueChargeAbatementCreate" xml:space="preserve">
+    <value>O abatimento deve ter modalidade 1 (valor menor que o original) ou 2 (percentual abaixo de 100%).</value>
+  </data>
+  <data name="DueChargeDiscountCreate" xml:space="preserve">
+    <value>O desconto deve ter modalidade 1 ou 2 com 1 a 3 datas distintas até o vencimento, ou modalidade de 3 a 6 com valor positivo e sem datas.</value>
+  </data>
+  <data name="ConsentPermissionsCreate" xml:space="preserve">
+    <value>As permissões do consentimento devem ser conhecidas, sem repetição e incluir RESOURCES_READ.</value>
+  </data>
+  <data name="PaymentInstrumentCreate" xml:space="preserve">
+    <value>A forma de iniciação do pagamento não existe.</value>
+  </data>
+  <data name="PaymentProxyCreate" xml:space="preserve">
+    <value>A chave Pix do recebedor deve ser válida, e não pode ser informada na iniciação manual (MANU).</value>
+  </data>
+  <data name="PaymentQrCodeCreate" xml:space="preserve">
+    <value>O QR Code deve ser informado e válido em QRES e QRDN, do mesmo tipo e com a mesma chave, e não pode ser informado nas demais formas.</value>
+  </data>
+  <data name="PaymentEnrollmentCreate" xml:space="preserve">
+    <value>A jornada sem redirecionamento exige o vínculo de dispositivo (enrollmentId).</value>
+  </data>
+  <data name="PaymentRecurringCreate" xml:space="preserve">
+    <value>O Pix Automático exige o consentimento recorrente (recurringConsentId).</value>
+  </data>
+  <data name="DueDateFactorCreate" xml:space="preserve">
+    <value>O fator de vencimento {0} está fora do intervalo de 1000 a 9999.</value>
+  </data>
+  <data name="CnabLengthCreate" xml:space="preserve">
+    <value>A linha {0} do arquivo CNAB tem {1} posições, mas o leiaute exige {2}.</value>
+  </data>
+  <data name="CnabRecordCreate" xml:space="preserve">
+    <value>A linha {0} do arquivo CNAB não corresponde a nenhum registro do leiaute.</value>
+  </data>
+  <data name="CnabNumericCreate" xml:space="preserve">
+    <value>A linha {0} do arquivo CNAB tem caracteres não numéricos no campo {1}.</value>
+  </data>
+  <data name="CnabOrderCreate" xml:space="preserve">
+    <value>A linha {0} do arquivo CNAB está fora da ordem esperada (header, lotes e trailer).</value>
+  </data>
+  <data name="CnabSequenceCreate" xml:space="preserve">
+    <value>A linha {0} do arquivo CNAB deveria ter {2} no campo {1}.</value>
+  </data>
+  <data name="CnabCountCreate" xml:space="preserve">
+    <value>A linha {0} do arquivo CNAB deveria ter {2} no campo {1}.</value>
+  </data>
+  <data name="CnabEmptyCreate" xml:space="preserve">
+    <value>O arquivo CNAB não tem registros.</value>
+  </data>
+  <data name="CompeInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um código COMPE de instituição existente.</value>
+  </data>
+  <data name="IspbInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um ISPB com 8 dígitos.</value>
+  </data>
+  <data name="AccountInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser agência e conta válidas para o banco {compare}.</value>
+  </data>
+  <data name="AccountTypeInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um tipo de conta: CACC, SVGS, TRAN ou SLRY.</value>
+  </data>
+  <data name="ReferenceIndexInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um indicador de referência: SELIC, CDI, TR, IPCA ou PTAX.</value>
+  </data>
+  <data name="FxPurposeInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um código de finalidade de câmbio existente.</value>
+  </data>
+  <data name="InformalExchange" xml:space="preserve">
+    <value>O campo {field} deve ser positivo e de até US$ 500 na troca de moeda entre pessoas físicas.</value>
+  </data>
+  <data name="CashDeclaration" xml:space="preserve">
+    <value>O campo {field} passa de US$ 10.000 e exige a declaração de porte de valores.</value>
+  </data>
+  <data name="CetInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser o CET anual coerente com o valor liberado e as parcelas.</value>
+  </data>
+  <data name="OverdraftRate" xml:space="preserve">
+    <value>O campo {field} deve ficar entre 0% e 8% ao mês nos juros do cheque especial.</value>
+  </data>
+  <data name="RevolvingCharges" xml:space="preserve">
+    <value>O campo {field} não pode passar de 100% do valor original da dívida ({compare}).</value>
+  </data>
+  <data name="CreditStage" xml:space="preserve">
+    <value>O campo {field} deve ser no mínimo o estágio {compare} pelo atraso.</value>
+  </data>
+  <data name="ExpectedLoss" xml:space="preserve">
+    <value>O campo {field} deve ficar entre zero e a exposição ({compare}).</value>
+  </data>
+  <data name="ConsignedMargin" xml:space="preserve">
+    <value>O campo {field} não pode passar da margem consignável ({compare}).</value>
+  </data>
+  <data name="CorrespondentFee" xml:space="preserve">
+    <value>O campo {field} deve ser zero: o correspondente não pode cobrar tarifa por conta própria.</value>
+  </data>
+  <data name="PixKeyInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser uma chave Pix válida (CPF, CNPJ, e-mail, celular ou aleatória).</value>
+  </data>
+  <data name="PixKeyOfType" xml:space="preserve">
+    <value>O campo {field} deve ser uma chave Pix do tipo {compare}.</value>
+  </data>
+  <data name="BrCodeInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um BR Code do Pix válido.</value>
+  </data>
+  <data name="EndToEndIdInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um EndToEndId de 32 caracteres.</value>
+  </data>
+  <data name="StaticTxId" xml:space="preserve">
+    <value>O campo {field} deve ser um txid de 1 a 25 letras ou dígitos.</value>
+  </data>
+  <data name="DynamicTxId" xml:space="preserve">
+    <value>O campo {field} deve ser um txid de 26 a 35 letras ou dígitos.</value>
+  </data>
+  <data name="NightLimit" xml:space="preserve">
+    <value>O campo {field} passa do limite noturno do Pix ({compare}).</value>
+  </data>
+  <data name="MedDeadline" xml:space="preserve">
+    <value>O campo {field} deve ser até {compare}, o prazo para pedir a devolução pelo MED.</value>
+  </data>
+  <data name="MedContestation" xml:space="preserve">
+    <value>O campo {field} deve ser até {compare}, o prazo para contestar a devolução do MED.</value>
+  </data>
+  <data name="AutomaticWindow" xml:space="preserve">
+    <value>O campo {field} deve ficar entre 10 e 2 dias antes do pagamento do Pix Automático.</value>
+  </data>
+  <data name="Schedule" xml:space="preserve">
+    <value>O campo {field} deve ser uma data futura para o Pix Agendado.</value>
+  </data>
+  <data name="RecurrenceInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser SEMANAL, MENSAL, TRIMESTRAL, SEMESTRAL ou ANUAL.</value>
+  </data>
+  <data name="DueChargeInvalid" xml:space="preserve">
+    <value>O campo {field} tem condições de cobrança com vencimento inválidas.</value>
+  </data>
+  <data name="ConsentExpiration" xml:space="preserve">
+    <value>O campo {field} deve ser depois da criação do consentimento e em até 12 meses.</value>
+  </data>
+  <data name="ConsentStatusInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser AWAITING_AUTHORISATION, AUTHORISED, REJECTED ou CONSUMED.</value>
+  </data>
+  <data name="ConsentTransition" xml:space="preserve">
+    <value>O campo {field} não é uma transição permitida a partir de {compare}.</value>
+  </data>
+  <data name="ConsentPermissionsInvalid" xml:space="preserve">
+    <value>O campo {field} deve ter permissões conhecidas, sem repetição e com RESOURCES_READ.</value>
+  </data>
+  <data name="SigningAlgorithm" xml:space="preserve">
+    <value>O campo {field} deve ser PS256.</value>
+  </data>
+  <data name="TlsVersion" xml:space="preserve">
+    <value>O campo {field} deve ser TLS 1.2 ou 1.3.</value>
+  </data>
+  <data name="CertificateBinding" xml:space="preserve">
+    <value>O campo {field} deve ser a impressão digital do certificado do cliente.</value>
+  </data>
+  <data name="PaymentInvalid" xml:space="preserve">
+    <value>O campo {field} tem uma iniciação de pagamento inválida.</value>
+  </data>
+  <data name="Participant" xml:space="preserve">
+    <value>O campo {field} deve ser uma organização ativa no diretório do Open Finance.</value>
+  </data>
+  <data name="Schema" xml:space="preserve">
+    <value>O campo {field} deve seguir o esquema da especificação do Open Finance.</value>
+  </data>
+  <data name="BoletoBarcode" xml:space="preserve">
+    <value>O campo {field} deve ser um código de barras de boleto válido.</value>
+  </data>
+  <data name="BoletoLine" xml:space="preserve">
+    <value>O campo {field} deve ser uma linha digitável de boleto válida.</value>
+  </data>
+  <data name="CollectionCode" xml:space="preserve">
+    <value>O campo {field} deve ser um código de arrecadação válido.</value>
+  </data>
+  <data name="CnabOccurrence" xml:space="preserve">
+    <value>O campo {field} deve ser um código de ocorrência CNAB do banco {compare}.</value>
+  </data>
+</root>

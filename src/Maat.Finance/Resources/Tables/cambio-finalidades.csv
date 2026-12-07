@@ -1,0 +1,24 @@
+# fonte: Resolução BCB 277/2022, Anexos III e IV (códigos de finalidade das operações de câmbio), com as notas auxiliares do BCB
+# data: 2026-12-07
+# observacao: subconjunto dos códigos mais usados por um ERP; os demais códigos dos Anexos III a V vêm do ERP por ITableProvider
+codigo;descricao
+12005;Exportação de mercadorias
+12012;Importação de mercadorias
+12029;Operação back to back
+12036;Encomenda internacional
+12186;Negociação de ativo virtual
+12995;Compra ou venda de mercadorias e ativos virtuais
+22002;Frete aéreo sobre exportação
+27007;Prêmio de seguro sobre transporte de mercadoria exportada
+32999;Viagem internacional
+37028;Pagamento de impostos sem contraprestação de serviço
+37994;Doação ou transferência sem contrapartida
+46002;Serviços de computação e de informação
+46978;Serviços de negócio, como consultoria, jurídico e engenharia
+46992;Outros serviços
+47702;Serviços de educação em viagem
+52302;Juros de empréstimo direto
+67500;Disponibilidades no exterior de mesma titularidade
+67995;Transferência entre contas de mesma titularidade
+72100;Títulos no País de investidor não residente
+91992;Transferência não classificável nos demais códigos

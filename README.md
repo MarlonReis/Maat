@@ -12,7 +12,7 @@
 [![Codecov](https://codecov.io/gh/MarlonReis/Maat/branch/main/graph/badge.svg)](https://codecov.io/gh/MarlonReis/Maat)
 [![Mutation score](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2FMarlonReis%2FMaat%2Fmain)](https://dashboard.stryker-mutator.io/reports/github.com/MarlonReis/Maat/main)
 [![NuGet](https://img.shields.io/nuget/v/Maat.Core.svg?logo=nuget)](https://www.nuget.org/packages/Maat.Core)
-![Testes](https://img.shields.io/badge/testes-3891%20passando-brightgreen?logo=xunit)
+![Testes](https://img.shields.io/badge/testes-4427%20passando-brightgreen?logo=xunit)
 ![Cobertura](https://img.shields.io/badge/cobertura-100%25%20linha%20%7C%20branch%20%7C%20m%C3%A9todo-brightgreen)
 ![Mutação](https://img.shields.io/badge/muta%C3%A7%C3%A3o-100%25%20mortos-brightgreen?logo=stryker)
 ![Stryker](https://img.shields.io/badge/Stryker.NET-n%C3%ADvel%20Complete-e74c3c)
@@ -41,6 +41,7 @@ Este repositório traz, por enquanto, cinco módulos. Cada um é um pacote NuGet
 | `Maat.Identity` | Cadastros e identificação | CPF, CNPJ (inclusive o alfanumérico), CAEPF, CNO, CIB, CNAE, título de eleitor, CEP, município do IBGE, país, CNS e GTIN, e a base comum do Brasil (UFs, feriados e dias úteis, telefone, reais e fusos) | Core, Rules | 685 | [src/Maat.Identity/README.md](src/Maat.Identity/README.md) |
 | `Maat.Tax` | Fiscal e tributário | Inscrição Estadual das 27 UFs, CFOP, CST e CSOSN, NCM e TIPI, CEST, enquadramento do IPI, natureza da receita, DIFAL, FCP, ICMS-ST, IRRF e retenções, Simples Nacional (faixas, Fator R e prazos), PGFN e a reforma tributária (CST e `cClassTrib` do IBS e da CBS, alíquotas da transição e Imposto Seletivo) | Core, Rules, Identity | 1.206 | [src/Maat.Tax/README.md](src/Maat.Tax/README.md) |
 | `Maat.Labor` | Trabalhista e previdenciário | eSocial S-1.3 (XSD dos 50 eventos, assinatura XMLDSig por porta, Id do evento, prazos e as regras oficiais `REGRA_*` de ordem entre eventos), tabelas 01, 03, 18, 19 e 24, qualificação cadastral, MTE (CBO, jornada e hora noturna, AFD e AEJ, NR-1 e NR-7, cotas, salário mínimo, pisos, férias e 13º), INSS (NIS, tabela progressiva, patronal com RAT × FAP e terceiros) e FGTS Digital | Core, Rules, Identity | 658 | [src/Maat.Labor/README.md](src/Maat.Labor/README.md) |
+| `Maat.Finance` | Financeiro e pagamentos | BACEN (COMPE, ISPB, agência e conta com o DV de cada banco, tipos de conta, indicadores e câmbio), CMN (CET, tetos do cheque especial e do rotativo, estágios da Resolução 4.966, consignado e correspondentes), Pix (chaves, BR Code, EndToEndId, txid, limite noturno, MED, Pix Automático, Agendado e cobrança com vencimento), Open Finance (consentimento, FAPI e iniciação de pagamento) e FEBRABAN (boleto com o novo fator de vencimento, arrecadação, CNAB 240 e 400) | Core, Rules, Identity | 536 | [src/Maat.Finance/README.md](src/Maat.Finance/README.md) |
 
 Este README documenta o Núcleo, que é a base de todos os módulos: comece por aqui para entender `Maat.For`, `Result<T>` e os códigos de erro, e depois siga para o README do módulo que você vai usar. As convenções que todos os módulos seguem estão em [docs/architecture.md](docs/architecture.md).
 
@@ -94,6 +95,10 @@ dotnet add package Maat.Tax
 
 ```bash
 dotnet add package Maat.Labor
+```
+
+```bash
+dotnet add package Maat.Finance
 ```
 
 Enquanto o pacote não estiver publicado (ou para testar uma versão local), há duas outras formas de usar.
@@ -713,7 +718,11 @@ flowchart LR
     Labor["Maat.Labor<br/>Trabalhista e previdenciário"] --> Id
     Labor --> Gen
     Labor --> Core
-    Dom["Prompts 5 a 14<br/>BACEN, saúde..."] --> Labor
+    Fin["Maat.Finance<br/>Financeiro e pagamentos"] --> Id
+    Fin --> Gen
+    Fin --> Core
+    Dom["Prompts 6 a 14<br/>saúde, logística..."] --> Fin
+    Dom --> Labor
     Dom --> Tax
     Dom --> Id
     Dom --> Gen
@@ -781,7 +790,7 @@ dotnet build Maat.sln -c Release
 dotnet test tests/Maat.Core.Tests -p:CollectCoverage=true -p:Threshold=100 -p:ThresholdType=line%2cbranch%2cmethod
 ```
 
-Cada módulo tem o próprio projeto de teste, que mede só a cobertura do módulo. Para os outros módulos, troque o caminho por `tests/Maat.Rules.Tests`, `tests/Maat.Identity.Tests`, `tests/Maat.Tax.Tests` ou `tests/Maat.Labor.Tests`.
+Cada módulo tem o próprio projeto de teste, que mede só a cobertura do módulo. Para os outros módulos, troque o caminho por `tests/Maat.Rules.Tests`, `tests/Maat.Identity.Tests`, `tests/Maat.Tax.Tests`, `tests/Maat.Labor.Tests` ou `tests/Maat.Finance.Tests`.
 
 > Use `%2c` no lugar das vírgulas. No zsh (terminal padrão do Mac), a vírgula literal quebra o parâmetro.
 
@@ -791,7 +800,7 @@ Cada módulo tem o próprio projeto de teste, que mede só a cobertura do módul
 cd tests/Maat.Core.Tests && dotnet tool restore && dotnet stryker
 ```
 
-O mesmo comando vale em `tests/Maat.Rules.Tests`, `tests/Maat.Identity.Tests`, `tests/Maat.Tax.Tests` e `tests/Maat.Labor.Tests`.
+O mesmo comando vale em `tests/Maat.Rules.Tests`, `tests/Maat.Identity.Tests`, `tests/Maat.Tax.Tests`, `tests/Maat.Labor.Tests` e `tests/Maat.Finance.Tests`.
 
 O teste de mutação altera o código de propósito (troca `>` por `>=`, apaga uma linha, inverte uma condição) e confere se algum teste falha. Cada alteração é um "mutante", e um mutante "morto" é aquele que os testes detectaram. Com 100% de mutantes mortos, nenhuma alteração passa despercebida pelos testes. O relatório fica em `tests/Maat.Core.Tests/StrykerOutput/<data>/reports/mutation-report.html`.
 
@@ -806,7 +815,7 @@ O teste de mutação altera o código de propósito (troca `>` por `>=`, apaga u
 
 Os workflows têm permissões mínimas (só leitura, exceto onde é preciso escrever), tempo limite por job e cancelamento de execuções antigas no mesmo pull request.
 
-Os exemplos deste README são testados em `tests/Maat.Core.Tests/Documentation/`, os do README do `Maat.Rules` em `tests/Maat.Rules.Tests/Documentation/`, os do `Maat.Identity` em `tests/Maat.Identity.Tests/Documentation/`, os do `Maat.Tax` em `tests/Maat.Tax.Tests/Documentation/` e os do `Maat.Labor` em `tests/Maat.Labor.Tests/Documentation/`. Se um exemplo deixar de funcionar, o build acusa.
+Os exemplos deste README são testados em `tests/Maat.Core.Tests/Documentation/`, os do README do `Maat.Rules` em `tests/Maat.Rules.Tests/Documentation/`, os do `Maat.Identity` em `tests/Maat.Identity.Tests/Documentation/`, os do `Maat.Tax` em `tests/Maat.Tax.Tests/Documentation/`, os do `Maat.Labor` em `tests/Maat.Labor.Tests/Documentation/` e os do `Maat.Finance` em `tests/Maat.Finance.Tests/Documentation/`. Se um exemplo deixar de funcionar, o build acusa.
 
 ### Como publicar uma release
 
@@ -879,7 +888,7 @@ Os badges apontam para o repositório `MarlonReis/Maat`. Em um fork, troque esse
 | BR Code Pix | Manual de Padrões para Iniciação do Pix (BACEN) e EMV QRCPS (CRC-16/CCITT-FALSE) |
 | Ocultação de dados | LGPD, Lei 13.709/2018, art. 6º, III |
 
-As normas, leiautes e tabelas de cada módulo, com a versão e a data de referência dos dados, estão no README do módulo: [Maat.Rules](src/Maat.Rules/README.md#10-normas-e-referências), [Maat.Identity](src/Maat.Identity/README.md#10-normas-e-referências), [Maat.Tax](src/Maat.Tax/README.md#10-normas-e-fontes) e [Maat.Labor](src/Maat.Labor/README.md#11-normas-e-fontes).
+As normas, leiautes e tabelas de cada módulo, com a versão e a data de referência dos dados, estão no README do módulo: [Maat.Rules](src/Maat.Rules/README.md#10-normas-e-referências), [Maat.Identity](src/Maat.Identity/README.md#10-normas-e-referências), [Maat.Tax](src/Maat.Tax/README.md#10-normas-e-fontes), [Maat.Labor](src/Maat.Labor/README.md#11-normas-e-fontes) e [Maat.Finance](src/Maat.Finance/README.md#12-normas-e-versões).
 
 ---
 
