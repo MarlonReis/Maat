@@ -109,7 +109,7 @@ namespace MaatLib.Labor.ESocial
             var text = string.Concat(codeOrLayout, null).Trim();
             var code = text.StartsWith("S-", StringComparison.OrdinalIgnoreCase) ? text : "S-" + text;
             var found = Catalog.FirstOrDefault(type => string.Equals(type.Code, code, StringComparison.OrdinalIgnoreCase) || type.Layout == text);
-            return found is object ? Result.Success(found) : Fail.NotFound<ESocialEventType>(ESocialErrorCodes.EventType, "evento do eSocial", text);
+            return found != null ? Result.Success(found) : Fail.NotFound<ESocialEventType>(ESocialErrorCodes.EventType, "evento do eSocial", text);
         }
 
         /// <summary>Devolve o código e a descrição.</summary>
