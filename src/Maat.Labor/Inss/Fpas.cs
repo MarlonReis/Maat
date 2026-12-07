@@ -13,7 +13,7 @@ namespace MaatLib.Labor.Inss
     /// Result&lt;Fpas&gt; fpas = Fpas.Create("515");
     /// </code>
     /// </example>
-    public sealed class Fpas : LaborCode<Fpas>
+    public sealed class Fpas : LaborCode<Fpas>, System.IEquatable<Fpas>
     {
         private static readonly WeightSequence Weights = WeightSequence.Explicit(3, 2);
         private static readonly Modulo11Policy Policy = Modulo11Policy.Complement();
@@ -22,6 +22,17 @@ namespace MaatLib.Labor.Inss
             : base(value)
         {
         }
+
+        public bool Equals(Fpas? other)
+        {
+            if (ReferenceEquals(null, other)) return false;
+            if (ReferenceEquals(this, other)) return true;
+            return string.Equals(ToString(), other.ToString(), System.StringComparison.Ordinal);
+        }
+
+        public override bool Equals(object? obj) => obj is Fpas other && Equals(other);
+
+        public override int GetHashCode() => ToString().GetHashCode();
 
         /// <summary>Cria o FPAS a partir do código, conferindo o DV e a tabela embutida.</summary>
         /// <param name="text">Código de 3 dígitos (ex.: <c>515</c> ou <c>51-5</c>).</param>
