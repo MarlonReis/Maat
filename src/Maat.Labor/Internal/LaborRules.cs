@@ -240,7 +240,7 @@ namespace MaatLib.Labor.Internal
             new DelegateRule<T, decimal>(code, message, (instance, value) => !(expected(instance) is decimal found) || found == value, instance => expected(instance));
 
         private static DelegateRule<T, decimal> AtLeast<T>(string code, Func<string> message, Func<T, decimal?> minimum) =>
-            new DelegateRule<T, decimal>(code, message, (instance, value) => !(value < minimum(instance)), instance => minimum(instance));
+            new DelegateRule<T, decimal>(code, message, (instance, value) => value >= minimum(instance), instance => minimum(instance));
 
         private static DelegateRule<T, DateTime?> OnOrBefore<T>(string code, Func<string> message, Func<T, DateTime?> due) =>
             new DelegateRule<T, DateTime?>(code, message, (instance, date) => !(date?.Date > due(instance)), instance => due(instance)?.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture));
