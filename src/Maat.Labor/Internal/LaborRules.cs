@@ -32,7 +32,7 @@ namespace MaatLib.Labor.Internal
             Guard.NotNull(competence, nameof(competence));
             Func<T, decimal?> ceiling = instance => Optional(EmployeeContribution.Ceiling(competence(instance)));
             return new DelegateRule<T, decimal>(InssErrorCodes.Ceiling, () => LaborMessages.InssCeiling,
-                (instance, value) => !(value > ceiling(instance)), instance => ceiling(instance));
+                (instance, value) => value <= ceiling(instance), instance => ceiling(instance));
         }
 
         internal static IFieldRule<T, decimal> InssContribution<T>(Func<T, decimal> salary, Func<T, DateTime> competence)
