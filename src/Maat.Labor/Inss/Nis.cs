@@ -94,7 +94,7 @@ namespace MaatLib.Labor.Inss
         /// <summary>Compara com outro NIS pelo valor.</summary>
         /// <param name="other">Outro NIS.</param>
         /// <returns><see langword="true"/> quando os valores são iguais.</returns>
-        public bool Equals(Nis? other) => other is object && string.Equals(Value, other.Value, StringComparison.Ordinal);
+        public bool Equals(Nis? other) => other is not null && string.Equals(Value, other.Value, StringComparison.Ordinal);
 
         /// <inheritdoc/>
         public override bool Equals(object? obj) => Equals(obj as Nis);
