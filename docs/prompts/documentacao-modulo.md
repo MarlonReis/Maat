@@ -1,6 +1,6 @@
 # Prompt: documentação de um módulo da Maat
 
-Use este prompt para gerar (ou regerar) a documentação de qualquer módulo da Maat. Troque `<MODULO>` pelo nome do projeto, como `Maat.Core` ou `Maat.Fiscal`, e `<ARQUIVO>` pelo destino, como `README.md` na raiz ou `src/<MODULO>/README.md`.
+Use este prompt para gerar (ou regerar) a documentação de qualquer módulo da Maat. Troque `<MODULO>` pelo nome do projeto, como `Maat.Core`, `Maat.Tax` ou `Maat.Labor`, e `<ARQUIVO>` pelo destino, como `README.md` na raiz ou `src/<MODULO>/README.md`.
 
 ---
 

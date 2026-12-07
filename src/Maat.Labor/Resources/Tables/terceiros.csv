@@ -1,0 +1,17 @@
+# fonte: entidades e fundos (terceiros) do código de terceiros da GPS e do eSocial (Tabela 04); Lei 9.424/1996 (salário-educação), DL 1.146/1970 (INCRA), DL 4.048/1942 (SENAI), DL 9.403/1946 (SESI), DL 8.621/1946 (SENAC), DL 9.853/1946 (SESC), Lei 8.029/1990 (SEBRAE), DL 828/1969 (DPC), DL 1.305/1974 (Fundo Aeroviário), Lei 8.315/1991 (SENAR), Lei 8.706/1993 (SEST e SENAT) e MP 2.168-40/2001 (SESCOOP)
+# data: 2026-12-07
+# observacao: o código combinado é a soma dos códigos das entidades; alíquota em percentual sobre a remuneração (INCRA com a alíquota geral de 0,2%)
+codigo;entidade;aliquota
+0001;Salário-educação;2.5
+0002;INCRA;0.2
+0004;SENAI;1.0
+0008;SESI;1.5
+0016;SENAC;1.0
+0032;SESC;1.5
+0064;SEBRAE;0.6
+0128;DPC;2.5
+0256;Fundo Aeroviário;2.5
+0512;SENAR;2.5
+1024;SEST;1.5
+2048;SENAT;1.0
+4096;SESCOOP;2.5

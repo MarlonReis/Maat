@@ -604,9 +604,15 @@ flowchart LR
         Impl --> Codes
     end
     Rules --> Core
-    Dom["Módulos de domínio<br/>Receita, SEFAZ, eSocial..."] --> Rules
-    Dom --> Core
-    ERP["ERP"] --> Dom
+    Id["Maat.Identity<br/>CPF, CNPJ, CEP, GTIN..."] --> Rules
+    Tax["Maat.Tax<br/>SEFAZ, Receita, Simples, PGFN"] --> Rules
+    Labor["Maat.Labor<br/>eSocial, INSS, FGTS, MTE"] --> Rules
+    Tax --> Id
+    Labor --> Id
+    Dom["Próximos módulos<br/>BACEN, saúde..."] --> Rules
+    ERP["ERP"] --> Tax
+    ERP --> Labor
+    ERP --> Dom
 ```
 
 Cada regra é uma classe `internal sealed`, genérica no tipo do objeto validado, que implementa `IFieldRule<T, TField>` (ou `IAsyncFieldRule<T, TField>`). A classe de extensão pública só a expõe, com as duas sobrecargas de mensagem. Regras novas entram como classes novas, sem alterar as existentes.

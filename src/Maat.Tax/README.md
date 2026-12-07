@@ -22,6 +22,8 @@ Fiscal e tributário da Maat: as validações e os cálculos que um ERP brasilei
 8. [Códigos de erro](#8-códigos-de-erro)
 9. [Qualidade e build](#9-qualidade-e-build)
 10. [Normas e fontes](#10-normas-e-fontes)
+11. [Arquitetura](#11-arquitetura)
+12. [Perguntas frequentes](#12-perguntas-frequentes)
 
 ## 1. Instalação
 
@@ -383,7 +385,7 @@ dotnet test tests/Maat.Tax.Tests -c Release /p:CollectCoverage=true /p:Threshold
 cd tests/Maat.Tax.Tests && dotnet stryker
 ```
 
-- Mais de 1.100 testes, nomeados `Metodo_Cenario_ResultadoEsperado`, sem paralelismo (para o Stryker atribuir a cobertura de cada mutante ao teste certo).
+- 1.206 testes, nomeados `Metodo_Cenario_ResultadoEsperado`, sem paralelismo (para o Stryker atribuir a cobertura de cada mutante ao teste certo).
 - Inscrição Estadual: 353 amostras reais por UF (válidas e inválidas) e cerca de 200 casos de borda montados com uma implementação independente do roteiro do SINTEGRA (cada prefixo, as faixas do AP e de GO, os dois módulos da BA, os restos 10 e 11 de RO e PE, o produtor rural de SP, os tipos de empresa de TO e cada dígito verificador errado em separado).
 - Simples Nacional: as bordas de cada faixa dos cinco anexos, inclusive a descontinuidade entre a 5ª e a 6ª faixa.
 - Cada regra fluente é testada nas duas sobrecargas: mensagem padrão, mensagem fixa com marcadores, mensagem dinâmica, código próprio, `When`, caminho em contrato aninhado e argumentos nulos.
@@ -408,3 +410,53 @@ cd tests/Maat.Tax.Tests && dotnet stryker
 | Reforma tributária | EC 132/2023, LC 214/2025 e NT 2025.002 da NF-e | tabelas oficiais de CST e `cClassTrib` da calculadora da RFB |
 
 As tabelas foram geradas a partir das fontes acima, conferidas em 03/12/2026. Cada CSV traz a fonte e a data no cabeçalho `#`.
+
+## 11. Arquitetura
+
+```mermaid
+flowchart LR
+    subgraph Tax["Maat.Tax"]
+        direction TB
+        Ext["MaatLib<br/>SefazRules, ConfazRules, ReceitaFederalTaxRules,<br/>SimplesNacionalRules, PgfnRules, TaxReformRules"]
+        Sefaz["MaatLib.Tax.Sefaz<br/>IE (uma estratégia por UF), CST, CSOSN,<br/>ICMS, DIFAL, ST"]
+        Confaz["MaatLib.Tax.Confaz<br/>CFOP, CEST, ajustes"]
+        RF["MaatLib.Tax.ReceitaFederal<br/>NCM, TIPI, IPI, PIS/COFINS, IRRF, DARF"]
+        SN["MaatLib.Tax.SimplesNacional<br/>faixas, Fator R, limites"]
+        Pgfn["MaatLib.Tax.Pgfn<br/>dívida ativa, certidão, parcelamento"]
+        Ref["MaatLib.Tax.TaxReform<br/>IBS, CBS, cClassTrib, IS"]
+        Tab["TaxTables<br/>22 CSV embutidos"]
+        Ext --> Sefaz & Confaz & RF & SN & Pgfn & Ref
+        Sefaz & Confaz & RF & SN & Ref --> Tab
+    end
+    Tax --> Identity["Maat.Identity<br/>UF, calendário"]
+    Tax --> Rules["Maat.Rules"]
+    Tax --> Core["Maat.Core<br/>Result, VersionedTable,<br/>ITableProvider, IClock"]
+    ERP["ERP"] -- "implementa as portas<br/>ITaxpayerRegistryQuery,<br/>ITaxClearanceQuery, IEnrolledDebtQuery" --> Tax
+```
+
+- **Um namespace por órgão** (`Sefaz`, `Confaz`, `ReceitaFederal`, `SimplesNacional`, `Pgfn`, `TaxReform`), com os objetos de valor, as tabelas e os cálculos daquele órgão. As extensões fluentes ficam no namespace `MaatLib`, para que um único `using MaatLib;` traga todas as regras, e os códigos de erro em `MaatLib.Tax`.
+- **Inscrição Estadual por estratégia.** Cada UF é uma classe derivada de `StateRegistrationValidator`; `StateRegistrationValidators.Default.With(...)` troca a regra de uma UF sem mexer nas outras (veja [Personalização](#7-personalização)).
+- **Tabelas trocáveis.** `TaxTables` lê os CSV embutidos sob demanda; um `ITableProvider` do ERP, combinado com `FallbackTableProvider`, entrega versões mais novas sem atualizar o pacote.
+- **Sem E/S.** Consultas à SEFAZ e à PGFN são portas assíncronas que o ERP implementa; a biblioteca não faz HTTP.
+
+Para criar uma regra nova, siga o roteiro de [docs/architecture.md](../../docs/architecture.md#8-roteiro-para-criar-um-módulo): o código vai na classe `*ErrorCodes` da área, a mensagem em `Resources/TaxMessages.resx`, a regra em uma classe `internal sealed` e as duas sobrecargas na classe de extensão do órgão.
+
+## 12. Perguntas frequentes
+
+**Preciso instalar o `Maat.Identity` e o `Maat.Rules` separadamente?**
+Não. O pacote `Maat.Tax` já depende deles e do `Maat.Core`, e o `using MaatLib;` traz as regras de todos.
+
+**A regra de Inscrição Estadual da minha UF mudou. Preciso esperar uma nova versão?**
+Não. Escreva uma classe derivada de `StateRegistrationValidator` para a UF e registre-a com `StateRegistrationValidators.Default.With(...)`; a última registrada vence.
+
+**As tabelas (NCM, CEST, CFOP, alíquotas) ficam desatualizadas?**
+Elas trazem a data de referência no cabeçalho de cada CSV. Para usar uma versão mais nova sem atualizar o pacote, entregue o CSV pelo seu `ITableProvider` com `new FallbackTableProvider(seuProvedor, TaxTables.EmbeddedProvider)`.
+
+**Como valido a situação cadastral do contribuinte na SEFAZ?**
+Implemente `ITaxpayerRegistryQuery` (webservice da SEFAZ ou cache local) e use a regra `EnabledTaxpayer` com `ValidateAsync`. Uma falha da sua porta é tratada como não habilitado.
+
+**Como reprocesso um cálculo ou uma regra numa data passada?**
+As regras que dependem de hoje têm uma variante com `IClock`, e os cálculos com vigência recebem a data de referência (por exemplo, `EffectiveRate(..., new DateTime(2026, 11, 1))`).
+
+**Onde ficam as validações trabalhistas, como a retenção de 11% do INSS?**
+No [Maat.Labor](../Maat.Labor/README.md). O `Maat.Tax` cobre as retenções federais de IRRF e CSRF.

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<eSocial xmlns="http://www.esocial.gov.br/schema/evt/evtBenPrRP/v_S_01_03_00">
+  <evtBenPrRP Id="ID1123456780000002026011510000000001">
+    <ideEvento>
+      <indRetif>1</indRetif>
+      <indApuracao>1</indApuracao>
+      <perApur>2868-12</perApur>
+      <tpAmb>1</tpAmb>
+      <procEmi>1</procEmi>
+      <verProc>t(Bn)@73</verProc>
+    </ideEvento>
+    <ideEmpregador>
+      <tpInsc>1</tpInsc>
+      <nrInsc>1CDF646X</nrInsc>
+    </ideEmpregador>
+    <ideBenef>
+      <cpfBenef>50280726708</cpfBenef>
+    </ideBenef>
+    <dmDev>
+      <ideDmDev>+@I*G</ideDmDev>
+      <nrBeneficio>'AH0AP/,V?`</nrBeneficio>
+    </dmDev>
+  </evtBenPrRP>
+  <ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+    <ds:SignedInfo>
+      <ds:CanonicalizationMethod Algorithm="http://a.b/c">
+      </ds:CanonicalizationMethod>
+      <ds:SignatureMethod Algorithm="http://a.b/c">
+      </ds:SignatureMethod>
+      <ds:Reference>
+        <ds:DigestMethod Algorithm="http://a.b/c">
+        </ds:DigestMethod>
+        <ds:DigestValue>QUJD</ds:DigestValue>
+      </ds:Reference>
+    </ds:SignedInfo>
+    <ds:SignatureValue>QUJD</ds:SignatureValue>
+  </ds:Signature>
+</eSocial>

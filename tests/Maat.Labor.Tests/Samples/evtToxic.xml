@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<eSocial xmlns="http://www.esocial.gov.br/schema/evt/evtToxic/v_S_01_03_00">
+  <evtToxic Id="ID1123456780000002026011510000000001">
+    <ideEvento>
+      <indRetif>1</indRetif>
+      <tpAmb>1</tpAmb>
+      <procEmi>1</procEmi>
+      <verProc>TMl%g</verProc>
+    </ideEvento>
+    <ideEmpregador>
+      <tpInsc>1</tpInsc>
+      <nrInsc>CUTTYTY4SHAG13</nrInsc>
+    </ideEmpregador>
+    <ideVinculo>
+      <cpfTrab>03713534477</cpfTrab>
+      <matricula>A</matricula>
+    </ideVinculo>
+    <toxicologico>
+      <dtExame>2026-01-15</dtExame>
+      <cnpjLab>3YFBET2NS0LZ73</cnpjLab>
+      <codSeqExame>fb477519137</codSeqExame>
+      <nmMed>;U'6ywROc2(a4</nmMed>
+    </toxicologico>
+  </evtToxic>
+  <ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+    <ds:SignedInfo>
+      <ds:CanonicalizationMethod Algorithm="http://a.b/c">
+      </ds:CanonicalizationMethod>
+      <ds:SignatureMethod Algorithm="http://a.b/c">
+      </ds:SignatureMethod>
+      <ds:Reference>
+        <ds:DigestMethod Algorithm="http://a.b/c">
+        </ds:DigestMethod>
+        <ds:DigestValue>QUJD</ds:DigestValue>
+      </ds:Reference>
+    </ds:SignedInfo>
+    <ds:SignatureValue>QUJD</ds:SignatureValue>
+  </ds:Signature>
+</eSocial>

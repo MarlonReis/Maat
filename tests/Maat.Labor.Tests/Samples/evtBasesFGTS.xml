@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<eSocial xmlns="http://www.esocial.gov.br/schema/evt/evtBasesFGTS/v_S_01_03_00">
+  <evtBasesFGTS Id="ID1123456780000002026011510000000001">
+    <ideEvento>
+      <nrRecArqBase>1.8.2747278048196151702</nrRecArqBase>
+      <indApuracao>1</indApuracao>
+      <perApur>2649-04</perApur>
+    </ideEvento>
+    <ideEmpregador>
+      <tpInsc>1</tpInsc>
+      <nrInsc>PVREE7X369DK84</nrInsc>
+    </ideEmpregador>
+    <ideTrabalhador>
+      <cpfTrab>93686274953</cpfTrab>
+    </ideTrabalhador>
+    <infoFGTS>
+      <ideEstab>
+        <ideLotacao>
+          <infoTrabFGTS>
+            <codCateg>930</codCateg>
+          </infoTrabFGTS>
+        </ideLotacao>
+      </ideEstab>
+    </infoFGTS>
+  </evtBasesFGTS>
+  <ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+    <ds:SignedInfo>
+      <ds:CanonicalizationMethod Algorithm="http://a.b/c">
+      </ds:CanonicalizationMethod>
+      <ds:SignatureMethod Algorithm="http://a.b/c">
+      </ds:SignatureMethod>
+      <ds:Reference>
+        <ds:DigestMethod Algorithm="http://a.b/c">
+        </ds:DigestMethod>
+        <ds:DigestValue>QUJD</ds:DigestValue>
+      </ds:Reference>
+    </ds:SignedInfo>
+    <ds:SignatureValue>QUJD</ds:SignatureValue>
+  </ds:Signature>
+</eSocial>

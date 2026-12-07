@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<eSocial xmlns="http://www.esocial.gov.br/schema/evt/evtTribProcTrab/v_S_01_03_00">
+  <evtTribProcTrab Id="ID1123456780000002026011510000000001">
+    <ideEvento>
+      <nrRecArqBase>1.2.3606632112796349640</nrRecArqBase>
+    </ideEvento>
+    <ideEmpregador>
+      <tpInsc>1</tpInsc>
+      <nrInsc>16446802128</nrInsc>
+    </ideEmpregador>
+    <ideProc>
+      <nrProcTrab>10554047054834424858</nrProcTrab>
+      <perApur>2226-06</perApur>
+    </ideProc>
+  </evtTribProcTrab>
+  <ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+    <ds:SignedInfo>
+      <ds:CanonicalizationMethod Algorithm="http://a.b/c">
+      </ds:CanonicalizationMethod>
+      <ds:SignatureMethod Algorithm="http://a.b/c">
+      </ds:SignatureMethod>
+      <ds:Reference>
+        <ds:DigestMethod Algorithm="http://a.b/c">
+        </ds:DigestMethod>
+        <ds:DigestValue>QUJD</ds:DigestValue>
+      </ds:Reference>
+    </ds:SignedInfo>
+    <ds:SignatureValue>QUJD</ds:SignatureValue>
+  </ds:Signature>
+</eSocial>

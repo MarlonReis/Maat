@@ -12,7 +12,7 @@
 [![Codecov](https://codecov.io/gh/MarlonReis/Maat/branch/main/graph/badge.svg)](https://codecov.io/gh/MarlonReis/Maat)
 [![Mutation score](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2FMarlonReis%2FMaat%2Fmain)](https://dashboard.stryker-mutator.io/reports/github.com/MarlonReis/Maat/main)
 [![NuGet](https://img.shields.io/nuget/v/Maat.Core.svg?logo=nuget)](https://www.nuget.org/packages/Maat.Core)
-![Testes](https://img.shields.io/badge/testes-3233%20passando-brightgreen?logo=xunit)
+![Testes](https://img.shields.io/badge/testes-3891%20passando-brightgreen?logo=xunit)
 ![Cobertura](https://img.shields.io/badge/cobertura-100%25%20linha%20%7C%20branch%20%7C%20m%C3%A9todo-brightgreen)
 ![Mutação](https://img.shields.io/badge/muta%C3%A7%C3%A3o-100%25%20mortos-brightgreen?logo=stryker)
 ![Stryker](https://img.shields.io/badge/Stryker.NET-n%C3%ADvel%20Complete-e74c3c)
@@ -28,11 +28,21 @@
 
 > Os badges da primeira linha leem dados ao vivo e passam a funcionar depois de publicar o repositório no GitHub, configurar o CI e publicar o pacote. Os das demais linhas mostram os resultados atuais medidos no build. Veja [Como ativar os badges](#como-ativar-os-badges).
 
-**Maat** é uma biblioteca C# para validar dados de acordo com as regras brasileiras: CPF, CNPJ, e-mail, valores, datas, documentos fiscais e, nos próximos módulos, as exigências de cada órgão regulador (Receita Federal, SEFAZ, eSocial, BACEN e outros). Ela foi pensada para ser a camada de validação de um ERP, mas funciona em qualquer projeto .NET.
+**Maat** é uma biblioteca C# para validar dados de acordo com as regras brasileiras: CPF, CNPJ, e-mail, valores, datas, a Inscrição Estadual e os códigos fiscais da SEFAZ e da Receita Federal, os eventos do eSocial, o INSS e o FGTS e, nos próximos módulos, as exigências dos demais órgãos reguladores (BACEN, CVM, ANS, ANVISA e outros). Ela foi pensada para ser a camada de validação de um ERP, mas funciona em qualquer projeto .NET.
 
 O nome vem de Maat, a deusa egípcia da verdade e da justiça. No julgamento dos mortos, a balança de Maat pesava o coração contra uma pena: é o que a biblioteca faz com os dados, pesando cada valor contra as regras.
 
-Este repositório traz, por enquanto, quatro módulos. O **Núcleo** (`Maat.Core`), documentado aqui, contém a forma de escrever as validações, as regras básicas e as peças que os outros módulos vão reaproveitar. As **validações genéricas** (`Maat.Rules`) acrescentam cerca de 190 regras de presença, texto, números, datas, coleções, formatos, enums, conversão, segurança de entrada e composição, e têm a própria documentação em [src/Maat.Rules/README.md](src/Maat.Rules/README.md). Os **cadastros e identificação** (`Maat.Identity`) validam e formatam CPF, CNPJ (inclusive o alfanumérico), CAEPF, CNO, CIB, CNAE, título de eleitor, CEP, município do IBGE, país, CNS e GTIN, e trazem a base comum do Brasil (UFs, feriados e dias úteis, telefone, reais e fusos), com documentação em [src/Maat.Identity/README.md](src/Maat.Identity/README.md). O **fiscal e tributário** (`Maat.Tax`) valida a Inscrição Estadual das 27 UFs, CFOP, CST e CSOSN, NCM e TIPI, CEST, enquadramento do IPI e natureza da receita, calcula DIFAL, FCP, ICMS-ST, IRRF, retenções, Simples Nacional (faixas, Fator R e prazos) e parcelamento da PGFN, e cobre a reforma tributária (CST e `cClassTrib` do IBS e da CBS, alíquotas da transição e Imposto Seletivo), com documentação em [src/Maat.Tax/README.md](src/Maat.Tax/README.md).
+Este repositório traz, por enquanto, cinco módulos. Cada um é um pacote NuGet separado, com a própria documentação e o próprio projeto de testes, e todos usam a mesma API fluente `Maat.For(this).Field(...)`. Instale só os que o seu sistema precisa: cada pacote já traz os que ele usa.
+
+| Pacote | Área | O que cobre | Usa | Testes | Documentação |
+|---|---|---|---|---|---|
+| `Maat.Core` | Núcleo | `Result<T>` (Either), erros estruturados, a API fluente com as regras básicas (`Required`, `Cpf`, `Cnpj`, `Between`...), algoritmos de dígito verificador, texto e máscaras (LGPD), vigência, tabelas em CSV e validação de XML por XSD | nada | 599 | este README |
+| `Maat.Rules` | Validações genéricas | cerca de 190 regras de presença, texto, números, datas, coleções, formatos, enums, conversão, segurança de entrada e composição (`Or`, `Not`, `MustAsync`, `ForEach`) | Core | 743 | [src/Maat.Rules/README.md](src/Maat.Rules/README.md) |
+| `Maat.Identity` | Cadastros e identificação | CPF, CNPJ (inclusive o alfanumérico), CAEPF, CNO, CIB, CNAE, título de eleitor, CEP, município do IBGE, país, CNS e GTIN, e a base comum do Brasil (UFs, feriados e dias úteis, telefone, reais e fusos) | Core, Rules | 685 | [src/Maat.Identity/README.md](src/Maat.Identity/README.md) |
+| `Maat.Tax` | Fiscal e tributário | Inscrição Estadual das 27 UFs, CFOP, CST e CSOSN, NCM e TIPI, CEST, enquadramento do IPI, natureza da receita, DIFAL, FCP, ICMS-ST, IRRF e retenções, Simples Nacional (faixas, Fator R e prazos), PGFN e a reforma tributária (CST e `cClassTrib` do IBS e da CBS, alíquotas da transição e Imposto Seletivo) | Core, Rules, Identity | 1.206 | [src/Maat.Tax/README.md](src/Maat.Tax/README.md) |
+| `Maat.Labor` | Trabalhista e previdenciário | eSocial S-1.3 (XSD dos 50 eventos, assinatura XMLDSig por porta, Id do evento, prazos e as regras oficiais `REGRA_*` de ordem entre eventos), tabelas 01, 03, 18, 19 e 24, qualificação cadastral, MTE (CBO, jornada e hora noturna, AFD e AEJ, NR-1 e NR-7, cotas, salário mínimo, pisos, férias e 13º), INSS (NIS, tabela progressiva, patronal com RAT × FAP e terceiros) e FGTS Digital | Core, Rules, Identity | 658 | [src/Maat.Labor/README.md](src/Maat.Labor/README.md) |
+
+Este README documenta o Núcleo, que é a base de todos os módulos: comece por aqui para entender `Maat.For`, `Result<T>` e os códigos de erro, e depois siga para o README do módulo que você vai usar. As convenções que todos os módulos seguem estão em [docs/architecture.md](docs/architecture.md).
 
 O que o Núcleo garante:
 
@@ -66,6 +76,24 @@ Depois da primeira release, instale pelo NuGet:
 
 ```bash
 dotnet add package Maat.Core
+```
+
+Os outros módulos se instalam do mesmo jeito, e cada um já traz os pacotes de que depende. Por exemplo, `Maat.Tax` instala junto `Maat.Core`, `Maat.Rules` e `Maat.Identity`:
+
+```bash
+dotnet add package Maat.Rules
+```
+
+```bash
+dotnet add package Maat.Identity
+```
+
+```bash
+dotnet add package Maat.Tax
+```
+
+```bash
+dotnet add package Maat.Labor
 ```
 
 Enquanto o pacote não estiver publicado (ou para testar uma versão local), há duas outras formas de usar.
@@ -682,7 +710,11 @@ flowchart LR
     Tax["Maat.Tax<br/>Fiscal e tributário"] --> Id
     Tax --> Gen
     Tax --> Core
-    Dom["Prompts 4 a 14<br/>eSocial, BACEN..."] --> Tax
+    Labor["Maat.Labor<br/>Trabalhista e previdenciário"] --> Id
+    Labor --> Gen
+    Labor --> Core
+    Dom["Prompts 5 a 14<br/>BACEN, saúde..."] --> Labor
+    Dom --> Tax
     Dom --> Id
     Dom --> Gen
     Dom --> Core
@@ -749,7 +781,7 @@ dotnet build Maat.sln -c Release
 dotnet test tests/Maat.Core.Tests -p:CollectCoverage=true -p:Threshold=100 -p:ThresholdType=line%2cbranch%2cmethod
 ```
 
-Cada módulo tem o próprio projeto de teste, que mede só a cobertura do módulo. Para os outros módulos, troque o caminho por `tests/Maat.Rules.Tests`, `tests/Maat.Identity.Tests` ou `tests/Maat.Tax.Tests`.
+Cada módulo tem o próprio projeto de teste, que mede só a cobertura do módulo. Para os outros módulos, troque o caminho por `tests/Maat.Rules.Tests`, `tests/Maat.Identity.Tests`, `tests/Maat.Tax.Tests` ou `tests/Maat.Labor.Tests`.
 
 > Use `%2c` no lugar das vírgulas. No zsh (terminal padrão do Mac), a vírgula literal quebra o parâmetro.
 
@@ -759,7 +791,7 @@ Cada módulo tem o próprio projeto de teste, que mede só a cobertura do módul
 cd tests/Maat.Core.Tests && dotnet tool restore && dotnet stryker
 ```
 
-O mesmo comando vale em `tests/Maat.Rules.Tests`, `tests/Maat.Identity.Tests` e `tests/Maat.Tax.Tests`.
+O mesmo comando vale em `tests/Maat.Rules.Tests`, `tests/Maat.Identity.Tests`, `tests/Maat.Tax.Tests` e `tests/Maat.Labor.Tests`.
 
 O teste de mutação altera o código de propósito (troca `>` por `>=`, apaga uma linha, inverte uma condição) e confere se algum teste falha. Cada alteração é um "mutante", e um mutante "morto" é aquele que os testes detectaram. Com 100% de mutantes mortos, nenhuma alteração passa despercebida pelos testes. O relatório fica em `tests/Maat.Core.Tests/StrykerOutput/<data>/reports/mutation-report.html`.
 
@@ -774,7 +806,7 @@ O teste de mutação altera o código de propósito (troca `>` por `>=`, apaga u
 
 Os workflows têm permissões mínimas (só leitura, exceto onde é preciso escrever), tempo limite por job e cancelamento de execuções antigas no mesmo pull request.
 
-Os exemplos deste README são testados em `tests/Maat.Core.Tests/Documentation/`, os do README do `Maat.Rules` em `tests/Maat.Rules.Tests/Documentation/` os do `Maat.Identity` em `tests/Maat.Identity.Tests/Documentation/` e os do `Maat.Tax` em `tests/Maat.Tax.Tests/Documentation/`. Se um exemplo deixar de funcionar, o build acusa.
+Os exemplos deste README são testados em `tests/Maat.Core.Tests/Documentation/`, os do README do `Maat.Rules` em `tests/Maat.Rules.Tests/Documentation/`, os do `Maat.Identity` em `tests/Maat.Identity.Tests/Documentation/`, os do `Maat.Tax` em `tests/Maat.Tax.Tests/Documentation/` e os do `Maat.Labor` em `tests/Maat.Labor.Tests/Documentation/`. Se um exemplo deixar de funcionar, o build acusa.
 
 ### Como publicar uma release
 
@@ -847,9 +879,14 @@ Os badges apontam para o repositório `MarlonReis/Maat`. Em um fork, troque esse
 | BR Code Pix | Manual de Padrões para Iniciação do Pix (BACEN) e EMV QRCPS (CRC-16/CCITT-FALSE) |
 | Ocultação de dados | LGPD, Lei 13.709/2018, art. 6º, III |
 
+As normas, leiautes e tabelas de cada módulo, com a versão e a data de referência dos dados, estão no README do módulo: [Maat.Rules](src/Maat.Rules/README.md#10-normas-e-referências), [Maat.Identity](src/Maat.Identity/README.md#10-normas-e-referências), [Maat.Tax](src/Maat.Tax/README.md#10-normas-e-fontes) e [Maat.Labor](src/Maat.Labor/README.md#11-normas-e-fontes).
+
 ---
 
 ## 14. Perguntas frequentes
+
+**Qual pacote devo instalar?**
+O do assunto que você vai validar, consultando a [tabela de módulos](#maat). Para CPF, CNPJ e CEP como objetos de valor, `Maat.Identity`; para NF-e, ICMS e Simples Nacional, `Maat.Tax`; para eSocial, INSS e FGTS, `Maat.Labor`. Cada pacote já traz o Núcleo e os módulos que usa, e um único `using MaatLib;` libera as regras fluentes de todos os pacotes instalados.
 
 **A validação lança exceção quando os dados estão errados?**
 Não. Dados errados viram erros dentro do `Result`. Exceções só acontecem por erro de programação, como `Maat.For(null)` ou `Length(-1)`.

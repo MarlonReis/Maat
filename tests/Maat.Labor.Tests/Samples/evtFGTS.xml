@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<eSocial xmlns="http://www.esocial.gov.br/schema/evt/evtFGTS/v_S_01_03_00">
+  <evtFGTS Id="ID1123456780000002026011510000000001">
+    <ideEvento>
+      <indApuracao>1</indApuracao>
+      <perApur>2560-06</perApur>
+    </ideEvento>
+    <ideEmpregador>
+      <tpInsc>1</tpInsc>
+      <nrInsc>34356620659</nrInsc>
+    </ideEmpregador>
+    <infoFGTS>
+      <nrRecArqBase>1.1.6341605162182526658</nrRecArqBase>
+      <indExistInfo>1</indExistInfo>
+    </infoFGTS>
+  </evtFGTS>
+  <ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+    <ds:SignedInfo>
+      <ds:CanonicalizationMethod Algorithm="http://a.b/c">
+      </ds:CanonicalizationMethod>
+      <ds:SignatureMethod Algorithm="http://a.b/c">
+      </ds:SignatureMethod>
+      <ds:Reference>
+        <ds:DigestMethod Algorithm="http://a.b/c">
+        </ds:DigestMethod>
+        <ds:DigestValue>QUJD</ds:DigestValue>
+      </ds:Reference>
+    </ds:SignedInfo>
+    <ds:SignatureValue>QUJD</ds:SignatureValue>
+  </ds:Signature>
+</eSocial>

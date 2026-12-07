@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<eSocial xmlns="http://www.esocial.gov.br/schema/evt/evtCdBenAlt/v_S_01_03_00">
+  <evtCdBenAlt Id="ID1123456780000002026011510000000001">
+    <ideEvento>
+      <indRetif>1</indRetif>
+      <tpAmb>1</tpAmb>
+      <procEmi>1</procEmi>
+      <verProc>_qe;p^-!tL</verProc>
+    </ideEvento>
+    <ideEmpregador>
+      <tpInsc>1</tpInsc>
+      <nrInsc>82TGO6RRP0JI36</nrInsc>
+    </ideEmpregador>
+    <ideBeneficio>
+      <cpfBenef>89826447447</cpfBenef>
+      <nrBeneficio>_Ol]K6m</nrBeneficio>
+    </ideBeneficio>
+    <infoBenAlteracao>
+      <dtAltBeneficio>2026-01-15</dtAltBeneficio>
+      <dadosBeneficio>
+        <tpBeneficio>9782</tpBeneficio>
+        <tpPlanRP>0</tpPlanRP>
+        <indSuspensao>S</indSuspensao>
+      </dadosBeneficio>
+    </infoBenAlteracao>
+  </evtCdBenAlt>
+  <ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+    <ds:SignedInfo>
+      <ds:CanonicalizationMethod Algorithm="http://a.b/c">
+      </ds:CanonicalizationMethod>
+      <ds:SignatureMethod Algorithm="http://a.b/c">
+      </ds:SignatureMethod>
+      <ds:Reference>
+        <ds:DigestMethod Algorithm="http://a.b/c">
+        </ds:DigestMethod>
+        <ds:DigestValue>QUJD</ds:DigestValue>
+      </ds:Reference>
+    </ds:SignedInfo>
+    <ds:SignatureValue>QUJD</ds:SignatureValue>
+  </ds:Signature>
+</eSocial>
