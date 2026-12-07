@@ -1,0 +1,26 @@
+# fonte: FEBRABAN, Layout Padrão CNAB 240 versão 10.11 (Nota 6, códigos de movimento do retorno da cobrança) e manuais CNAB 400 dos bancos
+# data: 2026-12-07
+# observacao: banco 000 é o padrão FEBRABAN, usado quando o banco não tem código próprio; os bancos acrescentam linhas pelo ITableProvider
+banco;codigo;descricao
+000;02;Entrada confirmada
+000;03;Entrada rejeitada
+000;04;Transferência de carteira/entrada
+000;05;Transferência de carteira/baixa
+000;06;Liquidação
+000;09;Baixa
+000;11;Títulos em carteira (em ser)
+000;12;Confirmação recebimento instrução de abatimento
+000;13;Confirmação recebimento instrução de cancelamento abatimento
+000;14;Confirmação recebimento instrução alteração de vencimento
+000;17;Liquidação após baixa ou liquidação título não registrado
+000;19;Confirmação recebimento instrução de protesto
+000;20;Confirmação recebimento instrução de sustação/cancelamento de protesto
+000;23;Remessa a cartório (aponte em cartório)
+000;24;Retirada de cartório e manutenção em carteira
+000;25;Protestado e baixado (baixa por ter sido protestado)
+000;26;Instrução rejeitada
+000;27;Confirmação do pedido de alteração de outros dados
+000;28;Débito de tarifas/custas
+000;30;Alteração de dados rejeitada
+341;10;Baixa por ter sido liquidado
+237;10;Baixado conforme instruções da agência

@@ -9,6 +9,7 @@
 - [ ] `Maat.Identity`
 - [ ] `Maat.Tax`
 - [ ] `Maat.Labor`
+- [ ] `Maat.Finance`
 
 ## Tipo
 

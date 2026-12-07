@@ -1,0 +1,24 @@
+# fonte: Banco Central do Brasil, Relação de participantes do STR e do SPI (código COMPE e ISPB, que é a raiz de 8 dígitos do CNPJ)
+# data: 2026-12-07
+# observacao: subconjunto das instituições de maior volume; a lista completa muda com frequência e vem do ERP por ITableProvider
+compe;ispb;nome
+001;00000000;Banco do Brasil S.A.
+003;04902979;Banco da Amazônia S.A.
+004;07237373;Banco do Nordeste do Brasil S.A.
+033;90400888;Banco Santander (Brasil) S.A.
+041;92702067;Banco do Estado do Rio Grande do Sul S.A.
+070;00000208;BRB - Banco de Brasília S.A.
+077;00416968;Banco Inter S.A.
+102;02332886;XP Investimentos CCTVM S.A.
+104;00360305;Caixa Econômica Federal
+208;30306294;Banco BTG Pactual S.A.
+212;92894922;Banco Original S.A.
+237;60746948;Banco Bradesco S.A.
+260;18236120;Nu Pagamentos S.A.
+290;08561701;PagSeguro Internet IP S.A.
+323;10573521;Mercado Pago Instituição de Pagamento Ltda.
+336;31872495;Banco C6 S.A.
+341;60701190;Itaú Unibanco S.A.
+422;58160789;Banco Safra S.A.
+748;01181521;Banco Cooperativo Sicredi S.A.
+756;02038232;Banco Cooperativo Sicoob S.A.
