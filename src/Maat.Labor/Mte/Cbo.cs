@@ -49,6 +49,10 @@ namespace MaatLib.Labor.Mte
         /// <returns><see langword="true"/> quando <see cref="Create(string?)"/> teria sucesso.</returns>
         public static bool IsValid(string? text) => Create(text).IsSuccess;
 
+        public override bool Equals(object? obj) => obj is Cbo other && Value == other.Value;
+
+        public override int GetHashCode() => Value.GetHashCode();
+
         /// <summary>Formata com a máscara <c>0000-00</c>.</summary>
         /// <returns>O código formatado.</returns>
         public string Format() => Masker.Apply(Value, "0000-00").Value;
