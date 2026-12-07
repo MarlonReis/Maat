@@ -483,10 +483,12 @@ flowchart LR
     end
     Identity --> Rules["Maat.Rules"]
     Identity --> Core["Maat.Core<br/>Result, Modulo11, Masker, tabelas"]
-    Fiscal["Próximos módulos<br/>NF-e, eSocial, SPED..."] --> Identity
+    Tax["Maat.Tax<br/>IE, CFOP, NCM, Simples..."] --> Identity
+    Labor["Maat.Labor<br/>eSocial, INSS, FGTS, MTE"] --> Identity
+    Next["Próximos módulos<br/>BACEN, saúde, transportes..."] --> Identity
 ```
 
-Os próximos módulos reaproveitam os identificadores: um leiaute de NF-e recebe `Cnpj`, `Cep`, `IbgeCityCode` e `Gtin` já validados, em vez de repetir as regras.
+Os módulos de domínio reaproveitam o que já está aqui em vez de repetir as regras: o [Maat.Tax](../Maat.Tax/README.md) usa as UFs de `MaatLib.Brazil` na Inscrição Estadual, nas alíquotas do ICMS e nos códigos de benefício fiscal, e o calendário de dias úteis nos prazos do Simples Nacional; o [Maat.Labor](../Maat.Labor/README.md) usa `Cpf` e `Cnpj` nos eventos do eSocial e o `BusinessCalendar` nos prazos do eSocial e no vencimento do FGTS. Os próximos módulos seguem o mesmo caminho.
 
 Roteiro para uma regra nova neste módulo:
 

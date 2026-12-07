@@ -2,6 +2,35 @@
 
 Este documento descreve o Núcleo (`Maat.Core`) e as convenções que os módulos de domínio (Prompts 1 a 14) devem seguir. É o padrão de API para todas as bibliotecas do time.
 
+## Módulos implementados
+
+| Pacote | Prompt | Namespace raiz | Depende de | Documentação |
+|---|---|---|---|---|
+| `Maat.Core` | Núcleo | `MaatLib` | nada | [README](../README.md) |
+| `Maat.Rules` | 1 | `MaatLib.Rules` | Core | [src/Maat.Rules/README.md](../src/Maat.Rules/README.md) |
+| `Maat.Identity` | 2 | `MaatLib.Identity` e `MaatLib.Brazil` | Core, Rules | [src/Maat.Identity/README.md](../src/Maat.Identity/README.md) |
+| `Maat.Tax` | 3 | `MaatLib.Tax` | Core, Rules, Identity | [src/Maat.Tax/README.md](../src/Maat.Tax/README.md) |
+| `Maat.Labor` | 4 | `MaatLib.Labor` | Core, Rules, Identity | [src/Maat.Labor/README.md](../src/Maat.Labor/README.md) |
+
+```mermaid
+flowchart LR
+    Core["Maat.Core"]
+    Rules["Maat.Rules"] --> Core
+    Identity["Maat.Identity"] --> Rules
+    Identity --> Core
+    Tax["Maat.Tax"] --> Identity
+    Tax --> Rules
+    Tax --> Core
+    Labor["Maat.Labor"] --> Identity
+    Labor --> Rules
+    Labor --> Core
+    Next["Prompts 5 a 14"] -.-> Labor
+    Next -.-> Tax
+    Next -.-> Identity
+```
+
+Um módulo só referencia os que estão à sua esquerda no diagrama, nunca um módulo irmão: `Maat.Tax` e `Maat.Labor` não se conhecem. O que dois módulos de domínio precisarem em comum sobe para o `Maat.Identity` (objetos de valor e base comum do Brasil) ou para o Núcleo.
+
 ## 1. Princípios
 
 - **API em inglês, mensagens em pt-BR.** Tipos e membros seguem as Framework Design Guidelines da Microsoft. As mensagens padrão ficam em arquivos `.resx` em português.
@@ -41,7 +70,7 @@ public Result<Employee> Validate() =>
         .Validate();
 ```
 
-> **Namespaces `MaatLib`.** Em C#, um nome simples encontra primeiro um namespace com aquele nome. Se algum namespace se chamasse `Maat`, `Maat.For(...)` não compilaria (erro CS0234). Por isso os namespaces começam com `MaatLib` (`MaatLib`, `MaatLib.Fluent`, `MaatLib.Algorithms`...), enquanto pacotes e assemblies mantêm o nome `Maat.*` (`Maat.Core`, `Maat.Fiscal`...). Os módulos seguintes usam `MaatLib.<Dominio>` e põem as extensões de regra no namespace `MaatLib`, para que um único `using MaatLib;` traga todas as regras.
+> **Namespaces `MaatLib`.** Em C#, um nome simples encontra primeiro um namespace com aquele nome. Se algum namespace se chamasse `Maat`, `Maat.For(...)` não compilaria (erro CS0234). Por isso os namespaces começam com `MaatLib` (`MaatLib`, `MaatLib.Fluent`, `MaatLib.Algorithms`...), enquanto pacotes e assemblies mantêm o nome `Maat.*` (`Maat.Core`, `Maat.Tax`, `Maat.Labor`...). Os módulos seguintes usam `MaatLib.<Dominio>` e põem as extensões de regra no namespace `MaatLib`, para que um único `using MaatLib;` traga todas as regras.
 
 Como funciona:
 
@@ -61,6 +90,10 @@ As regras nomeadas são a forma principal de validar. O Núcleo já traz `Requir
 As validações genéricas ficam no módulo `Maat.Rules` (Prompt 1): presença, texto, números, datas, coleções, comparação, formatos, enums, conversão (`ConvertTo` com `IValueConverter<TTarget>`), segurança de entrada e composição (`Or`, `Not`, `MustAsync`). As classes de extensão ficam no namespace `MaatLib`, as regras em `MaatLib.Rules.<Area>` e os códigos em `MaatLib.Rules.<Area>ErrorCodes`. O catálogo completo está em [src/Maat.Rules/README.md](../src/Maat.Rules/README.md). Os módulos de domínio devem reaproveitá-las antes de criar regra nova.
 
 Os cadastros e identificação ficam no módulo `Maat.Identity` (Prompt 2), que referencia `Maat.Core` e `Maat.Rules`. Cada documento é um objeto de valor que herda de `Identifier<TSelf>` (`Create`, `IsValid`, `Value`, `Format()`, `Mask()`, igualdade ordinal) e fica em um namespace por órgão (`MaatLib.Identity.ReceitaFederal`, `.RfbRegistries`, `.Electoral`, `.Address`, `.Health`, `.Gs1`), para não colidir com as regras fluentes de mesmo nome; a base comum do país fica em `MaatLib.Brazil`. Os códigos ficam em `MaatLib.Identity.<Area>ErrorCodes`, as tabelas oficiais em CSV embutido lidas por `IdentityTables` (trocável por `ITableProvider`) e as consultas externas são portas (`ICpfStatusQuery`, `ICnpjStatusQuery`, `IVoterStatusQuery`, `ICnsRegistryQuery`, `IGtinRegistryQuery`). Os próximos módulos devem receber esses objetos de valor em vez de revalidar texto. O catálogo está em [src/Maat.Identity/README.md](../src/Maat.Identity/README.md).
+
+O fiscal e tributário fica no módulo `Maat.Tax` (Prompt 3), que referencia `Maat.Core`, `Maat.Rules` e `Maat.Identity`. Há um namespace por órgão (`MaatLib.Tax.Sefaz`, `.Confaz`, `.ReceitaFederal`, `.SimplesNacional`, `.Pgfn`, `.TaxReform`); as extensões fluentes ficam em `MaatLib` (`SefazRules`, `ConfazRules`, `ReceitaFederalTaxRules`, `SimplesNacionalRules`, `PgfnRules`, `TaxReformRules`) e os códigos em `MaatLib.Tax.<Area>ErrorCodes`. A Inscrição Estadual é o exemplo de estratégia por UF: cada UF é uma classe derivada de `StateRegistrationValidator`, registrada em `StateRegistrationValidators`, e o ERP troca uma UF com `With(...)`. As tabelas oficiais (NCM, CEST, CFOP, CST, alíquotas, Simples Nacional, IBS e CBS) são CSV embutidos lidos por `TaxTables`, com vigência quando o valor muda no tempo; as consultas externas são as portas `ITaxpayerRegistryQuery`, `ITaxClearanceQuery` e `IEnrolledDebtQuery`. O catálogo está em [src/Maat.Tax/README.md](../src/Maat.Tax/README.md).
+
+O trabalhista e previdenciário fica no módulo `Maat.Labor` (Prompt 4), que também referencia `Maat.Core`, `Maat.Rules` e `Maat.Identity`. Os namespaces são por área (`MaatLib.Labor.ESocial`, `.ESocial.Rules`, `.Inss`, `.Fgts`, `.Mte`); as extensões ficam em `MaatLib` (`ESocialRules`, `InssRules`, `FgtsRules`, `MteRules`) e os códigos em `MaatLib.Labor.<Area>ErrorCodes`. O eSocial mostra como tratar um leiaute com XSD: os 52 esquemas do S-1.3 ficam embutidos e `ESocialSchemaValidator` reaproveita o `IXmlSchemaValidator` do Núcleo, a assinatura é conferida pela porta `IXmlSignatureVerifier`, e cada regra oficial de ordem entre eventos (`REGRA_*`) é uma classe derivada de `OfficialESocialRule`, aplicada em lote por `ESocialEventSequence`, que aceita regras próprias por `IESocialEventRule`. As tabelas (CBO, categorias, motivos, INSS, salário mínimo, pisos) são lidas por `LaborTables`, e a qualificação cadastral é a porta `IQualificationQuery`. O catálogo está em [src/Maat.Labor/README.md](../src/Maat.Labor/README.md).
 
 Recursos da API fluente usados pelos módulos:
 
@@ -124,6 +157,19 @@ Documentos (CPF, CNPJ, IE, chave de acesso...) também existem como objetos de v
 | `ITableProvider` | Tabelas de domínio mais novas fornecidas pelo ERP, com `FallbackTableProvider(erp, new EmbeddedTableProvider(...))` |
 | `IXmlSignatureVerifier` | Assinatura XMLDSig (implementada fora da lib) |
 | `IAsyncQuery<TRequest, TResponse>` | Consultas externas: `Task<Result<T>> XxxAsync(..., CancellationToken cancellationToken = default)`, sem HTTP na lib; falha de comunicação vira `Failure` |
+
+As portas de consulta já definidas pelos módulos seguem esse formato:
+
+| Módulo | Porta | Consulta |
+|---|---|---|
+| `Maat.Identity` | `ICpfStatusQuery`, `ICnpjStatusQuery` | Situação cadastral na Receita Federal |
+| `Maat.Identity` | `IVoterStatusQuery`, `ICnsRegistryQuery`, `IGtinRegistryQuery` | Título de eleitor, CNS e cadastro GS1 |
+| `Maat.Tax` | `ITaxpayerRegistryQuery` | Cadastro de contribuintes da SEFAZ (IE habilitada) |
+| `Maat.Tax` | `ITaxClearanceQuery`, `IEnrolledDebtQuery` | Certidão RFB/PGFN e dívida ativa |
+| `Maat.Labor` | `IQualificationQuery` | Qualificação cadastral do trabalhador |
+| `Maat.Labor` | `IXmlSignatureVerifier` (do Núcleo) | Assinatura XMLDSig dos eventos do eSocial |
+
+No `Maat.Tax` e no `Maat.Labor`, uma falha da porta (`Result.Failure`) nas regras que confirmam situação (IE habilitada, qualificação cadastral) é tratada como recusa: a regra prefere recusar a aceitar sem confirmação.
 
 ## 7. Blocos reutilizáveis
 

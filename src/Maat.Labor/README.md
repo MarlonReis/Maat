@@ -23,6 +23,8 @@ Trabalhista e previdenciário da Maat: as validações e os cálculos que um ERP
 9. [Códigos de erro](#9-códigos-de-erro)
 10. [Qualidade e build](#10-qualidade-e-build)
 11. [Normas e fontes](#11-normas-e-fontes)
+12. [Arquitetura](#12-arquitetura)
+13. [Perguntas frequentes](#13-perguntas-frequentes)
 
 ## 1. Instalação
 
@@ -387,7 +389,7 @@ dotnet test tests/Maat.Labor.Tests -c Release /p:CollectCoverage=true /p:Thresho
 cd tests/Maat.Labor.Tests && dotnet stryker
 ```
 
-- Cerca de 600 testes, nomeados `Metodo_Cenario_ResultadoEsperado`, sem paralelismo (para o Stryker atribuir a cobertura de cada mutante ao teste certo).
+- 658 testes, nomeados `Metodo_Cenario_ResultadoEsperado`, sem paralelismo (para o Stryker atribuir a cobertura de cada mutante ao teste certo).
 - XSD: um XML mínimo válido de cada um dos 50 eventos, gerado a partir dos próprios XSD, e testes que mudam um campo por vez.
 - Cada regra oficial do eSocial é testada isolada, na sequência completa e nos limites de data (mesmo dia aceito, dia seguinte recusado).
 - Cada regra fluente é testada nas duas sobrecargas: mensagem padrão, mensagem fixa com marcadores, mensagem dinâmica, código próprio, `When`, caminho em contrato aninhado e argumentos nulos.
@@ -412,3 +414,53 @@ cd tests/Maat.Labor.Tests && dotnet stryker
 | Férias e 13º | CLT, arts. 130, 134 e 142 a 145; CF, art. 7º, XVII; Lei 4.090/1962 e Lei 4.749/1965 | |
 
 As tabelas foram geradas a partir das fontes acima, conferidas em 07/12/2026. Cada CSV traz a fonte e a data no cabeçalho `#`. Os pisos estaduais vêm das leis e decretos de 2026 citados no CSV; confira o valor da sua faixa antes de usar em produção, ou entregue a sua tabela pelo `ITableProvider`.
+
+## 12. Arquitetura
+
+```mermaid
+flowchart LR
+    subgraph Labor["Maat.Labor"]
+        direction TB
+        Ext["MaatLib<br/>ESocialRules, InssRules,<br/>FgtsRules, MteRules"]
+        ES["MaatLib.Labor.ESocial<br/>Id do evento, tipos, XSD,<br/>assinatura, prazos, tabelas"]
+        ESR["MaatLib.Labor.ESocial.Rules<br/>uma classe por REGRA_*"]
+        Inss["MaatLib.Labor.Inss<br/>NIS, progressiva, patronal,<br/>FPAS, terceiros, retenção"]
+        Fgts["MaatLib.Labor.Fgts<br/>depósito, multa, vencimento,<br/>incidência"]
+        Mte["MaatLib.Labor.Mte<br/>CBO, jornada, AFD, AEJ,<br/>NR-1, NR-7, cotas, férias, 13º"]
+        Tab["LaborTables<br/>9 CSV embutidos"]
+        Ext --> ES & Inss & Fgts & Mte
+        ES --> ESR
+        ES & Inss & Mte --> Tab
+    end
+    Labor --> Identity["Maat.Identity<br/>CPF, CNPJ, BusinessCalendar"]
+    Labor --> Rules["Maat.Rules"]
+    Labor --> Core["Maat.Core<br/>Result, XmlSchemaValidator,<br/>VersionedTable, IClock"]
+    ERP["ERP"] -- "implementa as portas<br/>IXmlSignatureVerifier,<br/>IQualificationQuery" --> Labor
+```
+
+- **Um namespace por área** (`ESocial`, `Inss`, `Fgts`, `Mte`), com os objetos de valor, as tabelas e os cálculos daquela área. As extensões fluentes ficam no namespace `MaatLib`, para que um único `using MaatLib;` traga todas as regras, e os códigos de erro em `MaatLib.Labor`.
+- **Uma classe por regra oficial do eSocial.** Cada `REGRA_*` do manual de orientação é uma classe em `MaatLib.Labor.ESocial.Rules`, com o nome oficial no código de erro. `ESocialEventSequence` recebe a lista de `IESocialEventRule`, então uma regra nova ou própria do ERP entra sem alterar as existentes.
+- **XSD sem disco nem rede.** `ESocialSchemaValidator` reaproveita o `IXmlSchemaValidator` do Núcleo, com os 52 XSD embutidos e resolvidos internamente.
+- **Sem E/S nem certificado.** A assinatura XMLDSig e a qualificação cadastral são portas que o ERP implementa.
+
+Para criar uma regra nova, siga o roteiro de [docs/architecture.md](../../docs/architecture.md#8-roteiro-para-criar-um-módulo): o código vai na classe `*ErrorCodes` da área, a mensagem em `Resources/LaborMessages.resx`, a regra em uma classe `internal sealed` e as duas sobrecargas na classe de extensão da área. Uma regra oficial do eSocial nova deriva de `OfficialESocialRule`, como as 13 existentes, e entra em `ESocialEventSequence.DefaultRules`.
+
+## 13. Perguntas frequentes
+
+**Preciso instalar o `Maat.Identity` e o `Maat.Rules` separadamente?**
+Não. O pacote `Maat.Labor` já depende deles e do `Maat.Core`, e o `using MaatLib;` traz as regras de todos.
+
+**A biblioteca assina ou transmite os eventos do eSocial?**
+Não. Ela valida o XML pelo XSD, confere a assinatura pela porta `IXmlSignatureVerifier` (que você implementa com o seu certificado A1 ou A3) e verifica a ordem dos eventos. A assinatura e o envio ficam com o ERP.
+
+**Posso validar só algumas das regras oficiais de ordem dos eventos?**
+Sim. Passe a lista que quiser para `ESocialEventSequence`, partindo de `ESocialEventSequence.DefaultRules(clock)`, e acrescente as suas regras implementando `IESocialEventRule`.
+
+**Por que a Tabela 03 (natureza das rubricas) e a Tabela 24 (agentes nocivos) não estão completas?**
+Elas são conferidas pelo formato e pelo grupo. Se o seu ERP precisa da lista fechada, acrescente uma regra própria ou entregue a tabela pelo `ITableProvider`.
+
+**O salário mínimo, o piso estadual ou a tabela do INSS mudaram. Preciso esperar uma nova versão?**
+Não. Essas tabelas têm vigência e podem ser entregues pelo seu provedor com `new FallbackTableProvider(seuProvedor, LaborTables.EmbeddedProvider)`.
+
+**Onde ficam as retenções de IRRF e CSRF e o Simples Nacional?**
+No [Maat.Tax](../Maat.Tax/README.md). O `Maat.Labor` cobre a retenção de 11% do INSS sobre serviços.

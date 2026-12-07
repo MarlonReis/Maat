@@ -4,7 +4,7 @@
     <AssemblyName>Maat.Core</AssemblyName>
     <RootNamespace>MaatLib</RootNamespace>
     <PackageId>Maat.Core</PackageId>
-    <Description>Núcleo da Maat: Result (Either), erros estruturados, API fluente Contract.For, algoritmos de dígito verificador, texto, vigência, tabelas e XML.</Description>
+    <Description>Núcleo da Maat: Result (Either), erros estruturados, API fluente Maat.For, algoritmos de dígito verificador, texto, vigência, tabelas e XML.</Description>
     <PackageIcon>maat-icon.png</PackageIcon>
   </PropertyGroup>
 

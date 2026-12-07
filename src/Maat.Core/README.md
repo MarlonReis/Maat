@@ -127,4 +127,13 @@ A mensagem de um erro é escolhida nesta ordem: a passada na regra (ou em `WithM
 | BR Code Pix | Manual de Padrões para Iniciação do Pix (BACEN) e EMV QRCPS (CRC-16/CCITT-FALSE) |
 | Ocultação de dados | LGPD, Lei 13.709/2018, art. 6º, III |
 
+## Módulos que se apoiam no Núcleo
+
+| Pacote | Área | Documentação |
+|---|---|---|
+| `Maat.Rules` | Validações genéricas: presença, texto, números, datas, coleções, formatos, enums, conversão, segurança de entrada e composição | [src/Maat.Rules/README.md](../Maat.Rules/README.md) |
+| `Maat.Identity` | Cadastros e identificação: CPF, CNPJ, CAEPF, CNO, CIB, CNAE, título de eleitor, CEP, IBGE, país, CNS, GTIN e a base comum do Brasil | [src/Maat.Identity/README.md](../Maat.Identity/README.md) |
+| `Maat.Tax` | Fiscal e tributário: IE, CFOP, CST, CSOSN, NCM, CEST, ICMS, IRRF, Simples Nacional, PGFN e reforma tributária | [src/Maat.Tax/README.md](../Maat.Tax/README.md) |
+| `Maat.Labor` | Trabalhista e previdenciário: eSocial S-1.3, MTE, INSS e FGTS Digital | [src/Maat.Labor/README.md](../Maat.Labor/README.md) |
+
 Veja [docs/architecture.md](../../docs/architecture.md) para o desenho completo e o roteiro de criação de novos módulos.
