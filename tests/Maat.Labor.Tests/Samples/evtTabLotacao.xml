@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<eSocial xmlns="http://www.esocial.gov.br/schema/evt/evtTabLotacao/v_S_01_03_00">
+  <evtTabLotacao Id="ID1123456780000002026011510000000001">
+    <ideEvento>
+      <tpAmb>1</tpAmb>
+      <procEmi>1</procEmi>
+      <verProc>$cT=95&gt;9cuK</verProc>
+    </ideEvento>
+    <ideEmpregador>
+      <tpInsc>1</tpInsc>
+      <nrInsc>46PNSHACUF7L81</nrInsc>
+    </ideEmpregador>
+    <infoLotacao>
+      <inclusao>
+        <ideLotacao>
+          <codLotacao>1e%1HuN8S[*RN!</codLotacao>
+          <iniValid>1979-06</iniValid>
+        </ideLotacao>
+        <dadosLotacao>
+          <tpLotacao>17</tpLotacao>
+          <fpasLotacao>
+            <fpas>424</fpas>
+            <codTercs>5530</codTercs>
+          </fpasLotacao>
+        </dadosLotacao>
+      </inclusao>
+    </infoLotacao>
+  </evtTabLotacao>
+  <ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+    <ds:SignedInfo>
+      <ds:CanonicalizationMethod Algorithm="http://a.b/c">
+      </ds:CanonicalizationMethod>
+      <ds:SignatureMethod Algorithm="http://a.b/c">
+      </ds:SignatureMethod>
+      <ds:Reference>
+        <ds:DigestMethod Algorithm="http://a.b/c">
+        </ds:DigestMethod>
+        <ds:DigestValue>QUJD</ds:DigestValue>
+      </ds:Reference>
+    </ds:SignedInfo>
+    <ds:SignatureValue>QUJD</ds:SignatureValue>
+  </ds:Signature>
+</eSocial>

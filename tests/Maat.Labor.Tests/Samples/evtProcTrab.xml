@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<eSocial xmlns="http://www.esocial.gov.br/schema/evt/evtProcTrab/v_S_01_03_00">
+  <evtProcTrab Id="ID1123456780000002026011510000000001">
+    <ideEvento>
+      <indRetif>1</indRetif>
+      <tpAmb>1</tpAmb>
+      <procEmi>1</procEmi>
+      <verProc>R36&gt;R</verProc>
+    </ideEvento>
+    <ideEmpregador>
+      <tpInsc>1</tpInsc>
+      <nrInsc>UA387KC1</nrInsc>
+    </ideEmpregador>
+    <infoProcesso>
+      <origem>1</origem>
+      <nrProcTrab>873096668647590</nrProcTrab>
+      <dadosCompl>
+        <infoProcJud>
+          <dtSent>2026-01-15</dtSent>
+          <ufVara>AC</ufVara>
+          <codMunic>7626288</codMunic>
+          <idVara>46</idVara>
+        </infoProcJud>
+      </dadosCompl>
+    </infoProcesso>
+    <ideTrab>
+      <cpfTrab>45768643588</cpfTrab>
+      <infoContr>
+        <tpContr>1</tpContr>
+        <indContr>S</indContr>
+        <indCateg>S</indCateg>
+        <indNatAtiv>S</indNatAtiv>
+        <indMotDeslig>S</indMotDeslig>
+        <ideEstab>
+          <tpInsc>1</tpInsc>
+          <nrInsc>014624947027</nrInsc>
+          <infoVlr>
+            <compIni>2216-10</compIni>
+            <compFim>2787-10</compFim>
+            <indReperc>1</indReperc>
+          </infoVlr>
+        </ideEstab>
+      </infoContr>
+    </ideTrab>
+  </evtProcTrab>
+  <ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+    <ds:SignedInfo>
+      <ds:CanonicalizationMethod Algorithm="http://a.b/c">
+      </ds:CanonicalizationMethod>
+      <ds:SignatureMethod Algorithm="http://a.b/c">
+      </ds:SignatureMethod>
+      <ds:Reference>
+        <ds:DigestMethod Algorithm="http://a.b/c">
+        </ds:DigestMethod>
+        <ds:DigestValue>QUJD</ds:DigestValue>
+      </ds:Reference>
+    </ds:SignedInfo>
+    <ds:SignatureValue>QUJD</ds:SignatureValue>
+  </ds:Signature>
+</eSocial>

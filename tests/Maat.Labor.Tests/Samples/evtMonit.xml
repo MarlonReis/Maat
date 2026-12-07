@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<eSocial xmlns="http://www.esocial.gov.br/schema/evt/evtMonit/v_S_01_03_00">
+  <evtMonit Id="ID1123456780000002026011510000000001">
+    <ideEvento>
+      <indRetif>1</indRetif>
+      <tpAmb>1</tpAmb>
+      <procEmi>1</procEmi>
+      <verProc>C+7]hR1pc#b</verProc>
+    </ideEvento>
+    <ideEmpregador>
+      <tpInsc>1</tpInsc>
+      <nrInsc>JOUZC046</nrInsc>
+    </ideEmpregador>
+    <ideVinculo>
+      <cpfTrab>02868684903</cpfTrab>
+    </ideVinculo>
+    <exMedOcup>
+      <tpExameOcup>0</tpExameOcup>
+      <aso>
+        <dtAso>2026-01-15</dtAso>
+        <exame>
+          <dtExm>2026-01-15</dtExm>
+          <procRealizado>4648</procRealizado>
+        </exame>
+        <medico>
+          <nmMed>i8dbd</nmMed>
+        </medico>
+      </aso>
+    </exMedOcup>
+  </evtMonit>
+  <ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+    <ds:SignedInfo>
+      <ds:CanonicalizationMethod Algorithm="http://a.b/c">
+      </ds:CanonicalizationMethod>
+      <ds:SignatureMethod Algorithm="http://a.b/c">
+      </ds:SignatureMethod>
+      <ds:Reference>
+        <ds:DigestMethod Algorithm="http://a.b/c">
+        </ds:DigestMethod>
+        <ds:DigestValue>QUJD</ds:DigestValue>
+      </ds:Reference>
+    </ds:SignedInfo>
+    <ds:SignatureValue>QUJD</ds:SignatureValue>
+  </ds:Signature>
+</eSocial>

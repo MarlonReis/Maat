@@ -1,0 +1,16 @@
+# fonte: tabela de contribuição do empregado, empregado doméstico e trabalhador avulso (Lei 8.212/1991, art. 20, na redação da EC 103/2019, art. 28); Portarias Interministeriais MPS/MF 2/2024, 6/2025 e 13/2026
+# data: 2026-12-07
+# observacao: limite é o teto de cada faixa (o da última faixa é o teto do salário de contribuição); alíquota em percentual
+inicio;fim;faixa;limite;aliquota
+2024-01-01;2024-12-31;1;1412.00;7.5
+2024-01-01;2024-12-31;2;2666.68;9
+2024-01-01;2024-12-31;3;4000.03;12
+2024-01-01;2024-12-31;4;7786.02;14
+2025-01-01;2025-12-31;1;1518.00;7.5
+2025-01-01;2025-12-31;2;2793.88;9
+2025-01-01;2025-12-31;3;4190.83;12
+2025-01-01;2025-12-31;4;8157.41;14
+2026-01-01;;1;1621.00;7.5
+2026-01-01;;2;2902.84;9
+2026-01-01;;3;4354.27;12
+2026-01-01;;4;8475.55;14

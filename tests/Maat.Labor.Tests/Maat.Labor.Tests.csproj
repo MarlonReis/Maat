@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>Maat.Labor.Tests</AssemblyName>
+    <RootNamespace>MaatLib.Labor.Tests</RootNamespace>
+    <!-- A cobertura mede só este módulo: Maat.Core, Maat.Rules e Maat.Identity têm as próprias suítes e os próprios limites de 100%. -->
+    <Include>[Maat.Labor]*</Include>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- XML mínimos de cada evento do S-1.3, gerados a partir dos XSD oficiais; cada teste muda um campo. -->
+    <EmbeddedResource Include="Samples\*.xml" LogicalName="Samples.%(Filename).xml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Maat.Labor\Maat.Labor.csproj" />
+  </ItemGroup>
+
+</Project>

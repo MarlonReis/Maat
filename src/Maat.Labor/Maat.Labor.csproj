@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>Maat.Labor</AssemblyName>
+    <RootNamespace>MaatLib.Labor</RootNamespace>
+    <PackageId>Maat.Labor</PackageId>
+    <Description>Trabalhista e previdenciário da Maat: NIS/PIS/PASEP, eSocial S-1.3 (Id do evento, XSD, ordem dos eventos, SST, tabelas e prazos), CBO, jornada CLT e hora noturna, ponto eletrônico (AFD e AEJ), NR-1 e NR-7, cotas, salário mínimo e pisos, férias, 13º, INSS progressivo e patronal, e FGTS Digital, com API fluente Maat.For.</Description>
+    <PackageIcon>maat-icon.png</PackageIcon>
+    <!--
+      CA1845/CA1846: as sobrecargas de string.Concat e int.Parse com ReadOnlySpan não existem em netstandard2.0, um dos alvos,
+      e usá-las exigiria o pacote System.Memory (proibido: zero dependências).
+    -->
+    <NoWarn>$(NoWarn);CA1845;CA1846</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Maat.Core\Maat.Core.csproj" />
+    <ProjectReference Include="..\Maat.Rules\Maat.Rules.csproj" />
+    <ProjectReference Include="..\Maat.Identity\Maat.Identity.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Tabelas de domínio embutidas, lidas pelo EmbeddedCsvReader do Core (fonte e data no cabeçalho #). -->
+    <EmbeddedResource Include="Resources\Tables\*.csv" LogicalName="MaatLib.Labor.Tables.%(Filename).csv" />
+    <!-- XSD oficiais do leiaute S-1.3 do eSocial (um por evento, mais tipos.xsd e xmldsig-core-schema.xsd). -->
+    <EmbeddedResource Include="Resources\Schemas\*.xsd" LogicalName="MaatLib.Labor.Schemas.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)..\..\assets\maat-icon.png" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+
+</Project>

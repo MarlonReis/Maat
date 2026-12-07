@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="NisInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um NIT/PIS/PASEP/NIS válido.</value>
+  </data>
+  <data name="FpasInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um código FPAS válido.</value>
+  </data>
+  <data name="ThirdPartyInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um código de terceiros válido (soma dos códigos das entidades).</value>
+  </data>
+  <data name="RatRateInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser uma alíquota RAT de 1%, 2% ou 3%.</value>
+  </data>
+  <data name="FapInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um FAP entre 0,5000 e 2,0000.</value>
+  </data>
+  <data name="InssCeiling" xml:space="preserve">
+    <value>O campo {field} não pode passar do teto do INSS ({compare}).</value>
+  </data>
+  <data name="InssContribution" xml:space="preserve">
+    <value>O campo {field} deve ser a contribuição do INSS calculada pela tabela progressiva ({compare}).</value>
+  </data>
+  <data name="FgtsIncidence" xml:space="preserve">
+    <value>O campo {field} deve ser um código de incidência do FGTS compatível com a natureza da rubrica {compare}.</value>
+  </data>
+  <data name="FgtsDeposit" xml:space="preserve">
+    <value>O campo {field} deve ser o depósito do FGTS calculado ({compare}).</value>
+  </data>
+  <data name="FgtsTerminationFine" xml:space="preserve">
+    <value>O campo {field} deve ser a multa rescisória do FGTS calculada ({compare}).</value>
+  </data>
+  <data name="GfdDueDate" xml:space="preserve">
+    <value>O campo {field} deve ser uma data de pagamento até o vencimento da guia do FGTS ({compare}).</value>
+  </data>
+  <data name="GfdPix" xml:space="preserve">
+    <value>O campo {field} deve indicar pagamento por Pix, o único meio aceito na guia do FGTS Digital.</value>
+  </data>
+  <data name="CboInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser uma ocupação de 6 dígitos da CBO 2002.</value>
+  </data>
+  <data name="CboIncompatible" xml:space="preserve">
+    <value>O campo {field} deve ser uma CBO compatível com o cargo ({compare}).</value>
+  </data>
+  <data name="MinimumWage" xml:space="preserve">
+    <value>O campo {field} não pode ser menor que o salário mínimo ({compare}).</value>
+  </data>
+  <data name="StateWageFloor" xml:space="preserve">
+    <value>O campo {field} não pode ser menor que o piso salarial estadual ({compare}).</value>
+  </data>
+  <data name="ApprenticeQuota" xml:space="preserve">
+    <value>O campo {field} deve ficar na cota de aprendizes ({compare}).</value>
+  </data>
+  <data name="DisabilityQuota" xml:space="preserve">
+    <value>O campo {field} deve atingir a cota de pessoas com deficiência ou reabilitadas ({compare}).</value>
+  </data>
+  <data name="DailyLimit" xml:space="preserve">
+    <value>O campo {field} tem jornada diária acima de 8 horas mais 2 horas extras.</value>
+  </data>
+  <data name="WeeklyLimit" xml:space="preserve">
+    <value>O campo {field} tem jornada semanal normal acima de 44 horas.</value>
+  </data>
+  <data name="RestBetweenShifts" xml:space="preserve">
+    <value>O campo {field} tem intervalo menor que 11 horas entre duas jornadas.</value>
+  </data>
+  <data name="AfdInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um AFD no leiaute da Portaria MTP 671/2021.</value>
+  </data>
+  <data name="AejInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um AEJ no leiaute da Portaria MTP 671/2021.</value>
+  </data>
+  <data name="MedicalExam" xml:space="preserve">
+    <value>O campo {field} indica exame periódico vencido (NR-7).</value>
+  </data>
+  <data name="RiskProgram" xml:space="preserve">
+    <value>O campo {field} indica PGR sem revisão no prazo (NR-1).</value>
+  </data>
+  <data name="VacationDays" xml:space="preserve">
+    <value>O campo {field} não pode passar dos dias de férias a que o empregado tem direito ({compare}).</value>
+  </data>
+  <data name="VacationSplit" xml:space="preserve">
+    <value>O campo {field} deve ter até três períodos, um com 14 dias ou mais e os demais com 5 dias ou mais.</value>
+  </data>
+  <data name="EventIdInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um Id de evento do eSocial com 36 posições.</value>
+  </data>
+  <data name="CategoryInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser uma categoria de trabalhador da Tabela 01 do eSocial.</value>
+  </data>
+  <data name="LeaveReasonInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um motivo de afastamento da Tabela 18 do eSocial.</value>
+  </data>
+  <data name="TerminationReasonInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um motivo de desligamento da Tabela 19 do eSocial que implique rescisão.</value>
+  </data>
+  <data name="RubricNatureInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser uma natureza de rubrica de 4 dígitos da Tabela 03 do eSocial.</value>
+  </data>
+  <data name="HarmfulAgentInvalid" xml:space="preserve">
+    <value>O campo {field} deve ter só códigos de agente nocivo da Tabela 24 do eSocial.</value>
+  </data>
+  <data name="HarmfulAgentAbsence" xml:space="preserve">
+    <value>O campo {field} não pode ter o código 09.01.001 (ausência de agente nocivo) junto com outros agentes.</value>
+  </data>
+  <data name="SchemaInvalid" xml:space="preserve">
+    <value>O campo {field} deve ser um XML válido pelo XSD do evento {compare} do leiaute S-1.3.</value>
+  </data>
+  <data name="AdmissionDeadline" xml:space="preserve">
+    <value>O campo {field} deve ser até o dia anterior ao início da prestação do serviço ({compare}).</value>
+  </data>
+  <data name="PeriodicDeadline" xml:space="preserve">
+    <value>O campo {field} deve ser até o dia 15 do mês seguinte ao do período de apuração ({compare}).</value>
+  </data>
+  <data name="CatDeadline" xml:space="preserve">
+    <value>O campo {field} deve ser até o prazo da CAT ({compare}).</value>
+  </data>
+  <data name="SstDeadline" xml:space="preserve">
+    <value>O campo {field} deve ser até o dia 15 do mês seguinte ao do exame ou da condição ({compare}).</value>
+  </data>
+  <data name="Qualification" xml:space="preserve">
+    <value>O campo {field} não passou na qualificação cadastral (CPF, NIS, nome e data de nascimento).</value>
+  </data>
+  <data name="RegraExisteInfoEmpregador" xml:space="preserve">
+    <value>O evento {0} (posição {1}) exige as informações do empregador (S-1000) enviadas antes.</value>
+  </data>
+  <data name="RegraValidaIdEvento" xml:space="preserve">
+    <value>O evento {0} (posição {1}) tem Id com inscrição diferente da do empregador do S-1000.</value>
+  </data>
+  <data name="RegraControleDuplicidade" xml:space="preserve">
+    <value>O evento {0} (posição {1}) repete o Id de um evento já enviado.</value>
+  </data>
+  <data name="RegraValidaTrabalhadorBaseCpf" xml:space="preserve">
+    <value>O evento {0} (posição {1}) tem CPF do trabalhador inválido.</value>
+  </data>
+  <data name="RegraExisteVinculo" xml:space="preserve">
+    <value>O evento {0} (posição {1}) exige a admissão (S-2200) do trabalhador enviada antes.</value>
+  </data>
+  <data name="RegraVinculoAtivoNaDtevento" xml:space="preserve">
+    <value>O evento {0} (posição {1}) tem data posterior ao desligamento (S-2299) do trabalhador.</value>
+  </data>
+  <data name="RegraExisteEventoDesligamento" xml:space="preserve">
+    <value>O evento {0} (posição {1}) exige o desligamento (S-2299) do trabalhador enviado antes.</value>
+  </data>
+  <data name="RegraEventoPosteriorCatObito" xml:space="preserve">
+    <value>O evento {0} (posição {1}) tem data posterior ao óbito informado na CAT (S-2210).</value>
+  </data>
+  <data name="RegraValidaDtFutura" xml:space="preserve">
+    <value>O evento {0} (posição {1}) tem data posterior à data atual.</value>
+  </data>
+  <data name="RegraValidaPeriodoApuracao" xml:space="preserve">
+    <value>O evento {0} (posição {1}) tem período de apuração futuro ou anterior ao início das informações do empregador.</value>
+  </data>
+  <data name="RegraEnvioProcFechamento" xml:space="preserve">
+    <value>O evento {0} (posição {1}) é de um período já fechado pelo S-1299 e não reaberto pelo S-1298.</value>
+  </data>
+  <data name="RegraValidaFechamentoFopag" xml:space="preserve">
+    <value>O evento {0} (posição {1}) fecha um período que já está fechado.</value>
+  </data>
+  <data name="RegraReaberturaValidaPeriodoApuracao" xml:space="preserve">
+    <value>O evento {0} (posição {1}) reabre um período que não está fechado.</value>
+  </data>
+  <data name="DocumentFormat" xml:space="preserve">
+    <value>O {0} {1} não está no formato esperado ({2}).</value>
+  </data>
+  <data name="DocumentNotFound" xml:space="preserve">
+    <value>O {0} {1} não existe na tabela oficial.</value>
+  </data>
+  <data name="DocumentRepeated" xml:space="preserve">
+    <value>O {0} {1} não pode ter todos os dígitos iguais.</value>
+  </data>
+  <data name="DocumentCheckDigit" xml:space="preserve">
+    <value>O {0} {1} tem dígito verificador inválido.</value>
+  </data>
+  <data name="AmountInvalid" xml:space="preserve">
+    <value>O valor {1} informado em {0} está fora do intervalo aceito.</value>
+  </data>
+  <data name="NotInForceCreate" xml:space="preserve">
+    <value>Não há {0} vigente em {1:dd/MM/yyyy}.</value>
+  </data>
+  <data name="ShiftCreate" xml:space="preserve">
+    <value>O turno de {0:dd/MM/yyyy HH:mm} a {1:dd/MM/yyyy HH:mm} deve terminar depois do início e durar até 24 horas.</value>
+  </data>
+  <data name="ShiftOverlapCreate" xml:space="preserve">
+    <value>O turno que começa em {0:dd/MM/yyyy HH:mm} se sobrepõe ao turno anterior.</value>
+  </data>
+  <data name="DailyLimitCreate" xml:space="preserve">
+    <value>A jornada de {0:dd/MM/yyyy} tem {1:0.##} horas, acima de 8 horas mais 2 horas extras (CLT, art. 59).</value>
+  </data>
+  <data name="WeeklyLimitCreate" xml:space="preserve">
+    <value>A semana iniciada em {0:dd/MM/yyyy} tem {1:0.##} horas normais, acima de 44 horas (CF, art. 7º, XIII).</value>
+  </data>
+  <data name="RestCreate" xml:space="preserve">
+    <value>A jornada de {0:dd/MM/yyyy} começa {1:0.##} horas depois da anterior, menos que as 11 horas do art. 66 da CLT.</value>
+  </data>
+  <data name="AfdFrame" xml:space="preserve">
+    <value>Linha {0}: o AFD deve começar pelo cabeçalho (000000000 tipo 1) e terminar pelo trailer (999999999).</value>
+  </data>
+  <data name="AfdSequence" xml:space="preserve">
+    <value>Linha {0}: o NSR deve ter 9 dígitos e seguir a sequência do arquivo.</value>
+  </data>
+  <data name="AfdType" xml:space="preserve">
+    <value>Linha {0}: o tipo de registro deve ser de 2 a 7.</value>
+  </data>
+  <data name="AfdMarking" xml:space="preserve">
+    <value>Linha {0}: a marcação de ponto está fora do leiaute do registrador (tamanho, data e hora, CPF, CRC-16 ou hash).</value>
+  </data>
+  <data name="AejFrame" xml:space="preserve">
+    <value>Linha {0}: o AEJ deve começar pelo registro 01 e terminar pelo registro 99.</value>
+  </data>
+  <data name="AejRecord" xml:space="preserve">
+    <value>Linha {0}: o registro deve ter tipo de 2 dígitos, em ordem, e ao menos um campo separado por |.</value>
+  </data>
+  <data name="SchemaViolation" xml:space="preserve">
+    <value>Linha {0}, coluna {1}: {2}</value>
+  </data>
+  <data name="XmlMalformed" xml:space="preserve">
+    <value>XML malformado na linha {0}, coluna {1}: {2}</value>
+  </data>
+  <data name="SignatureInvalid" xml:space="preserve">
+    <value>A assinatura XMLDSig do evento é inválida: {0}</value>
+  </data>
+</root>

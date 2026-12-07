@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<eSocial xmlns="http://www.esocial.gov.br/schema/evt/evtReativBen/v_S_01_03_00">
+  <evtReativBen Id="ID1123456780000002026011510000000001">
+    <ideEvento>
+      <indRetif>1</indRetif>
+      <tpAmb>1</tpAmb>
+      <procEmi>1</procEmi>
+      <verProc>yHj!dHRx</verProc>
+    </ideEvento>
+    <ideEmpregador>
+      <tpInsc>1</tpInsc>
+      <nrInsc>G1ZHBA90</nrInsc>
+    </ideEmpregador>
+    <ideBeneficio>
+      <cpfBenef>26024896297</cpfBenef>
+      <nrBeneficio>jl@v%ekT2I5</nrBeneficio>
+    </ideBeneficio>
+    <infoReativ>
+      <dtEfetReativ>2026-01-15</dtEfetReativ>
+      <dtEfeito>2026-01-15</dtEfeito>
+    </infoReativ>
+  </evtReativBen>
+  <ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+    <ds:SignedInfo>
+      <ds:CanonicalizationMethod Algorithm="http://a.b/c">
+      </ds:CanonicalizationMethod>
+      <ds:SignatureMethod Algorithm="http://a.b/c">
+      </ds:SignatureMethod>
+      <ds:Reference>
+        <ds:DigestMethod Algorithm="http://a.b/c">
+        </ds:DigestMethod>
+        <ds:DigestValue>QUJD</ds:DigestValue>
+      </ds:Reference>
+    </ds:SignedInfo>
+    <ds:SignatureValue>QUJD</ds:SignatureValue>
+  </ds:Signature>
+</eSocial>

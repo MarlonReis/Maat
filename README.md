@@ -32,7 +32,7 @@
 
 O nome vem de Maat, a deusa egípcia da verdade e da justiça. No julgamento dos mortos, a balança de Maat pesava o coração contra uma pena: é o que a biblioteca faz com os dados, pesando cada valor contra as regras.
 
-Este repositório traz, por enquanto, quatro módulos. O **Núcleo** (`Maat.Core`), documentado aqui, contém a forma de escrever as validações, as regras básicas e as peças que os outros módulos vão reaproveitar. As **validações genéricas** (`Maat.Rules`) acrescentam cerca de 190 regras de presença, texto, números, datas, coleções, formatos, enums, conversão, segurança de entrada e composição, e têm a própria documentação em [src/Maat.Rules/README.md](src/Maat.Rules/README.md). Os **cadastros e identificação** (`Maat.Identity`) validam e formatam CPF, CNPJ (inclusive o alfanumérico), CAEPF, CNO, CIB, CNAE, título de eleitor, CEP, município do IBGE, país, CNS e GTIN, e trazem a base comum do Brasil (UFs, feriados e dias úteis, telefone, reais e fusos), com documentação em [src/Maat.Identity/README.md](src/Maat.Identity/README.md). O **fiscal e tributário** (`Maat.Tax`) valida a Inscrição Estadual das 27 UFs, CFOP, CST e CSOSN, NCM e TIPI, CEST, enquadramento do IPI e natureza da receita, calcula DIFAL, FCP, ICMS-ST, IRRF, retenções, Simples Nacional (faixas, Fator R e prazos) e parcelamento da PGFN, e cobre a reforma tributária (CST e `cClassTrib` do IBS e da CBS, alíquotas da transição e Imposto Seletivo), com documentação em [src/Maat.Tax/README.md](src/Maat.Tax/README.md).
+Este repositório traz, por enquanto, cinco módulos. O **Núcleo** (`Maat.Core`), documentado aqui, contém a forma de escrever as validações, as regras básicas e as peças que os outros módulos vão reaproveitar. As **validações genéricas** (`Maat.Rules`) acrescentam cerca de 190 regras de presença, texto, números, datas, coleções, formatos, enums, conversão, segurança de entrada e composição, e têm a própria documentação em [src/Maat.Rules/README.md](src/Maat.Rules/README.md). Os **cadastros e identificação** (`Maat.Identity`) validam e formatam CPF, CNPJ (inclusive o alfanumérico), CAEPF, CNO, CIB, CNAE, título de eleitor, CEP, município do IBGE, país, CNS e GTIN, e trazem a base comum do Brasil (UFs, feriados e dias úteis, telefone, reais e fusos), com documentação em [src/Maat.Identity/README.md](src/Maat.Identity/README.md). O **fiscal e tributário** (`Maat.Tax`) valida a Inscrição Estadual das 27 UFs, CFOP, CST e CSOSN, NCM e TIPI, CEST, enquadramento do IPI e natureza da receita, calcula DIFAL, FCP, ICMS-ST, IRRF, retenções, Simples Nacional (faixas, Fator R e prazos) e parcelamento da PGFN, e cobre a reforma tributária (CST e `cClassTrib` do IBS e da CBS, alíquotas da transição e Imposto Seletivo), com documentação em [src/Maat.Tax/README.md](src/Maat.Tax/README.md). O **trabalhista e previdenciário** (`Maat.Labor`) valida os eventos do eSocial no leiaute S-1.3 (XSD dos 50 eventos, assinatura XMLDSig por porta, Id do evento, prazos e as regras oficiais de ordem entre eventos, cada `REGRA_*` com o nome oficial no código de erro), as tabelas 01, 03, 18, 19 e 24 e a qualificação cadastral, cobre o MTE (CBO 2002, jornada e trabalho noturno, AFD e AEJ do ponto eletrônico, NR-1 e NR-7, cotas, salário mínimo, pisos estaduais, férias e 13º), calcula o INSS (NIS, tabela progressiva com teto, patronal com RAT × FAP e terceiros, contribuinte individual e retenção de 11%) e o FGTS Digital (depósito, multa rescisória, vencimento da GFD e incidência por natureza da rubrica), com documentação em [src/Maat.Labor/README.md](src/Maat.Labor/README.md).
 
 O que o Núcleo garante:
 
@@ -682,7 +682,11 @@ flowchart LR
     Tax["Maat.Tax<br/>Fiscal e tributário"] --> Id
     Tax --> Gen
     Tax --> Core
-    Dom["Prompts 4 a 14<br/>eSocial, BACEN..."] --> Tax
+    Labor["Maat.Labor<br/>Trabalhista e previdenciário"] --> Id
+    Labor --> Gen
+    Labor --> Core
+    Dom["Prompts 5 a 14<br/>BACEN, saúde..."] --> Labor
+    Dom --> Tax
     Dom --> Id
     Dom --> Gen
     Dom --> Core
@@ -749,7 +753,7 @@ dotnet build Maat.sln -c Release
 dotnet test tests/Maat.Core.Tests -p:CollectCoverage=true -p:Threshold=100 -p:ThresholdType=line%2cbranch%2cmethod
 ```
 
-Cada módulo tem o próprio projeto de teste, que mede só a cobertura do módulo. Para os outros módulos, troque o caminho por `tests/Maat.Rules.Tests`, `tests/Maat.Identity.Tests` ou `tests/Maat.Tax.Tests`.
+Cada módulo tem o próprio projeto de teste, que mede só a cobertura do módulo. Para os outros módulos, troque o caminho por `tests/Maat.Rules.Tests`, `tests/Maat.Identity.Tests`, `tests/Maat.Tax.Tests` ou `tests/Maat.Labor.Tests`.
 
 > Use `%2c` no lugar das vírgulas. No zsh (terminal padrão do Mac), a vírgula literal quebra o parâmetro.
 
@@ -759,7 +763,7 @@ Cada módulo tem o próprio projeto de teste, que mede só a cobertura do módul
 cd tests/Maat.Core.Tests && dotnet tool restore && dotnet stryker
 ```
 
-O mesmo comando vale em `tests/Maat.Rules.Tests`, `tests/Maat.Identity.Tests` e `tests/Maat.Tax.Tests`.
+O mesmo comando vale em `tests/Maat.Rules.Tests`, `tests/Maat.Identity.Tests`, `tests/Maat.Tax.Tests` e `tests/Maat.Labor.Tests`.
 
 O teste de mutação altera o código de propósito (troca `>` por `>=`, apaga uma linha, inverte uma condição) e confere se algum teste falha. Cada alteração é um "mutante", e um mutante "morto" é aquele que os testes detectaram. Com 100% de mutantes mortos, nenhuma alteração passa despercebida pelos testes. O relatório fica em `tests/Maat.Core.Tests/StrykerOutput/<data>/reports/mutation-report.html`.
 
@@ -774,7 +778,7 @@ O teste de mutação altera o código de propósito (troca `>` por `>=`, apaga u
 
 Os workflows têm permissões mínimas (só leitura, exceto onde é preciso escrever), tempo limite por job e cancelamento de execuções antigas no mesmo pull request.
 
-Os exemplos deste README são testados em `tests/Maat.Core.Tests/Documentation/`, os do README do `Maat.Rules` em `tests/Maat.Rules.Tests/Documentation/` os do `Maat.Identity` em `tests/Maat.Identity.Tests/Documentation/` e os do `Maat.Tax` em `tests/Maat.Tax.Tests/Documentation/`. Se um exemplo deixar de funcionar, o build acusa.
+Os exemplos deste README são testados em `tests/Maat.Core.Tests/Documentation/`, os do README do `Maat.Rules` em `tests/Maat.Rules.Tests/Documentation/` os do `Maat.Identity` em `tests/Maat.Identity.Tests/Documentation/`, os do `Maat.Tax` em `tests/Maat.Tax.Tests/Documentation/` e os do `Maat.Labor` em `tests/Maat.Labor.Tests/Documentation/`. Se um exemplo deixar de funcionar, o build acusa.
 
 ### Como publicar uma release
 

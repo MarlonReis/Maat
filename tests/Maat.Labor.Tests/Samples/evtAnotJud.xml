@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<eSocial xmlns="http://www.esocial.gov.br/schema/evt/evtAnotJud/v_S_01_03_00">
+  <evtAnotJud Id="ID1123456780000002026011510000000001">
+    <ideEvento>
+      <indRetif>1</indRetif>
+      <tpAmb>1</tpAmb>
+      <procEmi>8</procEmi>
+      <verProc>j1k01BRhS6</verProc>
+    </ideEvento>
+    <ideEmpregador>
+      <tpInsc>1</tpInsc>
+      <nrInsc>O5AL7U62OPU536</nrInsc>
+    </ideEmpregador>
+    <infoProcesso>
+      <nrProcTrab>AAAAAAAAAAAAAAAAAAAA</nrProcTrab>
+      <dtSent>2026-01-15</dtSent>
+      <ufVara>AC</ufVara>
+      <codMunic>8943018</codMunic>
+      <idVara>283</idVara>
+    </infoProcesso>
+    <infoAnotJud>
+      <cpfTrab>44852791198</cpfTrab>
+      <nmTrab>63@V;h'wRqLQa5</nmTrab>
+      <dtNascto>2026-01-15</dtNascto>
+      <dtAdm>2026-01-15</dtAdm>
+      <matricula>d@</matricula>
+      <codCateg>412</codCateg>
+      <natAtividade>1</natAtividade>
+      <tpContr>1</tpContr>
+      <tpRegTrab>1</tpRegTrab>
+      <tpRegPrev>1</tpRegPrev>
+      <cargo>
+        <dtCargo>2026-01-15</dtCargo>
+        <CBOCargo>736662</CBOCargo>
+      </cargo>
+      <remuneracao>
+        <dtRemun>2026-01-15</dtRemun>
+        <vrSalFx>1.00</vrSalFx>
+        <undSalFixo>1</undSalFixo>
+      </remuneracao>
+    </infoAnotJud>
+  </evtAnotJud>
+  <ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+    <ds:SignedInfo>
+      <ds:CanonicalizationMethod Algorithm="http://a.b/c">
+      </ds:CanonicalizationMethod>
+      <ds:SignatureMethod Algorithm="http://a.b/c">
+      </ds:SignatureMethod>
+      <ds:Reference>
+        <ds:DigestMethod Algorithm="http://a.b/c">
+        </ds:DigestMethod>
+        <ds:DigestValue>QUJD</ds:DigestValue>
+      </ds:Reference>
+    </ds:SignedInfo>
+    <ds:SignatureValue>QUJD</ds:SignatureValue>
+  </ds:Signature>
+</eSocial>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<eSocial xmlns="http://www.esocial.gov.br/schema/evt/evtExpRisco/v_S_01_03_00">
+  <evtExpRisco Id="ID1123456780000002026011510000000001">
+    <ideEvento>
+      <indRetif>1</indRetif>
+      <tpAmb>1</tpAmb>
+      <procEmi>1</procEmi>
+      <verProc>YdXN:&amp;*.d</verProc>
+    </ideEvento>
+    <ideEmpregador>
+      <tpInsc>1</tpInsc>
+      <nrInsc>76277890939</nrInsc>
+    </ideEmpregador>
+    <ideVinculo>
+      <cpfTrab>76452942080</cpfTrab>
+    </ideVinculo>
+    <infoExpRisco>
+      <dtIniCondicao>2026-01-15</dtIniCondicao>
+      <infoAmb>
+        <localAmb>1</localAmb>
+        <dscSetor>g|å[</dscSetor>
+        <tpInsc>1</tpInsc>
+        <nrInsc>GYD3R03V6GKZ97</nrInsc>
+      </infoAmb>
+      <infoAtiv>
+        <dscAtivDes>Ic</dscAtivDes>
+      </infoAtiv>
+      <agNoc>
+        <codAgNoc>93.37.116</codAgNoc>
+      </agNoc>
+      <respReg>
+        <cpfResp>72585460677</cpfResp>
+      </respReg>
+    </infoExpRisco>
+  </evtExpRisco>
+  <ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+    <ds:SignedInfo>
+      <ds:CanonicalizationMethod Algorithm="http://a.b/c">
+      </ds:CanonicalizationMethod>
+      <ds:SignatureMethod Algorithm="http://a.b/c">
+      </ds:SignatureMethod>
+      <ds:Reference>
+        <ds:DigestMethod Algorithm="http://a.b/c">
+        </ds:DigestMethod>
+        <ds:DigestValue>QUJD</ds:DigestValue>
+      </ds:Reference>
+    </ds:SignedInfo>
+    <ds:SignatureValue>QUJD</ds:SignatureValue>
+  </ds:Signature>
+</eSocial>
