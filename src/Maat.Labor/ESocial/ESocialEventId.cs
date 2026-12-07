@@ -113,7 +113,7 @@ namespace MaatLib.Labor.ESocial
         /// <summary>Compara com outro Id pelo valor.</summary>
         /// <param name="other">Outro Id.</param>
         /// <returns><see langword="true"/> quando os valores são iguais.</returns>
-        public bool Equals(ESocialEventId? other) => other is object && string.Equals(Value, other.Value, StringComparison.Ordinal);
+        public bool Equals(ESocialEventId? other) => other is not null && string.Equals(Value, other.Value, StringComparison.Ordinal);
 
         /// <inheritdoc/>
         public override bool Equals(object? obj) => Equals(obj as ESocialEventId);
